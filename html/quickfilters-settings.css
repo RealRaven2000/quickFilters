@@ -1012,10 +1012,6 @@ button.configSettings {
   font-size: inherit;
   text-align: start;
 }
-#licenseTab #txtLicenseKey {
-  font-family: Consolas, "Courier New", monospace;
-  line-height: 1.5;
-}
 #licenseTab #licenseDate {
   width: 11ch;
   min-width: 0;
