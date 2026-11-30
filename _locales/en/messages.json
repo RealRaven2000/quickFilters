@@ -456,6 +456,12 @@
   "backup.backup.profileInformation": {
     "message": "Profile information"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Select filters now…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Backup: Hold Ctrl + click to export selection"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Return to Message Filters"
   },
@@ -510,7 +516,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(To save only a selection of filters, hold Ctrl while clicking $icon$ in Message Filters.)",
+    "message": "Choose filters in Message Filters, then hold Ctrl while clicking $icon$.",
     "placeholders": {
       "icon": {
         "content": "$1",
@@ -3105,7 +3111,7 @@
   },
   "whats-new-list": {
     "description": "🇬🇧 change log",
-    "message": "{sect}Maintenance Update 6.15.1{/sect}{L}Run multiple backups and restores on the same day while seeing your remaining trial sessions. [issue 193]{/L}{L}Create or merge filters from multiple selected messages and browse their previews from the assistant. Fixed previews when moving messages using the Thunderbird context menu. [issue 405] [issue 407]{/L}{L}The troubleshooter shows its remaining trial sessions and gives results more room, with compact controls and a collapsible checks panel. [issue 401]{/L}{L}A clearer, responsive Filter Assistant previews the actions of the selected merge target. Closing or cancelling it no longer sometimes prevents it from reopening. [issue 404]{/L}{L}A fully themed license registration tab replaces the old dialog. [issue 406]{/L}{sect}Highlights from version 6.15{/sect}{L}Multi-account filter backup and restore, with free trials for this Pro feature. [issue 193]{/L}{L}A dedicated filter troubleshooter to find and resolve filter problems. [issue 401]{/L}{L}Improved Pro feature trial tracking and refreshed trial allowances. [issue 400]{/L}"
+    "message": "{sect}Maintenance Update 6.15.2{/sect}{L}Change logs are now shown in a content tab instead of a popup window. This is automatically removed after the following day unless visited again. [issue 411]{/L}{L}The text {+quickfiltersToolbarButton.updated} is now hidden in all button modes, if the option to hide news is enabled. [issue 410]{/L}{L}{/L}{sect}Maintenance Update 6.15.1{/sect}{L}Run multiple backups and restores on the same day while seeing your remaining trial sessions. [issue 193]{/L}{L}Create or merge filters from multiple selected messages and browse their previews from the assistant. Fixed previews when moving messages using the Thunderbird context menu. [issue 405] [issue 407]{/L}{L}The troubleshooter shows its remaining trial sessions and gives results more room, with compact controls and a collapsible checks panel. [issue 401]{/L}{L}A clearer, responsive Filter Assistant previews the actions of the selected merge target. Closing or cancelling it no longer sometimes prevents it from reopening. [issue 404]{/L}{L}A fully themed license registration tab replaces the old dialog. [issue 406]{/L}{sect}Highlights from version 6.15{/sect}{L}Multi-account filter backup and restore, with free trials for this Pro feature. [issue 193]{/L}{L}A dedicated filter troubleshooter to find and resolve filter problems. [issue 401]{/L}{L}Improved Pro feature trial tracking and refreshed trial allowances. [issue 400]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",

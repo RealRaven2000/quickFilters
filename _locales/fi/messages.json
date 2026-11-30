@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Profiilitiedot"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Valitse suodattimet…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Varmuuskopio: Vie valinta pitämällä Ctrl pohjassa ja napsauttamalla"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Palaa viestisuodattimiin"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Jos haluat tallentaa vain osan suodattimista, pidä Ctrl-näppäintä painettuna ja napsauta $icon$ viestisuodattimissa.)",
+    "message": "Valitse suodattimet Viestisuodattimissa ja napsauta kuvaketta $icon$ pitäen Ctrl-näppäintä painettuna.",
     "placeholders": {
       "icon": {
         "content": "$1"

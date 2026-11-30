@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select filters hint — quickFilters prototype</title>
+  <link rel="stylesheet" href="../../../html/filter-backup.css">
+  <script src="select-filters-hint-prototype.js" defer></script>
+  <style>
+    .branded-header { margin-bottom: 28px; }
+    .account-content { min-width: 0; flex: 1; }
+    .backup-account-row { align-items: flex-start; }
+    .backup-filter-count { display: flex; align-items: baseline; gap: 6px 10px; margin: 5px 0 0 30px; }
+    .backup-filter-count .badge { margin: 0; white-space: nowrap; }
+    .count-separator { color: var(--muted); font-size: 12px; line-height: 1; }
+    .account-content > .badge { margin-inline-start: 8px; vertical-align: baseline; }
+    .backup-selection-hint { color: #c58ac5; }
+    .key-badge { display: inline-block; margin-block-end: -0.18em; padding: 0 5px; border: 1px solid #697382; border-radius: 4px; background: #3a414c; color: #e6eaf0; font: 600 11px/1.6 system-ui, sans-serif; box-shadow: inset 0 -1px #252a31; }
+    .backup-icon-wrap { display: inline-block; position: relative; width: 16px; height: 1em; margin: 0.18em 2px -0.18em; vertical-align: baseline; }
+    .prototype-backup-icon { position: absolute; width: 16px !important; height: 16px !important; inset-inline-start: 0; top: 50%; transform: translateY(-50%); object-fit: contain; }
+    .select-filters-link { color: #c58ac5; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-inline-start: -6px; border: 1px solid transparent; border-radius: 4px; padding: 1px 4px; }
+    .select-filters-link:is(:hover, :focus-visible) { border-color: #c58ac5; }
+    .prototype-button { cursor: pointer; }
+    .prototype-button:not(:disabled):hover { border-color: var(--accent); }
+    .toolbar-demo { position: relative; display: inline-flex; align-items: center; }
+    .toolbar-demo[hidden], #preview-filter-list[hidden] { display: none; }
+    #preview-filter-list { margin-inline-start: 8px; padding: 5px 9px; font-size: 12px; }
+    .toolbar-demo-button { width: 38px; height: 36px; padding: 8px; display: grid; place-items: center; }
+    .toolbar-demo-button img { width: 18px; height: 18px; }
+    .shortcut-reminder { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 2; display: flex; align-items: center; gap: 6px; width: max-content; white-space: nowrap; padding: 8px 10px; border: 1px solid #c58ac5; border-radius: 5px; background: var(--panel); color: var(--text); font-size: 12px; line-height: 1.4; box-shadow: 0 5px 16px #0005; opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity 160ms ease 300ms, transform 160ms ease 300ms, visibility 0s linear 460ms; }
+    .shortcut-reminder::after { content: ""; position: absolute; inset-block-end: 100%; inset-inline-end: 12px; border: 6px solid transparent; border-block-end-color: #c58ac5; }
+    .toolbar-demo:is(:hover, :focus-within) .shortcut-reminder { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 300ms, 300ms, 0s; }
+    #notice { min-height: 1.4em; }
+    @media (max-width: 650px) {
+      .backup-filter-count { margin-inline-start: 0; }
+      .backup-account-row .source { flex-wrap: nowrap; }
+    }
+  </style>
+</head>
+<body data-mode="backup">
+  <main>
+    <header class="branded-header">
+      <img class="brand-icon" src="../../../chrome/content/skin/QuickFilters.svg" alt="quickFilters" width="64" height="64">
+      <div>
+        <h1>Backup Filters</h1>
+        <p>Select the accounts whose filters you want to save in one file.</p>
+      </div>
+    </header>
+    <section aria-label="Accounts to back up">
+      <div class="grid-heading">Accounts</div>
+      <div class="mapping-row">
+        <div class="backup-account-row">
+          <div class="source">
+            <input type="checkbox" checked data-account="personal" aria-label="Back up filters from Personal">
+            <div class="account-content">
+              <strong>Personal</strong>
+              <div class="account-meta">imap · personal@example.com</div>
+              <div class="backup-filter-count">
+                <span class="badge">86 filters</span>
+                <span class="count-separator" aria-hidden="true">·</span>
+                <span class="backup-selection-hint" id="selection-hint">Choose filters in Message Filters, then <kbd class="key-badge">Ctrl</kbd>-click <span class="backup-icon-wrap"><img class="prototype-backup-icon" src="backup-toolbar-icon.svg" alt="Backup Filters toolbar button"></span>.</span>
+                <a class="select-filters-link" id="select-filters-link" href="#message-filters">Select filters now…</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-row">
+        <div class="backup-account-row">
+          <div class="source">
+            <input type="checkbox" data-account="work" aria-label="Back up filters from Work">
+            <div class="account-content"><strong>Work</strong><div class="account-meta">imap · work@example.com</div><span class="badge">7 filters</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-row">
+        <div class="backup-account-row">
+          <div class="source">
+            <input type="checkbox" data-account="local" aria-label="Back up filters from Local Folders">
+            <div class="account-content"><strong>Local Folders</strong><span class="badge">11 filters</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="filename-field">
+      <label for="filename">Backup file:</label>
+      <input id="filename" value="Personal - 2026-11-30 10-57.json" readonly>
+    </div>
+    <footer>
+      <div>
+        <strong id="summary">1 of 3 accounts selected · 86 filters</strong>
+        <p id="validation">Selected accounts will be saved together in one file.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="return-to-filters" class="prototype-button">Return to Message Filters</button>
+        <button type="button" class="primary prototype-button" id="save-backup">Save backup…</button>
+      </div>
+    </footer>
+    <p id="notice" role="status" aria-live="polite">Prototype only. No filters are read or saved.</p>
+    <button type="button" id="preview-filter-list" hidden>Preview returned filter list</button>
+    <aside class="toolbar-demo" id="toolbar-demo" aria-label="Backup toolbar shortcut reminder" hidden>
+      <button type="button" class="toolbar-demo-button prototype-button" aria-label="Backup Filters toolbar button"><img src="backup-toolbar-icon.svg" alt=""></button>
+      <span class="shortcut-reminder">Hold Ctrl + click to export selection</span>
+    </aside>
+    <span id="message-filters" hidden></span>
+  </main>
+</body>
+</html>

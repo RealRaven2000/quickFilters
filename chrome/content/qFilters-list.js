@@ -1996,6 +1996,32 @@ nsresult nsMsgFilterList::SaveTextFilters(nsIOutputStream *aStream)
       }
       if (!mainWindow.quickFilters.backupSelections) { mainWindow.quickFilters.backupSelections = new Map(); }
       mainWindow.quickFilters.backupSelections.set(token, { serverKey: this.FilterList.folder.server.key, filters });
+
+      // A Ctrl-click starts a fresh filter selection workflow. Close only older
+      // selection pages whose exact extension root was recorded when opened.
+      const tabRoots = mainWindow.quickFilters.backupTabRoots;
+      for (const tab of [...(tabmail.tabInfo || [])]) {
+        const tabURL = tab.browser?.currentURI?.spec || tab.chromeBrowser?.currentURI?.spec || "";
+        if (!tabRoots || !tabURL) { continue; }
+        try {
+          const tabLocation = new URL(tabURL);
+          if (tabLocation.searchParams.get("mode") !== "backup" ||
+              tabLocation.searchParams.get("selection") !== "1") {
+            continue;
+          }
+          const oldToken = tabLocation.searchParams.get("origin");
+          const tabRoot = `${tabLocation.origin}${tabLocation.pathname}`;
+          if (!oldToken || tabRoots.get(oldToken) !== tabRoot) { continue; }
+          if (oldToken) {
+            mainWindow.quickFilters.backupOrigins?.delete(oldToken);
+            mainWindow.quickFilters.backupSelections?.delete(oldToken);
+            tabRoots.delete(oldToken);
+          }
+          tabmail.closeTab(tab);
+        } catch (error) {
+          quickFilters.Util.logException(error);
+        }
+      }
     }
     if (!mainWindow.quickFilters.backupOrigins) {
       mainWindow.quickFilters.backupOrigins = new Map();
@@ -2013,6 +2039,24 @@ nsresult nsMsgFilterList::SaveTextFilters(nsIOutputStream *aStream)
       `html/filter-backup.html?mode=${mode === "restore" ? "restore" : "backup"}&origin=${encodeURIComponent(token)}${selectionOnly ? "&selection=1" : ""}`
     );
     tabmail.openTab("contentTab", { url, background: false });
+    if (selectionOnly) {
+      if (!mainWindow.quickFilters.backupTabRoots) { mainWindow.quickFilters.backupTabRoots = new Map(); }
+      const openedTab = tabmail.tabInfo?.find(tab => {
+        const tabURL = tab.browser?.currentURI?.spec || tab.chromeBrowser?.currentURI?.spec || "";
+        try {
+          const tabLocation = new URL(tabURL);
+          return tabLocation.searchParams.get("origin") === token &&
+            tabLocation.searchParams.get("selection") === "1" &&
+            tabLocation.pathname.endsWith("/html/filter-backup.html");
+        } catch {
+          return false;
+        }
+      });
+      if (openedTab) {
+        const pageURL = new URL(url);
+        mainWindow.quickFilters.backupTabRoots.set(token, `${pageURL.origin}${pageURL.pathname}`);
+      }
+    }
     mainWindow.focus();
   },
 
@@ -2296,6 +2340,11 @@ nsresult nsMsgFilterList::SaveTextFilters(nsIOutputStream *aStream)
     // Toolbar
     const toolbox = getElement("quickfilters-toolbox"),
       hbox = getElement("filterHeader"); // [issue 265]
+    const backupButton = getElement("btnSaveFilters");
+    if (backupButton && quickFilters.backupSelectionReminder) {
+      backupButton.setAttribute("data-selection-reminder", "true");
+      delete quickFilters.backupSelectionReminder;
+    }
     // hbs = document.getElementsByTagName("hbox"),
     // hbox = hbs ? hbs[0] : null;
 

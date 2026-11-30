@@ -91,8 +91,8 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
         readBackupFile: async (directory) => {
           return backupAPI.readBackupFile(directory);
         },
-        returnToFilterList: async (token) => {
-          return backupAPI.returnToFilterList(token);
+        returnToFilterList: async (token, showShortcutReminder = false) => {
+          return backupAPI.returnToFilterList(token, showShortcutReminder);
         },
 
         /**

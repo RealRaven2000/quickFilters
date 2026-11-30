@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Информация о профиле"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Выбрать фильтры…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Резервная копия: удерживайте Ctrl и щёлкните, чтобы экспортировать выбранное"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Возврат к фильтрам сообщений"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Чтобы сохранить только выбранные фильтры, удерживайте Ctrl и нажимайте $icon$ в разделе «Фильтры сообщений».)",
+    "message": "Выберите фильтры в окне «Фильтры сообщений» и щёлкните $icon$, удерживая Ctrl.",
     "placeholders": {
       "icon": {
         "content": "$1"

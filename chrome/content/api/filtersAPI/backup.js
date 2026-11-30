@@ -245,13 +245,22 @@
     return { backend: "local", path: chosen.file.path, directory: chosen.file.parent?.path, name: chosen.file.leafName, text: await IOUtils.readUTF8(chosen.file.path) };
   }
 
-  function returnToFilterList(token) {
+  function returnToFilterList(token, showShortcutReminder = false) {
     const win = mainWindow();
     // The most recently used mail window may differ from the launching window.
     for (const candidate of Services.wm.getEnumerator("mail:3pane")) {
       const origins = candidate.quickFilters?.backupOrigins;
       const origin = origins?.get(token)?.deref();
+      candidate.quickFilters?.backupTabRoots?.delete(token);
       if (origin && !origin.closed) {
+        if (showShortcutReminder) {
+          const button = origin.document.getElementById("btnSaveFilters");
+          if (button) {
+            button.setAttribute("data-selection-reminder", "true");
+          } else if (origin.quickFilters) {
+            origin.quickFilters.backupSelectionReminder = true;
+          }
+        }
         origin.focus();
         return true;
       }
@@ -260,6 +269,9 @@
       }
     }
     // The original dialog may have been closed while the backup tab was open.
+    if (showShortcutReminder && win.quickFilters) {
+      win.quickFilters.backupSelectionReminder = true;
+    }
     win.MsgFilters();
     return true;
   }

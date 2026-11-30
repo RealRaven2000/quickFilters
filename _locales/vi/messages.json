@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Thông tin hồ sơ"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Chọn bộ lọc…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Sao lưu: giữ Ctrl và nhấp để xuất lựa chọn"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Quay lại Bộ lọc Tin nhắn"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Để chỉ lưu một lựa chọn bộ lọc, giữ Ctrl trong khi nhấp vào $icon$ trong Bộ lọc Thư.)",
+    "message": "Chọn bộ lọc trong Bộ lọc thư, rồi nhấp vào $icon$ trong khi giữ Ctrl.",
     "placeholders": {
       "icon": {
         "content": "$1"

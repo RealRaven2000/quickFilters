@@ -1,3 +1,17 @@
+:root {
+  --qf-selection-reminder-background: #d5d0d0;
+  --qf-selection-reminder-color: #202124;
+  --qf-selection-reminder-border: #972897;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --qf-selection-reminder-background: #222832;
+    --qf-selection-reminder-color: #e7edf7;
+    --qf-selection-reminder-border: #d373d3;
+  }
+}
+
 :root[lwt-tree-brighttext] #quickfilters-toolbar {
   --toolbarbutton-hover-background: var(--lwt-toolbarbutton-hover-background, rgba(0, 0, 0, .1));
   --toolbarbutton-hover-bordercolor: var(--lwt-toolbarbutton-hover-background, rgba(0, 0, 0, .1));
@@ -45,10 +59,74 @@
 /* increase font size [issue 237] */
 #quickFiltersToolTip {
   font-size: 1.3em;
-  margin-left: 2em;
-  margin-top: 2em;
+  margin-left: 0.5em;
+  margin-top: 0.5em;
 }
 
+/* Compact selection reminder, shown only after returning from the backup page. */
+#btnSaveFilters {
+  position: relative;
+  overflow: visible !important;
+}
+
+#quickFiltersSelectionReminder {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding: 3px 7px;
+  border: 1px solid var(--qf-selection-reminder-border);
+  border-radius: 5px;
+  background: var(--qf-selection-reminder-background);
+  color: var(--qf-selection-reminder-color);
+  font: 13px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 5px 16px #0005;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition: opacity 160ms ease 300ms, transform 160ms ease 300ms, visibility 0s linear 460ms;
+}
+
+#quickFiltersSelectionReminder label {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+#quickFiltersSelectionReminder .quickfilters-selection-reminder-arrow-outer,
+#quickFiltersSelectionReminder .quickfilters-selection-reminder-arrow-inner {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  pointer-events: none;
+}
+
+#quickFiltersSelectionReminder .quickfilters-selection-reminder-arrow-outer {
+  inset-block-start: -13px;
+  inset-inline-end: 12px;
+  border-block-end-color: var(--qf-selection-reminder-border);
+}
+
+#quickFiltersSelectionReminder .quickfilters-selection-reminder-arrow-inner {
+  inset-block-start: -11px;
+  inset-inline-end: 13px;
+  border-width: 5px;
+  border-block-end-color: var(--qf-selection-reminder-background);
+}
+
+#btnSaveFilters[data-selection-reminder="true"]:is(:hover, :focus) #quickFiltersSelectionReminder {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 300ms, 300ms, 0s;
+}
 
 #quickfilters-toolbar > toolbarbutton {
   transition: padding 0.3s, margin 0.3s;

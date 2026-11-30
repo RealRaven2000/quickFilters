@@ -272,13 +272,21 @@ END LICENSE BLOCK
     # [issue 193] [issue 401] Moved backup/restore and filter-review operations into the experimental Filters API
     # [issue 402] Removed redundant add-on prefixes from localization keys
 
-  6.15.1 - WIP
+  6.15.1 - 24/11/2026
     # [issue 401] Wider troubleshooter results and compact action-button groups
     # [issue 401] Collapsible checks panel above the full-width review list, retaining the full caption
     # [issue 403] Separated native filter snapshots from reusable, stateless filter analysis
     # [issue 403] Added a versioned inspection contract, validation and structured diagnostics
     # [issue 403] Isolated native troubleshooter helpers in a factory with explicit dependencies
     # Tools > Test > Browser Storage editor now shows general settings instead of debug settings
+
+   6.15.2 - WIP
+    # added privacy policy
+    # TODO: Before the next ATN submission, paste the full privacy policy text
+            from \privacy-policy.md into Add-on settings > Manage Authors & License.
+    # removed thunderbird branding
+    # replaced remaining insecure shoplinks with https
+    # (misc for reviewer: removed obsolete getProFeatureUsage from experimental API)
     
   ============================================================================================================
   6.* - WIP
@@ -2418,6 +2426,7 @@ quickFilters.patchMailPane = () => {
                   <menuitem id="quickfilters-menu-test-htmlAssistant" label="quickFilters Assistant - HTML version!" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
                   <menuitem id="quickfilters-menu-test-midnight" label="Test - Label update (midnight)" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
                   <menuitem id="quickfilters-menu-test-news" label="Test - set has news flag!" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
+                  <menuitem id="quickfilters-menu-test-changelog-time" label="Test - changelog tab last active time" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
                   <menuitem id="quickfilters-menu-test-qurrentFolderBar" label="Update QuickFolders Current Folder Bar" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
                   <menuitem id="quickfilters-menu-test-api-util" label="API: Utilities" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
                   <menuitem id="quickfilters-menu-test-api-FilterAPI" label="API: FilterAPI" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>

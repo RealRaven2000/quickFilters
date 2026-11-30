@@ -284,6 +284,12 @@
           {
             "name": "token",
             "type": "string"
+          },
+          {
+            "name": "showShortcutReminder",
+            "type": "boolean",
+            "optional": true,
+            "description": "Show a Ctrl-click reminder on the originating filter-list toolbar."
           }
         ],
         "type": "function",

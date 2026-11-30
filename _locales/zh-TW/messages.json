@@ -405,6 +405,12 @@
   "backup.backup.profileInformation": {
     "message": "簡介訊息"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "立即選取篩選器…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "備份：按住 Ctrl 並按一下以匯出選取項目"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "返回訊息過濾器"
   },
@@ -451,7 +457,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "（若要僅儲存選定的過濾器，請在按住 Ctrl 的同時按一下訊息過濾器中的 $icon$。）",
+    "message": "在「郵件篩選器」中選取篩選器，然後按住 Ctrl 並按一下 $icon$。",
     "placeholders": {
       "icon": {
         "content": "$1"

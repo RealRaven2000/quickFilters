@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "简介信息"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "立即选择过滤器…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "备份：按住 Ctrl 并单击以导出所选内容"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "返回消息过滤器"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "（要仅保存选定的过滤器，请在按住 Ctrl 的同时单击消息过滤器中的 $icon$。）",
+    "message": "在“邮件过滤器”中选择过滤器，然后按住 Ctrl 并单击 $icon$。",
     "placeholders": {
       "icon": {
         "content": "$1"

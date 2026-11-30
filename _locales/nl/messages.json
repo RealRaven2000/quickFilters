@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Profielinformatie"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Filters selecteren…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Back-up: houd Ctrl ingedrukt en klik om de selectie te exporteren"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Terug naar berichtfilters"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Om slechts een selectie van filters op te slaan, houdt u Ctrl ingedrukt terwijl u op $icon$ klikt in Berichtfilters.)",
+    "message": "Kies filters in Berichtenfilters en klik op $icon$ terwijl u Ctrl ingedrukt houdt.",
     "placeholders": {
       "icon": {
         "content": "$1"

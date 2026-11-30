@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Informacje o profilu"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Wybierz filtry…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Kopia zapasowa: przytrzymaj Ctrl i kliknij, aby wyeksportować zaznaczenie"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Wróć do Filtrów wiadomości"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Aby zapisać tylko wybrane filtry, przytrzymaj klawisz Ctrl podczas klikania $icon$ w Filtrach wiadomości.)",
+    "message": "Wybierz filtry w oknie Filtry wiadomości, a następnie kliknij $icon$, przytrzymując Ctrl.",
     "placeholders": {
       "icon": {
         "content": "$1"

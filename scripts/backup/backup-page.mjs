@@ -49,16 +49,17 @@ export async function initBackupPage({ el, accountText }) {
   const back = el("button", "", t("backup.backup.returnToMessageFilters"));
   back.type = "button";
   document.querySelector(".actions").prepend(back);
-  back.addEventListener("click", async () => {
+  async function returnToFilters(showShortcutReminder = false) {
     back.disabled = true;
     try {
-      await returnToMessageFilters(changedAccounts.size > 0);
+      await returnToMessageFilters(changedAccounts.size > 0, showShortcutReminder);
     } catch (error) {
       announce(t("backup.backup.couldNotReturnToTheFilterList", [error.message]));
     } finally {
       back.disabled = busy;
     }
-  });
+  }
+  back.addEventListener("click", () => returnToFilters());
 
   function chosen() {
     return accounts.filter((account) => selected.has(account.id));
@@ -140,14 +141,24 @@ export async function initBackupPage({ el, accountText }) {
         )
       );
       if (!selectionToken) {
-        const hint = el("span", "backup-selection-hint");
+        const hint = el("span", "backup-selection-guidance");
         const [before, after] = t("backup.backup.selectionHint", ["\uFFFC"]).split("\uFFFC");
-        hint.append(el("span", "", before));
+        const separator = el("span", "backup-selection-separator", "·");
+        separator.setAttribute("aria-hidden", "true");
+        const hintText = el("span", "backup-selection-hint");
+        hintText.append(el("span", "", before));
         const icon = el("span", "backup-toolbar-icon");
         icon.setAttribute("role", "img");
         icon.setAttribute("aria-label", t("backup.backup.backup"));
         icon.title = t("backup.backup.backupButtonInMessageFilters");
-        hint.append(icon, el("span", "", after));
+        hintText.append(icon, el("span", "", after));
+        const selectLink = el("a", "backup-select-filters", t("backup.backup.selectFiltersNow"));
+        selectLink.href = "#message-filters";
+        selectLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          void returnToFilters(true);
+        });
+        hint.append(separator, hintText, selectLink);
         shortcutHints.set(account.id, hint);
         countLine.append(hint);
       }

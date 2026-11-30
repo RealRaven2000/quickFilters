@@ -47,6 +47,65 @@ function versionGreater(v1, v2) {
 }
 
 const startup = Promise.withResolvers();
+const changelogTabUrl = browser.runtime.getURL("popup/update.html");
+const changelogLastActivatedKey = "news.changeLog.mruTime";
+const changelogCooldownMs = 24 * 60 * 60 * 1000;
+let changelogTabTrackingReady = false;
+
+async function getChangelogTabs() {
+  const tabs = await browser.tabs.query({});
+  return tabs.filter((tab) => tab.url === changelogTabUrl);
+}
+
+async function recordChangelogTabActivation(tabId) {
+  try {
+    const tab = await browser.tabs.get(tabId);
+    if (tab.url === changelogTabUrl) {
+      await browser.storage.local.set({ [changelogLastActivatedKey]: Date.now() });
+    }
+  } catch (error) {
+    console.warn("Could not record changelog tab activation", error);
+  }
+}
+
+browser.tabs.onActivated.addListener(({ tabId }) => {
+  // Ignore session-restore activation while startup cleanup decides whether the tab is stale.
+  if (changelogTabTrackingReady) {
+    recordChangelogTabActivation(tabId);
+  }
+});
+
+async function cleanupRestoredChangelogTab() {
+  const changelogTabs = await getChangelogTabs();
+  const stored = await browser.storage.local.get(changelogLastActivatedKey);
+  const lastActivated = Number(stored[changelogLastActivatedKey]);
+
+  if (!changelogTabs.length) {
+    await browser.storage.local.remove(changelogLastActivatedKey);
+    return;
+  }
+
+  // Give an existing tab a full cooldown on first run of this behavior.
+  if (!Number.isFinite(lastActivated) || lastActivated <= 0) {
+    await browser.storage.local.set({ [changelogLastActivatedKey]: Date.now() });
+    return;
+  }
+
+  if (Date.now() - lastActivated >= changelogCooldownMs) {
+    await browser.tabs.remove(changelogTabs.map((tab) => tab.id));
+    await browser.storage.local.remove(changelogLastActivatedKey);
+  }
+}
+
+async function openChangelogTab() {
+  const changelogTabs = await getChangelogTabs();
+  if (changelogTabs.length) {
+    await browser.tabs.update(changelogTabs[0].id, { active: true });
+  } else {
+    await browser.tabs.create({ url: changelogTabUrl, active: true });
+  }
+  await browser.storage.local.set({ [changelogLastActivatedKey]: Date.now() });
+}
 
 //TODO: textbox in CSS, search box??
 //TODO mailWindowOverlay: was never in use??
@@ -330,12 +389,8 @@ async function addToolMenuListener() {
 }
 
 
-function showSplash() {
-  // alternatively display this info in a tab with browser.tabs.create(...)  
-  let url = browser.runtime.getURL("popup/update.html");
-  let screenH = window.screen.height,
-      windowHeight = (screenH > 870) ? 870 : screenH;  
-  browser.windows.create({ url, type: "popup", width: 1000, height: windowHeight, allowScriptsToClose: true});
+async function showSplash() {
+  await openChangelogTab();
 }
 
 async function displayAssistant(data) {
@@ -991,8 +1046,7 @@ function registerNotifyListener() {
         break;
 
       case "splashScreen":
-        showSplash();
-        break;
+        return showSplash();
 
       case "testInstalledWelcome":
         return browser.windows.create({
@@ -1000,6 +1054,15 @@ function registerNotifyListener() {
           type: "popup",
           width: 900,
           height: 750,
+        });
+
+      case "test-changelog-time":
+        return browser.windows.create({
+          url: browser.runtime.getURL("popup/test-changelog-time.html"),
+          type: "popup",
+          width: 560,
+          height: 260,
+          allowScriptsToClose: true,
         });
 
       case "getLicenseInfo":
@@ -1316,7 +1379,7 @@ async function main() {
       }
     },
     splashScreen: (_data, _sender) => {
-      showSplash();
+      return showSplash();
     },
     showAboutConfig: (data, _sender) => {
       messenger.Utilities.showAboutConfig(data.filter); // , data.editable || false
@@ -1665,6 +1728,13 @@ async function main() {
 
   // Unblock restored settings tabs only after background startup is complete.
   await browser.storage.session.set({ "quickfilters.sessionReady": true });
+  try {
+    await cleanupRestoredChangelogTab();
+  } catch (error) {
+    console.error("Could not clean up an expired changelog tab", error);
+  } finally {
+    changelogTabTrackingReady = true;
+  }
 } // end main()
 
 registerNotifyListener();

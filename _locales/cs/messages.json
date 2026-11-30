@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "Informace o profilu"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "Vybrat filtry…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "Záloha: Podržte Ctrl a kliknutím exportujte výběr"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "Návrat k Filtrům zpráv"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(Chcete-li uložit pouze výběr filtrů, podržte Ctrl a klikněte na $icon$ ve Filtrech zpráv.)",
+    "message": "Vyberte filtry v dialogu Filtry zpráv a klikněte na $icon$ při stisknuté klávese Ctrl.",
     "placeholders": {
       "icon": {
         "content": "$1"

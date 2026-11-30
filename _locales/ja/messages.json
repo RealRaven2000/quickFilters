@@ -420,6 +420,12 @@
   "backup.backup.profileInformation": {
     "message": "プロフィール情報"
   },
+  "backup.backup.selectFiltersNow": {
+    "message": "フィルターを選択…"
+  },
+  "backup.backup.holdCtrlToExportSelection": {
+    "message": "バックアップ: Ctrl キーを押しながらクリックして選択項目をエクスポート"
+  },
   "backup.backup.returnToMessageFilters": {
     "message": "メッセージフィルターに戻る"
   },
@@ -466,7 +472,7 @@
     }
   },
   "backup.backup.selectionHint": {
-    "message": "(選択したフィルターのみを保存するには、Ctrl キーを押しながらメッセージ フィルターの $icon$ をクリックします。)",
+    "message": "メッセージフィルターでフィルターを選択し、Ctrl キーを押しながら $icon$ をクリックします。",
     "placeholders": {
       "icon": {
         "content": "$1"

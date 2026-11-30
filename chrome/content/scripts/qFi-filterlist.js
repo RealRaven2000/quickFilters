@@ -26,7 +26,7 @@ var quickFilters_themeHandler;
 // eslint-disable-next-line no-unused-vars
 async function onLoad(_activatedWhileWindowOpen) {
   await window.quickFilters.Preferences.cache.awaitReady;
-  WL.injectCSS("chrome://quickfilters/content/filterList.css");
+  WL.injectCSS("chrome://quickfilters/content/filterList.css?v=2");
   WL.injectCSS("chrome://quickfilters/content/filterWidgets.css");
 
   WL.injectElements(`
@@ -236,7 +236,13 @@ async function onLoad(_activatedWhileWindowOpen) {
     <toolbarbutton id="btnSaveFilters"
                    class="toolbarbutton-1"
                    tooltiptext_qI="__MSG_button.saveFilters.tooltip__"
-                   oncommand="quickFilters.List.openBackupTab(event.ctrlKey ? 'backup-selected' : 'backup');"/>
+                   oncommand="quickFilters.List.openBackupTab(event.ctrlKey ? 'backup-selected' : 'backup');">
+      <box id="quickFiltersSelectionReminder" class="quickfilters-selection-reminder" aria-hidden="true">
+        <box class="quickfilters-selection-reminder-arrow-outer" />
+        <box class="quickfilters-selection-reminder-arrow-inner" />
+        <label value="__MSG_backup.backup.holdCtrlToExportSelection__" />
+      </box>
+    </toolbarbutton>
                    <toolbarbutton id="btnLoadFilters"
                    class="toolbarbutton-1"
                    tooltiptext_qI="__MSG_button.loadFilters.tooltip__"
@@ -341,6 +347,10 @@ async function onLoad(_activatedWhileWindowOpen) {
   let myTooltip = window.document.querySelector("#quickFiltersToolTip");
   myTooltip.addEventListener("popupshowing", (event) => {
     let target = event.target?.triggerNode;
+    if (target?.id === "btnSaveFilters" && target.getAttribute("data-selection-reminder") === "true") {
+      event.preventDefault();
+      return;
+    }
     if (target) {
       myTooltip.setAttribute("label", target.getAttribute("tooltiptext_qI") || "");
     }
