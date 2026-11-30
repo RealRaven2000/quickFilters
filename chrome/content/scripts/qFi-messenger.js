@@ -228,6 +228,9 @@ async function onLoad(activatedWhileWindowOpen) {
         window.quickFilters.Preferences.setBoolPref("hasNews", true);
         window.quickFilters.Util.notifyTools.notifyBackground({ func: "updatequickFiltersLabel" });
         break;
+      case "quickfilters-menu-test-changelog-time":
+        window.quickFilters.Util.notifyTools.notifyBackground({ func: "test-changelog-time" });
+        break;
       case "quickfilters-menu-test-qurrentFolderBar":
         window.quickFilters.Util.notifyTools.notifyBackground({ func: "updateCurrentFolderBar" });
         break;
