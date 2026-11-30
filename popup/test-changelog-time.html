@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test changelog timestamp</title>
+    <style>
+      body { font: message-box; margin: 20px; }
+      h1 { font-size: 1.3em; margin: 0 0 12px; }
+      p { line-height: 1.4; }
+      input { box-sizing: border-box; font: inherit; padding: 5px; width: 100%; }
+      button { font: inherit; margin-top: 12px; padding: 5px 12px; }
+      #status { min-height: 1.4em; }
+    </style>
+    <script src="test-changelog-time.js" defer></script>
+  </head>
+  <body>
+    <h1>Test changelog tab cleanup</h1>
+    <p>Last recorded activation (local time): <strong id="current-time">Loading…</strong></p>
+    <form id="time-form">
+      <label for="time-input">Set last activation time</label>
+      <input id="time-input" type="text" placeholder="2026-11-28 or 2026-11-28 18:00" autocomplete="off">
+      <p>Enter a local date as YYYY-MM-DD or YYYY-MM-DD HH:mm. A date without a time uses 09:00.</p>
+      <button type="submit">Save timestamp</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </body>
+</html>
