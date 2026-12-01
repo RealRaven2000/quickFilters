@@ -106,3 +106,9 @@ dl[tag]#TJK_DL dd {
   box-shadow: none;
 }
 
+
+/* The page background stays light, so use the matching SVG icon palette. */
+#TJK_DL .menu-description .menu-icon {
+  color-scheme: light;
+}
+
