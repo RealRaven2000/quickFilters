@@ -6,3 +6,8 @@ td.navigation-list a[href*='screenshots.html'] {
   height: 27px !important;
   font-weight: normal;
 }
+
+#TJK_DL dd {
+  background-image: none;
+}
+
