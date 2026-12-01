@@ -39,3 +39,70 @@ dl[tag]#TJK_DL dd {
   margin: 0 0.75em 0.5em 0 !important;
 }
 
+
+#TJK_DL .menu-description {
+  width: 100%;
+  max-width: 900px;
+  margin: 0.8em 0 1.2em;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(147, 0, 102, 0.25);
+  border-radius: 0.55em;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+#TJK_DL .menu-description th,
+#TJK_DL .menu-description td {
+  padding: 0.55em 0.8em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(147, 0, 102, 0.14);
+}
+
+#TJK_DL .menu-description th {
+  color: #fff;
+  background: linear-gradient(to bottom, #cb60b3, #ad1283);
+  font-weight: 600;
+}
+
+#TJK_DL .menu-description th:first-child,
+#TJK_DL .menu-description td:first-child {
+  width: 38%;
+}
+
+#TJK_DL .menu-description tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+#TJK_DL .menu-description tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#TJK_DL .menu-description tbody tr:hover {
+  background: rgba(203, 96, 179, 0.12);
+}
+
+@media (max-width: 600px) {
+  #TJK_DL .menu-description th,
+  #TJK_DL .menu-description td {
+    padding: 0.45em 0.55em;
+  }
+
+  #TJK_DL .menu-description th:first-child,
+  #TJK_DL .menu-description td:first-child {
+    width: 42%;
+  }
+}
+
+
+#TJK_DL .menu-description .menu-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 0.55em 0 0;
+  vertical-align: -3px;
+  box-shadow: none;
+}
+
