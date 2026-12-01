@@ -11,3 +11,17 @@ td.navigation-list a[href*='screenshots.html'] {
   background-image: none;
 }
 
+
+#TJK_DL img.screenshot {
+  max-width: 95%;
+  height: auto;
+  box-sizing: border-box;
+  margin-right: 0;
+}
+
+#TJK_ToggleON,
+#TJK_ToggleOFF {
+  display: inline-block !important;
+  margin: 0 0.75em 0.5em 0;
+}
+
