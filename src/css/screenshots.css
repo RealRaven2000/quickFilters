@@ -25,3 +25,17 @@ td.navigation-list a[href*='screenshots.html'] {
   margin: 0 0.75em 0.5em 0;
 }
 
+
+/* The legacy toggle stylesheet adds a spacer image that renders as a white block. */
+dl[tag]#TJK_DL dd {
+  background: none !important;
+  padding-left: 35px;
+}
+
+/* Global content links use negative margins, which make these controls overlap. */
+#main-content-no-nav #TJK_ToggleON,
+#main-content-no-nav #TJK_ToggleOFF {
+  display: inline-block !important;
+  margin: 0 0.75em 0.5em 0 !important;
+}
+
