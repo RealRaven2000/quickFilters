@@ -265,9 +265,19 @@ footer, #main {
 	background-color: white;
 	box-shadow: inset 0 0 5px rgba(50,50,50,0.5);
 	color: black;
-	overflow-x: scroll;
+	box-sizing: border-box;
+	overflow-x: hidden;
 	padding: 4px 6px;
 	width: 100%;
+}
+
+.preview-pane {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 
 #boxDescription, #preview {
@@ -277,8 +287,13 @@ footer, #main {
   margin-top: 1rem;
 }
 
-#templateDescription, #previewContent {
+#templateDescription {
   margin-left: 1em;
+  font-size: 0.9em;
+}
+
+#previewContent {
+  margin: 0;
   font-size: 0.9em;
 }
 
@@ -287,12 +302,26 @@ footer, #main {
   margin-bottom: 0.5em;
 }
 
-#previewContent.minimized,
-#templateDescription.minimized {
+#previewContent.minimized {
   white-space: nowrap;
-	height: 1em !important;
+	height: 2.3em !important;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+
+#templateDescription.minimized {
+  white-space: nowrap;
+  height: 1em !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-pane:has(#previewContent.minimized) #previewSource {
+  display: none;
+}
+
+#preview:has(#previewContent.minimized) #previewNavigation {
+  display: none !important;
 }
 
 #templateDescription {
@@ -319,7 +348,24 @@ footer, #main {
 
 #previewContent p .content {
   flex-grow: 1;
+  min-width: 0;
   word-break: break-word;
+}
+
+#previewContent > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#previewSource {
+  margin-top: 0.2em;
+  font-size: 0.85em;
+  text-align: left;
+  color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+#previewSource.preview-source-fallback {
+  color: color-mix(in srgb, currentColor 35%, #c00);
 }
 
 /* DIALOG PANEL BUTTON BEHAVIOR */

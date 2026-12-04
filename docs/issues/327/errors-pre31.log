@@ -1,0 +1,111 @@
+quickFilters message context menu 
+Object { menuItemId: "createFromMailContext", parentMenuItemId: 7, viewType: undefined, editable: false, pageUrl: undefined, selectedMessages: {…}, displayedFolder: {…}, modifiers: [], button: 0 }
+ 
+Object { id: 2, index: 0, windowId: 1, highlighted: true, active: true, status: "complete", width: 909, height: 334, groupId: -1, splitViewId: -1, … }
+qFi-background.js:1654:17
+quickFilters {NOTIFICATIONS} 21:21:47.689  [11289 ms]   
+ onBackgroundUpdates - dispatching custom event quickFilters.BackgroundUpdate.doCommand
+into chrome://messenger/content/messenger.xhtml qFilters-utils.js:1093:13
+listener_doCommand() 
+Object { commandItem: {…}, tabId: 2, windowId: 1, messages: {…}, context: "fromMessageContext" }
+qFilters-utils.js:1066:13
+quickFilters {NOTIFICATIONS} 21:21:47.691  [2 ms]   
+ onBackgroundUpdates - dispatching custom event quickFilters.BackgroundUpdate.doCommand
+into chrome://messenger/content/messenger.xhtml qFilters-utils.js:1093:13
+listener_doCommand() 
+Object { commandItem: {…}, tabId: 2, windowId: 1, messages: {…}, context: "fromMessageContext" }
+qFilters-utils.js:1066:13
+WebExtensions: Ignoring duplicate doCommand for createFromMailContext qFi-messenger.js:114
+quickFilters {NOTIFICATIONS} 21:21:47.692  [1 ms]   
+ onBackgroundUpdates - dispatching custom event quickFilters.BackgroundUpdate.doCommand
+into chrome://messenger/content/messenger.xhtml qFilters-utils.js:1093:13
+listener_doCommand() 
+Object { commandItem: {…}, tabId: 2, windowId: 1, messages: {…}, context: "fromMessageContext" }
+qFilters-utils.js:1066:13
+WebExtensions: Ignoring duplicate doCommand for createFromMailContext qFi-messenger.js:114
+quickFilters {CREATEFILTER} 21:21:47.693  [1 ms]   
+ startFilterAssistant() - [1] current template - before assistant: "quickFilterCustomTemplate: Nach Domain" qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.EXEC} 21:21:47.693  [0 ms]   
+ createFilterQuickFilterExec() start 
+Object { sourceFolder: null, targetFolder: XPCWrappedNative_NoHelper, messageList: (1) […], selectedApiMessages: (1) […], filterAction: null, filterActionExt: null, isMsgContext: true, context: "fromMessageContext" }
+qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.694  [1 ms]   
+ Message(
+  sourceFolder=none
+  target folder=Inbox
+  message Id=d81fd442-c1db-4571-96f0-8fb1a1f6a1df@gmail.com
+  author=Axel Grude <axel.grude@gmail.com>
+  subject=[FiltaQuilla] Reply with Template - 03
+  recipients=TB Daily 67 <thunderbirddaily67@gmail.com>
+  filterAction=
+  cc=
+  bcc=
+  author=Axel Grude <axel.grude@gmail.com>
+) qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.695  [1 ms]   
+ no sourceFolder: checking server... qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.695  [0 ms]   
+ no sourceFolder: checking server.rootFolder... qFilters-utils.js:1093:13
+quickFilters 21:21:47.695  [0 ms]   
+ getSourceFolder() - no valid accountKey in message, trying to find a match via recipients vs own accounts... qFilters-utils.js:971:13
+quickFilters 21:21:47.695  [0 ms]   
+ found match: account1 - based on email thunderbirddaily67@gmail.com qFilters-utils.js:971:13
+quickFilters {GETSOURCEFOLDER} 21:21:47.696  [1 ms]   
+ sourceFolder: get Inbox from account account1 qFilters-utils.js:1093:13
+quickFilters {GETSOURCEFOLDER} 21:21:47.696  [0 ms]   
+ Found account for source folder - thunderbirddaily 67 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.696  [0 ms]   
+ rootfolder: thunderbirddaily 67 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.743  [47 ms]   
+ messageList.length = 1 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [1 ms]   
+ got msg; messageKey=1144 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [0 ms]   
+ Message(
+  messageKey=1144
+  target folder=Inbox
+  message Id=d81fd442-c1db-4571-96f0-8fb1a1f6a1df@gmail.com
+  author=Axel Grude <axel.grude@gmail.com>
+  subject=[FiltaQuilla] Reply with Template - 03
+  recipients=TB Daily 67 <thunderbirddaily67@gmail.com>
+  filterAction=
+  cc=
+  bcc=
+  author=Axel Grude <axel.grude@gmail.com>
+) qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [0 ms]   
+ parsing msg header... qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [0 ms]   
+ emailAddress = axel.grude@gmail.com, ccAddress = N/A, bccAddress = N/A qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [0 ms]   
+ message header parsed. qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 21:21:47.744  [0 ms]   
+ previewText=(empty) qFilters-utils.js:1093:13
+HTML Assistant Request Id: assistant_6b132eeb qFilters-utils.js:1066:13
+quickFilters {BUILDFILTER} 21:21:47.747  [3 ms]   
+ Calling background with function: quickFiltersAssistant
+Current template: "quickFilterCustomTemplate: Nach Domain" 
+Object { func: "quickFiltersAssistant", context: "fromMessageContext", preview: {…}, requestId: "assistant_6b132eeb", selectedApiMessages: (1) […], movePreview: null, filterAction: null, filterActionExt: null, sourceFolder: {…}, targetFolder: {…} }
+qFilters-utils.js:1093:13
+=========================
+BACKGROUND LISTENER received: quickFiltersAssistant
+========================= qFi-background.js:998:15
+quickFilters 21:21:47.749  [2 ms]   
+ displayAssistant()
+context=fromMessageContext
+requestId=assistant_6b132eeb qFilters-utils.js:971:13
+quickFilters 21:21:47.749  [0 ms]   
+ assistantURL=moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.html qFilters-utils.js:971:13
+quickFilters 21:21:47.749  [0 ms]   
+ url=moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.html qFilters-utils.js:971:13
+WebExtensions: quickFilters - filtersAPI.getFilters() implementation.js:157
+quickFilters 21:21:47.751  [2 ms]   
+ FiltersAPI.getFilters(imap://thunderbirddaily67%40gmail.com@imap.gmail.com) qFilters-utils.js:971:13
+quickFilters 21:21:47.751  [0 ms]   
+ found 86 filters for server[server1] thunderbirddaily 67. Iterating... qFilters-utils.js:971:13
+Uncaught SyntaxError: redeclaration of const previewSource assistant-dlg.js:908:15note: Previously declared at line 893, column 15assistant-dlg.js:893:15
+load event fired! filterAssistant.js:102:13
+Uncaught TypeError: can't access property "loadAssistant", quickFilters.Assistant is undefined
+    <anonymous> moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.js:103
+    EventListener.handleEvent* moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.js:99
+ filterAssistant.js:103:5

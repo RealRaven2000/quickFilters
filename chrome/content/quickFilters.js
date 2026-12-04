@@ -281,6 +281,11 @@ END LICENSE BLOCK
     # Tools > Test > Browser Storage editor now shows general settings instead of debug settings
 
    6.15.2 - WIP
+    # [issue 411] Show the changelog in a content tab and close restored tabs after 24 hours of inactivity
+    # [issue 410] Hide the update announcement text in every toolbar button mode when the news label option is enabled
+    # [issue 412] Restore settings page button and tab styling in Thunderbird 162
+    # [issue 413] Add guidance for backing up selected filters from a single account
+    # --- miscellaneus ---
     # added privacy policy
     # TODO: Before the next ATN submission, paste the full privacy policy text
             from \privacy-policy.md into Add-on settings > Manage Authors & License.
@@ -1033,20 +1038,97 @@ var quickFilters = {
       if (quickFilters.Util.checkAssistantSourceExclusion(sourceFolder)) {
         return;
       }
+      if (!msgList?.length) {
+        return;
+      }
 
-      window.setTimeout(async function () {
+      const expectedMessageIds = new Set(
+        msgList.map((entry) => (entry.messageId || "").replace(/^<|>$/g, ""))
+      );
+      const completedMessages = new Map();
+      let listenerActive = false;
+      let assistantStarted = false;
+      let fallbackTimer = null;
+
+      const removeFolderListener = () => {
+        if (fallbackTimer !== null) {
+          window.clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (listenerActive) {
+          try {
+            MailServices.mfn.removeListener(dropCompletionListener);
+          } catch (ex) {
+            util.logException("Failed to remove temporary drop completion listener", ex);
+          }
+          listenerActive = false;
+        }
+      };
+
+      const startAssistant = (completedMessageList = msgList) => {
+        if (assistantStarted) {
+          return;
+        }
+        assistantStarted = true;
+        removeFolderListener();
         worker.startFilterAssistant({
           sourceFolder,
           targetFolder,
-          messageList: msgList,
+          messageList: completedMessageList,
           filterAction: isMove
             ? Ci.nsMsgFilterAction.MoveToFolder
             : Ci.nsMsgFilterAction.CopyToFolder,
           filterActionExt: null,
           isMsgContext: false,
           context: "onTreeviewDrop",
-        });
-      });
+        }).catch((ex) => util.logException("startFilterAssistant() after folder drop failed", ex));
+      };
+
+      const dropCompletionListener = {
+        msgsMoveCopyCompleted: function (_isMoved, sourceMessages, completedTarget, destinationMessages) {
+          if (
+            completedTarget?.URI !== targetFolder.URI ||
+            !sourceMessages?.length ||
+            !destinationMessages?.length
+          ) {
+            return;
+          }
+          for (let i = 0; i < sourceMessages.length; i++) {
+            const sourceId = (sourceMessages[i]?.messageId || "").replace(/^<|>$/g, "");
+            if (expectedMessageIds.has(sourceId) && destinationMessages[i]) {
+              completedMessages.set(sourceId, destinationMessages[i]);
+            }
+          }
+          if (completedMessages.size === expectedMessageIds.size) {
+            const completedList = [...expectedMessageIds].map((id) =>
+              util.makeMessageListEntry(completedMessages.get(id))
+            );
+            startAssistant(completedList);
+          }
+        },
+        msgsDeleted: function () {},
+        msgsClassified: function () {},
+        msgAdded: function () {},
+        folderAdded: function () {},
+        folderDeleted: function () {},
+        folderMoveCopyCompleted: function () {},
+        folderRenamed: function () {},
+        itemEvent: function () {},
+      };
+
+      try {
+        MailServices.mfn.addListener(
+          dropCompletionListener,
+          MailServices.mfn.msgsMoveCopyCompleted
+        );
+        listenerActive = true;
+        // If Thunderbird never reports completion, preserve the existing flow
+        // using the original source headers retained before the drop.
+        fallbackTimer = window.setTimeout(() => startAssistant(), 10000);
+      } catch (ex) {
+        util.logException("Could not register temporary drop completion listener", ex);
+        window.setTimeout(() => startAssistant(), 0);
+      }
     } catch (e) {
       quickFilters.LocalErrorLogger("Exception in onFolderTreeViewDrop:" + e);
       return;

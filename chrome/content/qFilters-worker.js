@@ -1173,13 +1173,12 @@ quickFilters.Worker = {
                   util.logDebugOptional("assistant.msg", `Preview conversion: request=${requestId}, apiId=${apiMsg?.id}, type=${typeof apiMsg?.id}, headerId=${m.messageId}, time=${Date.now()}`);
                   if (!apiMsg) {
                     console.warn(
-                      `Could not convert msgHeader[${m.messageId}] to MessageHeader. Skipping...`,
+                      `Could not convert msgHeader[${m.messageId}] to MessageHeader; retaining legacy preview metadata.`,
                       m.msgHeader
                     );
-                    continue;
                   }
 
-                  if (
+                  if (apiMsg?.id &&
                     backgroundCallObject.selectedApiMessages.some(
                       (msg) => msg.messageId === apiMsg.id
                     )
@@ -1187,11 +1186,23 @@ quickFilters.Worker = {
                     continue;
                   } // avoid duplicates
 
+                  const header = m.msgHeader;
+                  const fallbackDate = header?.dateInSeconds
+                    ? new Date(header.dateInSeconds * 1000).toISOString()
+                    : "";
                   backgroundCallObject.selectedApiMessages.push({
-                    messageId: apiMsg.id,
-                    folder: {
-                      accountId: apiMsg.folder.accountId,
-                      path: apiMsg.folder.path,
+                    messageId: apiMsg?.id ?? null,
+                    ...(apiMsg?.folder ? {
+                      folder: {
+                        accountId: apiMsg.folder.accountId,
+                        path: apiMsg.folder.path,
+                      },
+                    } : {}),
+                    fallback: {
+                      author: header?.mime2DecodedAuthor || header?.author || "",
+                      recipients: header?.mime2DecodedRecipients || header?.recipients || "",
+                      subject: header?.mime2DecodedSubject || header?.subject || "",
+                      date: fallbackDate,
                     },
                   });
                 } catch (ex) {

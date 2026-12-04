@@ -600,15 +600,22 @@ quickFilters.Assistant = {
         `Loading message id: ${messageId}...`
       );
       const msg = await messenger.messages.get(messageId);
+      if (!msg || (!msg.author && !msg.subject && !msg.recipients?.length && !msg.date)) {
+        await quickFilters.Util.logDebugOptional(
+          "assistant.msg",
+          `Preview lookup returned no usable metadata: request=${requestId}, apiId=${messageId}, type=${typeof messageId}`
+        );
+        return null;
+      }
       await quickFilters.Util.logDebugOptional("assistant.msg", `Preview lookup succeeded: request=${requestId}, apiId=${messageId}, type=${typeof messageId}, time=${Date.now()}`);
       await quickFilters.Util.logDebugOptional("assistant.msg", `Preview API fields: request=${requestId}, author=${JSON.stringify(msg.author)}, recipients=${JSON.stringify(msg.recipients)}, subject=${JSON.stringify(msg.subject)}, date=${JSON.stringify(msg.date)}, size=${msg.size}, folder=${JSON.stringify(msg.folder)}`);
 
       // Basic metadata to be shown in preview
       return {
         author: msg.author,
-        recipients: msg.recipients.join(", "),
+        recipients: (msg.recipients || []).join(", "),
         subject: msg.subject,
-        date: new Date(msg.date).toLocaleString(),
+        date: msg.date ? new Date(msg.date).toLocaleString() : "",
         size: msg.size, // optional: could estimate number of lines if needed
         msgCount: 1,
       };
@@ -631,6 +638,14 @@ quickFilters.Assistant = {
     // lets add: params.messageIds = [id1, id2 ...]
     await quickFilters.Util.logDebugOptional("assistant.msg", "initPreview()", params);
     const preview = params?.preview;
+    const source = params?.source;
+    const sourceLabel = document.getElementById("previewSource");
+    if (sourceLabel) {
+      sourceLabel.classList.toggle("preview-source-fallback", source === "legacy");
+      sourceLabel.textContent = source === "legacy"
+        ? messenger.i18n.getMessage("msg.preview.source.legacy")
+        : source === "api" ? messenger.i18n.getMessage("msg.preview.source.api") : "";
+    }
     if (!preview) {
       await quickFilters.Util.logDebugOptional(
         "assistant.msg",
@@ -871,25 +886,38 @@ quickFilters.Assistant = {
         const index = previewIndex;
         const generation = ++previewGeneration;
         const message = messages[index];
+        const capturedMetadata = message.fallback || message;
         document.getElementById("previewPosition").textContent = `${index + 1} / ${messages.length}`;
         previous.disabled = index === 0;
         next.disabled = index === messages.length - 1;
-        const previewSource = movePreview?.messages?.length ? "captured metadata" : "API lookup";
-        await util.logDebugOptional("assistant.msg", `Preview using ${previewSource}: request=${requestId}, apiId=${message.messageId}, type=${typeof message.messageId}, count=${messages.length}, time=${Date.now()}`);
-        const [folderPath, result] = await Promise.all([
+        const hasCapturedMetadata = !!(
+          capturedMetadata.author || capturedMetadata.subject ||
+          (Array.isArray(capturedMetadata.recipients)
+            ? capturedMetadata.recipients.length
+            : capturedMetadata.recipients) ||
+          (capturedMetadata.date && new Date(capturedMetadata.date).getTime() !== 0)
+        );
+        await util.logDebugOptional("assistant.msg", `Preview trying MailExtension API: request=${requestId}, apiId=${message.messageId}, type=${typeof message.messageId}, count=${messages.length}, time=${Date.now()}`);
+        const [folderPath, apiPreview] = await Promise.all([
           formatFolderPath(message.folder),
-          movePreview?.messages?.length
-            ? Promise.resolve({
-                author: message.author, recipients: (message.recipients || []).join(", "),
-                subject: message.subject, date: new Date(message.date).toLocaleString(),
-                size: message.size,
-              })
-            : this.previewFromApi(message.messageId),
+          this.previewFromApi(message.messageId),
         ]);
         if (generation !== previewGeneration) {return;}
+        const result = apiPreview || (hasCapturedMetadata ? {
+          author: capturedMetadata.author,
+          recipients: Array.isArray(capturedMetadata.recipients)
+            ? capturedMetadata.recipients.join(", ")
+            : capturedMetadata.recipients || "",
+          subject: capturedMetadata.subject,
+          date: capturedMetadata.date && new Date(capturedMetadata.date).getTime() !== 0
+            ? new Date(capturedMetadata.date).toLocaleString()
+            : "",
+          size: capturedMetadata.size,
+        } : null);
         const selectedPreview = result || { error: "Sorry we couldn't retrieve the preview. The API didn't find it." };
         if (folderPath && result) {selectedPreview.folderPath = folderPath;}
-        await this.initPreview({ preview: selectedPreview });
+        const previewDataSource = apiPreview ? "api" : hasCapturedMetadata ? "legacy" : "api";
+        await this.initPreview({ preview: selectedPreview, source: previewDataSource });
       };
       navigation.hidden = messages.length < 2;
       previous.addEventListener("click", () => { if (previewIndex > 0) { previewIndex--; void showPreview(); } });

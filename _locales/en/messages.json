@@ -1965,6 +1965,12 @@
   "msg.preview.title": {
     "message": "Email"
   },
+  "msg.preview.source.api": {
+    "message": "Preview data from MailExtension API"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Preview data from legacy context (fallback)"
+  },
   "naming": {
     "message": "Naming Rules"
   },
