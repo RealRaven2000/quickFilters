@@ -617,6 +617,7 @@ quickFilters.Assistant = {
         subject: msg.subject,
         date: msg.date ? new Date(msg.date).toLocaleString() : "",
         size: msg.size, // optional: could estimate number of lines if needed
+        flagged: msg.flagged === true,
         msgCount: 1,
       };
     } catch (ex) {
@@ -638,6 +639,7 @@ quickFilters.Assistant = {
     // lets add: params.messageIds = [id1, id2 ...]
     await quickFilters.Util.logDebugOptional("assistant.msg", "initPreview()", params);
     const preview = params?.preview;
+    document.getElementById("previewStar").hidden = !preview || !!preview.error || preview.flagged !== true;
     const source = params?.source;
     const sourceLabel = document.getElementById("previewSource");
     if (sourceLabel) {
@@ -913,6 +915,7 @@ quickFilters.Assistant = {
             ? new Date(capturedMetadata.date).toLocaleString()
             : "",
           size: capturedMetadata.size,
+          flagged: capturedMetadata.flagged === true,
         } : null);
         const selectedPreview = result || { error: "Sorry we couldn't retrieve the preview. The API didn't find it." };
         if (folderPath && result) {selectedPreview.folderPath = folderPath;}

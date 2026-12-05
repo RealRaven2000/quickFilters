@@ -395,8 +395,34 @@ quickFilters.Worker = {
           "createFilter.refreshHeaders",
           `cloning header[${i}] in ${folder.prettyName || folder.localizedName} ...`
         );
-        const m1 = messageDb1.getMsgHdrForMessageID(theMsg.messageId);
-        let msgHdr = m1;
+        // Preserve the supplied record's identity: different stored messages
+        // can share Message-ID, so searching by that header can select a sibling.
+        let msgHdr = null;
+        const existingHeader = theMsg.msgHeader;
+        const existingFolderURI = existingHeader?.folder?.URI ?? "";
+        const existingKey = existingHeader?.messageKey ?? "";
+        if (existingFolderURI !== "" && existingKey !== "") {
+          for (const [candidateFolder, database] of [[folder, messageDb1], [folder2, messageDb2]]) {
+            if (!database || candidateFolder?.URI !== existingFolderURI) {
+              continue;
+            }
+            try {
+              const candidate = database.getMsgHdrForKey(existingKey);
+              if (candidate && candidate.messageId === theMsg.messageId) {
+                msgHdr = candidate;
+                break;
+              }
+            } catch (ex) {
+              util.logDebugOptional(
+                "createFilter.refreshHeaders",
+                `Could not refresh message key ${existingKey} in ${existingFolderURI}: ${ex}`
+              );
+            }
+          }
+        }
+        if (!msgHdr) {
+          msgHdr = messageDb1.getMsgHdrForMessageID(theMsg.messageId);
+        }
         if (!msgHdr && messageDb2) {
           msgHdr = messageDb2.getMsgHdrForMessageID(theMsg.messageId);
         }
@@ -1199,6 +1225,7 @@ quickFilters.Worker = {
                       },
                     } : {}),
                     fallback: {
+                      flagged: header?.isFlagged === true,
                       author: header?.mime2DecodedAuthor || header?.author || "",
                       recipients: header?.mime2DecodedRecipients || header?.recipients || "",
                       subject: header?.mime2DecodedSubject || header?.subject || "",

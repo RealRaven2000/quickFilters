@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "Email"
   },
+  "msg.preview.source.api": {
+    "message": "Données d’aperçu provenant de l’API MailExtension"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Données d’aperçu provenant de l’ancien contexte (solution de secours)"
+  },
   "naming": {
     "message": "Règles de nommage"
   },

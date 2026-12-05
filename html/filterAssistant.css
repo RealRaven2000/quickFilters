@@ -293,8 +293,21 @@ footer, #main {
 }
 
 #previewContent {
+  position: relative;
   margin: 0;
   font-size: 0.9em;
+}
+
+#previewStar {
+  position: absolute;
+  top: 0.35em;
+  right: 0.35em;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+#previewContent:has(#previewStar:not([hidden])) #previewFrom {
+  padding-right: 1.8em;
 }
 
 #previewContent p {

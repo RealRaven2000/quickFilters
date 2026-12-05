@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "E-post"
   },
+  "msg.preview.source.api": {
+    "message": "Förhandsvisningsdata från MailExtension-API:et"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Förhandsvisningsdata från den äldre kontexten (reservmetod)"
+  },
   "naming": {
     "message": "Namngivningsregler"
   },

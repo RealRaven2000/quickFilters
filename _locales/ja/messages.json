@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "メール"
   },
+  "msg.preview.source.api": {
+    "message": "MailExtension API からのプレビューデータ"
+  },
+  "msg.preview.source.legacy": {
+    "message": "従来のコンテキストからのプレビューデータ（代替手段）"
+  },
   "naming": {
     "message": "命名規則"
   },

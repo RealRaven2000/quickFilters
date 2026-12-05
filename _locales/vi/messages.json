@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "Thư"
   },
+  "msg.preview.source.api": {
+    "message": "Dữ liệu xem trước từ API MailExtension"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Dữ liệu xem trước từ ngữ cảnh cũ (phương án dự phòng)"
+  },
   "naming": {
     "message": "Quy tắc đặt tên"
   },

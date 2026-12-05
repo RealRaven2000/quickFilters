@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "Sähköposti"
   },
+  "msg.preview.source.api": {
+    "message": "Esikatselutiedot MailExtension-rajapinnasta"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Esikatselutiedot vanhasta kontekstista (varamenetelmä)"
+  },
   "naming": {
     "message": "Nimeämissäännöt"
   },

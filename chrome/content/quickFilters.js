@@ -1042,9 +1042,23 @@ var quickFilters = {
         return;
       }
 
-      const expectedMessageIds = new Set(
-        msgList.map((entry) => (entry.messageId || "").replace(/^<|>$/g, ""))
-      );
+      // Message-ID can be shared by different stored messages. Snapshot the
+      // source record identity before the move invalidates its header.
+      const getSourceIdentity = (header) => {
+        const folderURI = header?.folder?.URI ?? "";
+        const messageKey = header?.messageKey ?? "";
+        return folderURI !== "" && messageKey !== ""
+          ? JSON.stringify([folderURI, messageKey])
+          : "";
+      };
+      const expectedMessages = new Map();
+      for (const entry of msgList) {
+        // Missing identities must stay separate and use the timeout fallback.
+        const identity = getSourceIdentity(entry.msgHeader) || Symbol();
+        if (!expectedMessages.has(identity)) {
+          expectedMessages.set(identity, entry);
+        }
+      }
       const completedMessages = new Map();
       let listenerActive = false;
       let assistantStarted = false;
@@ -1094,14 +1108,14 @@ var quickFilters = {
             return;
           }
           for (let i = 0; i < sourceMessages.length; i++) {
-            const sourceId = (sourceMessages[i]?.messageId || "").replace(/^<|>$/g, "");
-            if (expectedMessageIds.has(sourceId) && destinationMessages[i]) {
-              completedMessages.set(sourceId, destinationMessages[i]);
+            const sourceIdentity = getSourceIdentity(sourceMessages[i]);
+            if (expectedMessages.has(sourceIdentity) && destinationMessages[i]) {
+              completedMessages.set(sourceIdentity, destinationMessages[i]);
             }
           }
-          if (completedMessages.size === expectedMessageIds.size) {
-            const completedList = [...expectedMessageIds].map((id) =>
-              util.makeMessageListEntry(completedMessages.get(id))
+          if (completedMessages.size === expectedMessages.size) {
+            const completedList = [...expectedMessages.keys()].map((identity) =>
+              util.makeMessageListEntry(completedMessages.get(identity))
             );
             startAssistant(completedList);
           }

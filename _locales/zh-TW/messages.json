@@ -1762,6 +1762,12 @@
   "msg.preview.title": {
     "message": "郵件"
   },
+  "msg.preview.source.api": {
+    "message": "來自 MailExtension API 的預覽資料"
+  },
+  "msg.preview.source.legacy": {
+    "message": "來自舊版上下文的預覽資料（備用方式）"
+  },
   "naming": {
     "message": "命名規則"
   },

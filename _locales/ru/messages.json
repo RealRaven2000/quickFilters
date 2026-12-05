@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "Письмо"
   },
+  "msg.preview.source.api": {
+    "message": "Данные предпросмотра из API MailExtension"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Данные предпросмотра из устаревшего контекста (резервный способ)"
+  },
   "naming": {
     "message": "Правила присваивания имен"
   },

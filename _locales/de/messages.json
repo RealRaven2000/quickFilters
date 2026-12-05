@@ -1840,6 +1840,12 @@
   "msg.preview.title": {
     "message": "E-Mail"
   },
+  "msg.preview.source.api": {
+    "message": "Vorschaudaten aus der MailExtension-API"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Vorschaudaten aus dem Legacy-Kontext (Ersatzlösung)"
+  },
   "naming": {
     "message": "Namensregeln"
   },

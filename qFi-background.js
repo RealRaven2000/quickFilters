@@ -1034,7 +1034,7 @@ function registerNotifyListener() {
         return { operationId, tabId: tabs[0].id, messages: ordered.map(message => ({
           messageId: message.id, folder: message.folder,
           author: message.author, recipients: message.recipients, subject: message.subject,
-          date: message.date, size: message.size,
+          date: message.date, size: message.size, flagged: message.flagged === true,
         })) };
       }
       case "UIListenersReady":

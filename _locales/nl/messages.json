@@ -1831,6 +1831,12 @@
   "msg.preview.title": {
     "message": "E-mail"
   },
+  "msg.preview.source.api": {
+    "message": "Voorbeeldgegevens uit de MailExtension-API"
+  },
+  "msg.preview.source.legacy": {
+    "message": "Voorbeeldgegevens uit de oude context (terugvaloptie)"
+  },
   "naming": {
     "message": "Naamregels"
   },
