@@ -228,7 +228,7 @@ const RENEW_REDUCTION = "20%";  // reduction for renewals
     }
 
     let title = document.getElementById("window-title");
-    title.innerText = messenger.i18n.getMessage("window-title", addonName);
+    title.innerText = messenger.i18n.getMessage("heading-updated", addonName);
 
     updateActions(addonName);
 
