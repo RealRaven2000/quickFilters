@@ -19,12 +19,6 @@
   "addon-authors-struggle": {
     "message": "Да би и даље били корисни, програмери додатака сада морамо да финансирамо ресурсе потребне за поправљање и преписивање како би наши корисници могли и даље имати користи од функционалности коју пружамо."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Прикажи асистента у новом HTML корисничком интерфејсу"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Отвара нову верзију асистента користећи HTML отпоран на промене у будућности. XUL ће бити укинут од стране Мозиле у будућности."
-  },
   "assistant.ux.stayFocused": {
     "message": "Zadrži prozor Asistenta iznad Thunderbirda"
   },

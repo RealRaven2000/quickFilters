@@ -19,12 +19,6 @@
   "addon-authors-struggle": {
     "message": "Da bomo še naprej koristni, moramo razvijalci dodatkov zdaj financirati vire, potrebne za popravljanje in prepisovanje, tako da bodo lahko naši uporabniki še naprej koristili funkcionalnost, ki jo ponujamo."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Prikaži pomočnika v novem uporabniškem vmesniku HTML"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Odpre novo različico pomočnika z uporabo sodobnega HTML-ja. XUL bo v prihodnosti ukinil Mozilla."
-  },
   "assistant.ux.stayFocused": {
     "message": "Obdrži okno Asistenta nad Thunderbirdom"
   },

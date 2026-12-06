@@ -280,7 +280,8 @@ END LICENSE BLOCK
     # [issue 403] Isolated native troubleshooter helpers in a factory with explicit dependencies
     # Tools > Test > Browser Storage editor now shows general settings instead of debug settings
 
-   6.15.2 - WIP
+   6.16 - WIP
+    # Removed the legacy XHTML filter assistant and its settings option
     # [issue 411] Show the changelog in a content tab and close restored tabs after 24 hours of inactivity
     # [issue 410] Hide the update announcement text in every toolbar button mode when the news label option is enabled
     # [issue 412] Restore settings page button and tab styling in Thunderbird 162
@@ -719,9 +720,8 @@ var quickFilters = {
               fA = Ci.nsMsgFilterAction.MarkFlagged; // ??
             }
             
-            const isAssistantModeHTML = quickFilters.Preferences.isAssistantModeHTML;
             const isFromMsgContext =
-              eventDetail && (isAssistantModeHTML ? theContext === "fromMessageContext" : true);
+              eventDetail && theContext === "fromMessageContext";
 
             // now really an async function:
             quickFilters.Worker.startFilterAssistant({
@@ -1486,7 +1486,7 @@ var quickFilters = {
       // this is very important as we need to restore the original MsgMoveMessage
       let promiseDone = async function () {
         let capture = null;
-        if (isCreateFilter && quickFilters.Preferences.isAssistantModeHTML) {
+        if (isCreateFilter) {
           let timer;
           try {
             capture = await Promise.race([
@@ -1517,7 +1517,7 @@ var quickFilters = {
           util.logDebugOptional("assistant.msg", `Preview timing: move/copy command returned at ${Date.now()}; completion is not awaited; messages=${messageList.length}`);
           // MOVED FILTER CREATION AFTER MESSAGES ARE MOVED.
           let fA = isCopy
-            ? Ci.nsMsgFilterAction.CopyToFolderMsgCopyMessage
+            ? Ci.nsMsgFilterAction.CopyToFolder
             : Ci.nsMsgFilterAction.MoveToFolder; // [issue 77]
           if (isCreateFilter) {
             worker.startFilterAssistant({

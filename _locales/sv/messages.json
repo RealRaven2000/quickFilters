@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Det här letar efter specialuttryck inom parenteser, t.ex. [frimärkssamlare] eller {veganer} och skapar ett filtervillkor baserat på dessa; många massutskick använder detta mönster, så det är mycket enkelt att använda."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Visa assistenten i det nya HTML-användargränssnittet"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Öppnar en ny version av assistenten som använder framtidssäker HTML. XUL kommer att tas bort av Mozilla i framtiden."
-  },
   "assistant.ux.stayFocused": {
     "message": "Håll assistentfönstret ovanför Thunderbird"
   },

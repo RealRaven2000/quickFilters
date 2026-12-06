@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Nó sẽ tìm kiếm các từ ngữ trong ngoặc đơn, ví dụ: [bộ sưu tập tem] hay {ăn chay} và tạo một điều kiện bộ lọc dựa trên đó; rất nhiều thư được cài đặt dùng mẫu này, nên nó thực sự rất dễ dùng."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Hiển thị Trợ lý trong giao diện HTML mới"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Mở phiên bản mới của Trợ lý sử dụng HTML có khả năng mở rộng trong tương lai. XUL sẽ bị Mozilla loại bỏ trong tương lai."
-  },
   "assistant.ux.stayFocused": {
     "message": "Giữ cửa sổ Trợ lý phía trên Thunderbird"
   },

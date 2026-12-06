@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "这种方式将查找括弧中的指定表达式，如[stamp collectors] 或 {vegans} 并基于此创建过滤器。很多邮件都是以这个模板建立的，因此很容易使用。"
   },
-  "assistant.ux.assistant.html": {
-    "message": "在新的 HTML 用户界面中显示助手"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "使用面向未来的 HTML 打开助手的新版本。XUL 将在未来被 Mozilla 废弃。"
-  },
   "assistant.ux.stayFocused": {
     "message": "将助手窗口保持在Thunderbird上方"
   },

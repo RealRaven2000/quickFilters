@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Hledá speciální výrazy v závorkách, např. [sběratelé známek] nebo {vegani}, a vytvoří podle nich podmínku filtru; mnoho hromadných e-mailů tento vzor používá, takže se velmi snadno používá."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Zobrazit asistenta v novém uživatelském rozhraní HTML"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Otevře novou verzi asistenta pomocí moderního HTML. XUL bude v budoucnu Mozillou zrušen."
-  },
   "assistant.ux.stayFocused": {
     "message": "Zachovat okno Asistenta nad Thunderbirdem"
   },

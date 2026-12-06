@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Dit zoekt naar speciale expressies tussen haakjes, b.v. [postzegelverzamelaars] of {veganisten}, en maakt op basis hiervan een filtervoorwaarde aan; veel e-mailgroepen gebruiken een dergelijk patroon, dus het is handig in gebruik."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Assistent weergeven in nieuwe HTML-gebruikersinterface"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Opent een nieuwe versie van de assistent met toekomstbestendige HTML. XUL wordt in de toekomst door Mozilla afgeschaft."
-  },
   "assistant.ux.stayFocused": {
     "message": "Assistentvenster boven Thunderbird houden"
   },

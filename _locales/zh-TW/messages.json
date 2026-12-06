@@ -186,12 +186,6 @@
   "assistant.templates.topic.description": {
     "message": "這將查找括號中的特殊表達式，例如 [集郵者]或{素食主義者}並根據這些創建過濾條件； 很多群發電子郵件都是使用這種模式設置的，因此它非常易於使用。"
   },
-  "assistant.ux.assistant.html": {
-    "message": "在新的 HTML 使用者介面中顯示助理"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "使用面向未來的 HTML 開啟助理的新版本。XUL 將在未來被 Mozilla 棄用。"
-  },
   "assistant.ux.stayFocused": {
     "message": "將助手視窗保持在Thunderbird上方"
   },

@@ -55,7 +55,6 @@ quickFilters._preferenceDefaults = {
     "searchterm.insertOnTop": false,
 
     // === ASSISTANT ===
-    "assistant.html": true,
     "assistant.exclude.trash": false,
     "assistant.exclude.junk": false,
     "assistant.exclude.archive": true,

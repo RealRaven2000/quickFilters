@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "This will look for special expressions in brackets, e.g. [stamp collectors] or {vegans} and create a filter condition based on these; a lot of mass email is set up using this pattern, so it is really easy to use."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Display Assistant in new HTML user interface"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Opens a new version of the assistant using future proof HTML. XUL will be deprecated by Mozilla in the future."
-  },
   "assistant.ux.stayFocused": {
     "message": "Keep Assistant window on top of Thunderbird"
   },
@@ -3117,11 +3111,11 @@
   },
   "whats-new-list": {
     "description": "🇬🇧 change log",
-    "message": "{sect}Maintenance Update 6.15.2{/sect}{L}Change logs are now shown in a content tab instead of a popup window. This is automatically removed after the following day unless visited again. [issue 411]{/L}{L}The text {+quickfiltersToolbarButton.updated} is now hidden in all button modes, if the option to hide news is enabled. [issue 410]{/L}{L}{/L}{sect}Maintenance Update 6.15.1{/sect}{L}Run multiple backups and restores on the same day while seeing your remaining trial sessions. [issue 193]{/L}{L}Create or merge filters from multiple selected messages and browse their previews from the assistant. Fixed previews when moving messages using the Thunderbird context menu. [issue 405] [issue 407]{/L}{L}The troubleshooter shows its remaining trial sessions and gives results more room, with compact controls and a collapsible checks panel. [issue 401]{/L}{L}A clearer, responsive Filter Assistant previews the actions of the selected merge target. Closing or cancelling it no longer sometimes prevents it from reopening. [issue 404]{/L}{L}A fully themed license registration tab replaces the old dialog. [issue 406]{/L}{sect}Highlights from version 6.15{/sect}{L}Multi-account filter backup and restore, with free trials for this Pro feature. [issue 193]{/L}{L}A dedicated filter troubleshooter to find and resolve filter problems. [issue 401]{/L}{L}Improved Pro feature trial tracking and refreshed trial allowances. [issue 400]{/L}"
+    "message": "{sect}Version 6.16{/sect}{L}The HTML Filter Assistant is now used for all filter creation and merging. Removed the legacy XHTML assistant and the option to switch back to it. [issue 414]{/L}{L}More reliable email previews when moving messages across accounts, with starred-message indicators and preview source labels. [issue 327]{/L}{L}Change logs now open in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. [issue 411]{/L}{L}The text {+quickfiltersToolbarButton.updated} is now hidden in all button modes when the option to hide news is enabled. [issue 410]{/L}{L}Restored settings page button and tab styling in Thunderbird 162. [issue 412]{/L}{L}Added guidance for selecting and backing up individual filters from one account. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}This update lets you run multiple backups and restores in a day using a single trial session, and makes the Filter Assistant clearer and more reliable.{/P}"
+    "message": "{P}This update makes the HTML Filter Assistant standard and improves email previews, settings and the update experience.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Maintenance Update $ver$. Important fixes and compatibility updates following the minor release, including urgent regressions.",

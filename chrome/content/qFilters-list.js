@@ -358,8 +358,7 @@ quickFilters.List = {
     // **************************************************************
     // *******   SYNCHRONOUS PART: Shows Filter Assistant!    *******
     // **************************************************************
-    if (prefs.isAssistantModeHTML) {
-      // to do: add code for new window!
+    {
       const requestId = util.createUniqueId("assistant_"); // e.g. timestamp or UUID
       util.logHighlightDebug("HTML Assistant", util.debugStyleImportant, `Request Id: ${requestId}`);
       const selFilters = [];
@@ -436,19 +435,6 @@ quickFilters.List = {
           mergeFilterIndex = xpcomIndex;
         }
       }
-    } else {
-      util.logDebugOptional("merge", "OPENING MODAL DIALOG\n==========================");
-      window.openDialog("chrome://quickfilters/content/filterTemplate.xhtml",
-        "quickfilters-filterTemplate",
-        "chrome,titlebar,centerscreen,modal,centerscreen,resizable=yes,accept=yes,cancel=yes",
-        params,
-        matchingFilters).focus(); // pass array of matching filters as additional arg
-      // user cancels:
-      if (!params.answer) {
-        while (matchingFilters.length) {matchingFilters.pop();}
-        return;
-      }
-      mergeFilterIndex = params.selectedMergedFilterIndex;
     }
     
     // is there an existing filter selected for merging?

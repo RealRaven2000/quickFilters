@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Esto va a buscar expresiones especiales entre paréntesis , por ejemplo, [ coleccionistas de sellos ] o { veganos}  y crear una condición de filtro en función de éstos ; una gran cantidad de correo electrónico masivo se configura usando este patrón , por lo que es muy fácil de usar ."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Mostrar el Asistente en la nueva interfaz de usuario HTML"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Abre una nueva versión del Asistente utilizando HTML preparado para el futuro. XUL será desaprobado por Mozilla en el futuro."
-  },
   "assistant.ux.stayFocused": {
     "message": "Mantener ventana del Asistente encima de Thunderbird"
   },

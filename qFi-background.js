@@ -941,7 +941,7 @@ const ExternalMessageApi = {
       {
         functionName: "getPref",
         description: "Reads a cached quickFilters preference value by key.",
-        parameters: [{ name: "key", description: "Preference key, for example assistant.html." }],
+        parameters: [{ name: "key", description: "Preference key, for example assistant.ui.stayFocused." }],
       },
       {
         functionName: "createFilter",
@@ -1456,11 +1456,7 @@ async function main() {
           messages: selectedMails,
         };
         // trigger win.quickFilters.doCommand(menuItem);
-        if (Preferences.get("assistant.html")) {
-          // displayAssistant(data);
-          // <== that won't work because we need the lgacry context of quickFIlters.Worker.createQuickFilterExec(..)
-          detail.context = "fromMessageContext";
-        }
+        detail.context = "fromMessageContext";
         messenger.NotifyTools.notifyExperiment({
           event: "doCommand",
           detail: detail,
@@ -1661,13 +1657,7 @@ async function main() {
         messages: info.selectedMessages,
       };
       // trigger win.quickFilters.doCommand(menuItem);
-      if (Preferences.get("assistant.html")) {
-        // call the new thingy with context="fromMessageContext"
-        // const data = { info, tab
-        // displayAssistant(data);
-        // <== that won't work because we need the lgacry context of quickFIlters.Worker.createQuickFilterExec(..)
-        detail.context = "fromMessageContext";
-      }
+      detail.context = "fromMessageContext";
 
       messenger.NotifyTools.notifyExperiment({
         event: "doCommand",

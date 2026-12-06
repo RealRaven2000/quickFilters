@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Isso procurará expressões especiais entre colchetes, por exemplo, [colecionadores de selos] ou {veganos} e criam uma condição de filtro com base neles; muitos e-mails em massa são configurados usando esse padrão, então é realmente fácil de usar."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Exibir o Assistente na nova interface HTML"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Abre uma nova versão do Assistente usando HTML preparado para o futuro. O XUL será descontinuado pela Mozilla no futuro."
-  },
   "assistant.ux.stayFocused": {
     "message": "Manter janela do Assistente acima do Thunderbird"
   },

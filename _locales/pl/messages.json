@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Spowoduje to wyszukanie specjalnych wyrażeń w nawiasach, np. [kolekcjonerzy znaczków] lub {weganie} i na ich podstawie utwórz filtr; Wiele masowych wiadomości e-mail jest konfigurowanych za pomocą tego wzorca, więc jest naprawdę łatwy w użyciu."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Wyświetl asystenta w nowym interfejsie HTML"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Otwiera nową wersję asystenta przy użyciu nowoczesnego HTML. XUL zostanie w przyszłości wycofany przez Mozillę."
-  },
   "assistant.ux.stayFocused": {
     "message": "Utrzymuj okno Asystenta nad Thunderbirdem"
   },

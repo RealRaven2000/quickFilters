@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Tämä etsii sulkeissa erityisiä lausekkeita, esim. [leimankerääjät] tai {vegaanit} ja luo suodatinehto näiden perusteella; Paljon massaviestejä on määritetty käyttämällä tätä mallia, joten sitä on todella helppo käyttää."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Näytä avustaja uudessa HTML-käyttöliittymässä"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Avaa avustajan uuden version, joka käyttää tulevaisuuden kestävää HTML:ää. XUL poistuu käytöstä Mozillan toimesta tulevaisuudessa."
-  },
   "assistant.ux.stayFocused": {
     "message": "Pidä Assistant-ikkuna Thunderbirdin päällä"
   },

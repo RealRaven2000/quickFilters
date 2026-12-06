@@ -1051,12 +1051,6 @@ quickFilters.Worker = {
             date: theDate,
             msgCount: messageList.length,
           };
-          let paramsForWindow = {
-            answer: null,
-            selectedMergedFilterIndex: -1,
-            cmd: "new",
-            preview: preview,
-          };
           /** we have retrieved the message and got the necessary information that it is a 
               suitable candidate to create a filter from, now select a template
               => quickFilters.Assistant.loadAssistant() is called
@@ -1164,7 +1158,7 @@ quickFilters.Worker = {
 
           let isCancelled = false;
           let selectedMergedFilterIndex = -1;
-          if (quickFilters.Preferences.isAssistantModeHTML) {
+          {
             const requestId = util.createUniqueId("assistant_"); // e.g. timestamp or UUID
             util.logHighlightDebug(
               "HTML Assistant",
@@ -1297,32 +1291,6 @@ quickFilters.Worker = {
                   selectedMergedFilterIndex = xpcomIndex;
                 }
               }
-            }
-          } else {
-            // LEGACY CODE
-            const win = await window
-              .openDialog(
-                "chrome://quickfilters/content/filterTemplate.xhtml",
-                "quickfilters-filterTemplate",
-                "chrome,titlebar,alwaysRaised,modal,resizable,cancel,extra1,extra2,centerscreen",
-                paramsForWindow,
-                matchingFilters
-              )
-              .focus(); // pass array of matching filters as additional arg
-
-            quickFilters.Util.logDebug("After openDialog - filterTemplate.xhtml", {
-              win: win,
-              p: paramsForWindow,
-            });
-            params = paramsForWindow;
-            isCancelled = !params.answer;
-            selectedMergedFilterIndex = params.selectedMergedFilterIndex;
-            if (
-              !isCancelled &&
-              typeof params.template === "string" &&
-              params.template.trim()
-            ) {
-              await prefs.setCurrentFilterTemplate(params.template);
             }
           }
 

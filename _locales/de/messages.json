@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Durchsucht den Betreff nach 'eingeklammerten' Ausdrücken, wie z.B. [amo-editors] oder {Kegelclub} und erzeugt daraus Filterbedingungen; viele Mail-Listen benutzen diese Methode, da sie einfach zu konfigurieren und benutzen ist."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Assistenten in neuer HTML-Benutzeroberfläche anzeigen"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Öffnet die neue Version des Assistenten mit zukunftssicherem HTML. XUL wird in Zukunft von Mozilla abgeschafft."
-  },
   "assistant.ux.stayFocused": {
     "message": "Assistentenfenster über Thunderbird halten"
   },

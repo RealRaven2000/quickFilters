@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "Критерий фильтра для сообщений со скобками в теме, как то [нумизматы] или {вегетарианцы}; фильтруются многие массовые рассылки, которые пользуются этим приемом."
   },
-  "assistant.ux.assistant.html": {
-    "message": "Показать помощника в новом HTML-интерфейсе"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "Открывает новую версию помощника с использованием перспективного HTML. В будущем XUL будет удалён Mozilla."
-  },
   "assistant.ux.stayFocused": {
     "message": "Держать окно Помощника над Thunderbird"
   },

@@ -201,12 +201,6 @@
   "assistant.templates.topic.description": {
     "message": "これは特別な括弧 ([切手収集]や{菜食主義} など) で囲まれた文字列に基づくフィルタ条件を作成します。多くのメーリングリストなどの件名でこのような書き方がされているので、簡単に使用できます。"
   },
-  "assistant.ux.assistant.html": {
-    "message": "新しい HTML ユーザーインターフェースでアシスタントを表示"
-  },
-  "assistant.ux.assistant.html.tooltip": {
-    "message": "将来性のある HTML を使用したアシスタントの新バージョンを開きます。XUL は将来的に Mozilla により廃止されます。"
-  },
   "assistant.ux.stayFocused": {
     "message": "Assistantウィンドウをthunderbirdの上に表示"
   },

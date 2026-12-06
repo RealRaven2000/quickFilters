@@ -1,0 +1,217 @@
+quickFilters {CREATEFILTER} 12:34:26.564  [27769 ms]   
+ startFilterAssistant() - [1] current template - before assistant: "quickFilterCustomTemplate: from name + email" qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.EXEC} 12:34:26.564  [0 ms]   
+ createFilterQuickFilterExec() start 
+Object { sourceFolder: XPCWrappedNative_NoHelper, targetFolder: XPCWrappedNative_NoHelper, messageList: (1) […], filterAction: -1, filterActionExt: "Archive", isMsgContext: false, context: "wrappedArchive" }
+qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:26.567  [3 ms]   
+ Message(
+  sourceFolder=Inbox
+  target folder=Inbox
+  message Id=6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com
+  author=Google <no-reply@accounts.google.com>
+  subject=Security alert
+  recipients=thunderbirddaily67@gmail.com
+  filterAction=-1
+  cc=
+  bcc=
+  author=Google <no-reply@accounts.google.com>
+) qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.REFRESHHEADERS} 12:34:26.567  [0 ms]   
+ folders: INBOX, INBOX qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.REFRESHHEADERS} 12:34:26.567  [0 ms]   
+ cloning header[0] in Inbox ... qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.REFRESHHEADERS} 12:34:26.568  [1 ms]   
+ COPIED     ***********************
+ property messageId                 : 6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com - string
+ property messageKey                : 1153 - number
+ property accountKey                :  - string
+ property author                    : Google <no-reply@accounts.google.com> - string
+ property subject                   : =?utf-8?q?Security_alert?= - string
+ property recipients                : thunderbirddaily67@gmail.com - string
+ property ccList                    :  - string
+ property bccList                   :  - string
+ property mime2DecodedAuthor        : Google <no-reply@accounts.google.com> - string
+ property mime2DecodedSubject       : Security alert - string
+ property mime2DecodedRecipients    : thunderbirddaily67@gmail.com - string
+ property date                      : 1698346464000000 - number
+ property dateInSeconds             : 1698346464 - number
+ property lineCount                 : 169 - number
+ property priority                  : 1 - number
+ property isFlagged                 : false - boolean
+STRING PROPERTIES  **********
+ property PreviewText               :  - string
+ property Keywords                  :  - string
+NOT COPIED     *******************
+ property label                     : undefined - undefined
+ property Charset                   : undefined - undefined
+qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:26.568  [0 ms]   
+ Message(
+  [Inbox] restore messageList[0] Id =6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com
+  target folder=Inbox
+  message Id=6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com
+  author=Google <no-reply@accounts.google.com>
+  subject=Security alert
+  recipients=thunderbirddaily67@gmail.com
+  filterAction=
+  cc=
+  bcc=
+  author=Google <no-reply@accounts.google.com>
+) qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER.REFRESHHEADERS} 12:34:26.568  [0 ms]   
+ cloned header[0] qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:26.568  [0 ms]   
+  Starting source folder validation for Inbox
+ current template: "quickFilterCustomTemplate: from name + email"
+qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:26.568  [0 ms]   
+ Validation passed: server of sourceFolder Inbox can have filters qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.51  [483 ms]   
+ messageList.length = 1 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.51  [0 ms]   
+ got msg; messageKey=1153 qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.51  [0 ms]   
+ Message(
+  messageKey=1153
+  target folder=Inbox
+  message Id=6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com
+  author=Google <no-reply@accounts.google.com>
+  subject=Security alert
+  recipients=thunderbirddaily67@gmail.com
+  filterAction=-1
+  cc=
+  bcc=
+  author=Google <no-reply@accounts.google.com>
+) qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.52  [1 ms]   
+ parsing msg header... qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.52  [0 ms]   
+ emailAddress = no-reply@accounts.google.com, ccAddress = N/A, bccAddress = N/A qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.52  [0 ms]   
+ message header parsed. qFilters-utils.js:1093:13
+quickFilters {CREATEFILTER} 12:34:27.52  [0 ms]   
+ previewText=(empty) qFilters-utils.js:1093:13
+HTML Assistant Request Id: assistant_6b155653 qFilters-utils.js:1066:13
+quickFilters {ASSISTANT.MSG} 12:34:27.56  [4 ms]   
+ Preview conversion: request=assistant_6b155653, apiId=29, type=number, headerId=6143ac0f-7b54-4cbb-90d3-fdcecffafda9@notifications.google.com, time=1796560467056 qFilters-utils.js:1093:13
+quickFilters {BUILDFILTER} 12:34:27.56  [0 ms]   
+ Calling background with function: quickFiltersAssistant
+Current template: "quickFilterCustomTemplate: from name + email" 
+Object { func: "quickFiltersAssistant", context: "wrappedArchive", preview: {…}, requestId: "assistant_6b155653", selectedApiMessages: (1) […], movePreview: null, filterAction: -1, filterActionExt: "Archive", sourceFolder: {…}, targetFolder: {…} }
+qFilters-utils.js:1093:13
+=========================
+BACKGROUND LISTENER received: quickFiltersAssistant
+========================= qFi-background.js:998:15
+quickFilters 12:34:27.58  [2 ms]   
+ displayAssistant()
+context=wrappedArchive
+requestId=assistant_6b155653 qFilters-utils.js:971:13
+quickFilters 12:34:27.59  [1 ms]   
+ assistantURL=moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.html qFilters-utils.js:971:13
+quickFilters 12:34:27.59  [0 ms]   
+ url=moz-extension://e25051b7-7b75-4282-8032-c438e8d1a5da/html/filterAssistant.html qFilters-utils.js:971:13
+WebExtensions: quickFilters - filtersAPI.getFilters() implementation.js:157
+quickFilters 12:34:27.60  [1 ms]   
+ FiltersAPI.getFilters(imap://thunderbirddaily67%40gmail.com@imap.gmail.com/INBOX) qFilters-utils.js:971:13
+quickFilters 12:34:27.61  [1 ms]   
+ found 87 filters for server[server1] thunderbirddaily 67. Iterating... qFilters-utils.js:971:13
+Selected Mails from API: 
+Array [ {…} ]
+qFi-background.js:480:13
+selectedFilters: undefined qFi-background.js:481:13
+WebExtensions: quickFilters - filtersAPI.getFilters() implementation.js:157
+quickFilters 12:34:27.479  [418 ms]   
+ FiltersAPI.getFilters(mailbox://nobody@Local%20Folders) qFilters-utils.js:971:13
+quickFilters 12:34:27.480  [1 ms]   
+ found 11 filters for server[server2] Local Folders. Iterating... qFilters-utils.js:971:13
+quickFilters API resolveAssistant(assistant_6b155653) called with result: success, params: [object Object] qFilters-utils.js:1066:13
+quickFilters API Resolving assistant_6b155653 with Result: 
+Object { result: "success", params: {…} }
+qFilters-utils.js:1066:13
+quickFilters {BUILDFILTER} 12:34:29.725  [2245 ms]   
+ buildFilter() called with params:  
+Object { sourceFolder: XPCWrappedNative_NoHelper, targetFolder: XPCWrappedNative_NoHelper, messageList: (1) […], messageDb: XPCWrappedNative_NoHelper, filterAction: -1, matchingFilters: [], filtersList: XPCWrappedNative_NoHelper, mergeFilterIndex: -1, emailAddress: "no-reply@accounts.google.com", ccAddress: "", … }
+qFilters-utils.js:1093:13
+quickFilters {BUILDFILTER} 12:34:29.726  [1 ms]   
+ Using template: quickFilterCustomTemplate: from name + email qFilters-utils.js:1093:13
+quickFilters {BUILDFILTER} 12:34:29.726  [0 ms]   
+ 11 custom Template Filters found qFilters-utils.js:1093:13
+quickFilters 12:34:29.727  [1 ms]   
+ getIdentityMailAddresses() qFilters-utils.js:971:13
+quickFilters 12:34:29.727  [0 ms]   
+ getIdentityMailAddresses() found account without identities: account7 qFilters-utils.js:971:13
+quickFilters 12:34:29.727  [0 ms]   
+ getIdentityMailAddresses() found account without identities: account2 qFilters-utils.js:971:13
+quickFilters {DEFAULT} 12:34:29.727  [0 ms]   
+ getIdentityMailAddresses - retrieved 2 Addresses qFilters-utils.js:1093:13
+quickFilters {BUILDFILTER} 12:34:29.727  [0 ms]   
+ build name for filter action: -1 qFilters-utils.js:1093:13
+quickFilters {BUILDFILTER} 12:34:29.727  [0 ms]   
+ Applying filter template: custom qFilters-utils.js:1093:13
+quickFilters 12:34:29.727  [0 ms]   
+ slideAlert(Creating Custom Filter from quickFilterCustomTemplate: from name + email..., quickFilters) qFilters-utils.js:971:13
+=========================
+BACKGROUND LISTENER received: slideAlert
+========================= qFi-background.js:998:15
+quickFilters 12:34:29.731  [4 ms]   
+ Mailer has no manners, trying to decode string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+quickFilters 12:34:29.731  [0 ms]   
+ ...decoded string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+Appending search term: from,contains,no-reply@accounts.google.com qFilters-utils.js:1066:13
+quickFilters 12:34:29.731  [0 ms]   
+ Mailer has no manners, trying to decode string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+quickFilters 12:34:29.731  [0 ms]   
+ ...decoded string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+Appending search term: from,contains,Google qFilters-utils.js:1066:13
+quickFilters 12:34:29.732  [1 ms]   
+ Mailer has no manners, trying to decode string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+quickFilters 12:34:29.732  [0 ms]   
+ ...decoded string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+Appending search term: from,contains,accounts.google.com qFilters-utils.js:1066:13
+quickFilters 12:34:29.733  [1 ms]   
+ Mailer has no manners, trying to decode string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+quickFilters 12:34:29.733  [0 ms]   
+ ...decoded string: Google <no-reply@accounts.google.com> qFilters-utils.js:971:13
+Appending search term: from,contains,google qFilters-utils.js:1066:13
+quickFilters 12:34:29.734  [1 ms]   
+ Archiving filter will not be built, because FiltaQuilla has archiving disabled. qFilters-utils.js:971:13
+quickFilters 12:34:29.735  [1 ms]   
+ Adding new Filter '{1} - no-reply@accounts.google.com - Google - accounts.google.com - google' for email no-reply@accounts.google.com: current filter list has: 87 items qFilters-utils.js:971:13
+=========================
+BACKGROUND LISTENER received: getAssistantMode
+========================= qFi-background.js:998:15
+=========================
+BACKGROUND LISTENER received: getLicenseInfo
+========================= qFi-background.js:998:15
+=========================
+BACKGROUND LISTENER received: getPlatformInfo
+========================= qFi-background.js:998:15
+=========================
+BACKGROUND LISTENER received: getBrowserInfo
+========================= qFi-background.js:998:15
+=========================
+BACKGROUND LISTENER received: getAddonInfo
+========================= qFi-background.js:998:15
+NotFoundError: No such JSProcessActor 'BrowserToolboxDevToolsProcess' qFilters-worker.js:2513:14
+quickFilters {CREATEFILTER.EXEC} 12:35:22.705  [52970 ms]   
+ createFilterQuickFilterExec() returns 1 (success) qFilters-utils.js:1093:13
+quickFilters 12:35:22.705  [0 ms]   
+ createQuickFilter() lock released. qFilters-utils.js:971:13
+quickFilters {CREATEFILTER} 12:35:22.705  [0 ms]   
+ startFilterAssistant() - [2] current template after createQuickFilter(): "quickFilterCustomTemplate: from name + email" 1 qFilters-utils.js:1093:13
+quickFilters {MSGMOVE} 12:35:22.705  [0 ms]   
+ After calling startFilterAssistant() qFilters-utils.js:1093:13
+quickFilters {EVENTS,MSGMOVE} 12:35:22.718  [13 ms]   
+ FolderListener.onMessageAdded() [xpconnect wrapped nsIMsgDBHdr] qFilters-utils.js:1093:13
+Message displayed in tab 1: SmartTemplates - issue 305 (firstname, lastname) st-background.js:2123:15
+Missing resource in locale de: devtools/client/toolbox.ftl
+Missing resource in locale fr: devtools/client/toolbox.ftl
+Missing resource in locale pl: devtools/client/toolbox.ftl
+Missing resource in locale sv-SE: devtools/client/toolbox.ftl
+Missing resource in locale pt-BR: devtools/client/toolbox.ftl
+Missing resource in locale ja: devtools/client/toolbox.ftl
+Missing resource in locale el: devtools/client/toolbox.ftl
+Missing resource in locale nl: devtools/client/toolbox.ftl
+Missing resource in locale it: devtools/client/toolbox.ftl
+Missing resource in locale nb-NO: devtools/client/toolbox.ftl
