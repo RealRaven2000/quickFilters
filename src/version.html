@@ -205,15 +205,34 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
  
 -->
 
-<a name="6.15.2"> &nbsp; </a>
+<a name="6.16"> &nbsp; </a>
 <li>
   <h4>
-	<a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.15.2" 
+	<a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.16" 
 		 onclick="alert('This is still Work in Progress!\nPlease mail me if you want a preview version for testing.')">
-     quickFilters 6.15.2 - WIP</a>
+     quickFilters 6.16 - WIP</a>
 	</h4>
   <h5 class="inList"> Improvements </h5>
   <ul>
+
+    <li>
+      <strong>Filter assistant:</strong> 
+      The HTML assistant is now used for all filter creation and merging, 
+      including profiles that previously selected the legacy interface. 
+      Removed the XHTML dialog and the setting for switching between assistants. 
+      The existing HTML assistant workflow is preserved. 
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/414">[issue 414]</a>
+    </li>
+    <li>
+      <strong>Email Preview Enhancements:</strong>
+      Improved preview handling when dropping messages onto the folder tree, especially
+      across accounts. Captured message details provide a fallback if Thunderbird cannot
+      retrieve the preview, and messages sharing a Message-ID are kept separate.
+      Starred messages now show a star, and a label identifies the preview data source.
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/327">[issue 327]</a>
+      <br>
+      <img src="img/assistant-preview-star+preview-source.png" alt="Assistant Preview" />
+    </li>
     <li>
       <strong>Toolbar news indicator:</strong> 
       Keep the “quickFilters updated!” announcement hidden in all button modes when 
@@ -222,8 +241,7 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
     </li>
     <li>
       <strong>Changelog tab:</strong> 
-      Open change logs in a Thunderbird content tab. A restored tab closes at startup after 
-      24 hours without being viewed. 
+      Open change logs in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. 
       <a href="https://github.com/RealRaven2000/quickFilters/issues/411">[issue 411]</a>
     </li>
     <li>
