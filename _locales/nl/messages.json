@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "De filteractie ‘$action$’ is niet beschikbaar.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "De zoekvoorwaarde ‘$term$’ is niet beschikbaar.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Installeer zo nodig FiltaQuilla, schakel de actie Bericht archiveren in en controleer opnieuw. Na het wijzigen van actie-instellingen moet Thunderbird mogelijk opnieuw worden gestart."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "De filtervereisten konden niet worden gecontroleerd. Probeer het opnieuw."
+  },
+  "assistant.warnings.retry": {
+    "message": "Opnieuw controleren"
+  },
+  "assistant.action.archive": {
+    "message": "Bericht archiveren"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

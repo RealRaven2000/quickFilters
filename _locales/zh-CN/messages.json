@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "过滤器操作“$action$”不可用。",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "搜索条件“$term$”不可用。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "如有需要，请安装 FiltaQuilla，启用其“归档邮件”操作，然后重新检查。 更改操作设置后可能需要重启 Thunderbird。"
+  },
+  "assistant.warnings.validation-error": {
+    "message": "无法检查过滤器要求。请重试。"
+  },
+  "assistant.warnings.retry": {
+    "message": "重新检查"
+  },
+  "assistant.action.archive": {
+    "message": "归档邮件"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

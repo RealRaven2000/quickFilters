@@ -4,6 +4,10 @@
   --dialogcolor: #191919;
   --color-white: #fff;
   --color-gray-80: #27272a;
+  /* Match the warning panel in the settings license tab. */
+  --assistant-notice-background: #fff7e6;
+  --assistant-notice-color: #72511f;
+  --assistant-notice-border: #dfbd7f;
 }
 /* for some reason the theme media selector doesn't work yet */
 @media (prefers-color-scheme: dark) {
@@ -11,6 +15,9 @@
     --box-background-color:var(--color-gray-80);
     --dialogbackground: #191919;
     --dialogcolor: rgb(241, 243, 250);
+    --assistant-notice-background: #382f20;
+    --assistant-notice-color: #f1d39e;
+    --assistant-notice-border: #80673d;
   }
 }
 
@@ -388,21 +395,35 @@ footer, #main {
   border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 }
 
-#btnNext {
+#btnNext, #retryAssistantValidation {
   background-color: #0a84ff; /* Tb primary blue */
   color: white;
-  border: none;
+  border: none !important; /* Keep hover/active theme rules from changing dimensions. */
 }
 
-#btnNext:hover {
+#btnNext:enabled:hover, #retryAssistantValidation:enabled:hover {
   background-color: #0060df !important;
   color: #fff !important;
-  border: var(--button-hover-border) !important;
+  outline: var(--button-hover-border);
+  outline-offset: 0;
 }
 
-#btnNext, #btnCancel {
+#btnNext:focus-visible, #retryAssistantValidation:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+#btnNext, #btnCancel, #retryAssistantValidation {
+  cursor: pointer;
   padding: 6px 12px !important;
   border-radius: 4px !important;
+}
+
+#btnNext:disabled {
+  background: var(--box-background-color) !important;
+  color: color-mix(in srgb, var(--dialogcolor) 45%, var(--box-background-color)) !important;
+  border: none !important;
+  cursor: pointer;
 }
 
 button:focus {
@@ -413,4 +434,51 @@ button:focus {
 button {
   background: var(--box-background-color);
   color: var(--dialogcolor);
+}
+/* Dependency warnings stay outside the page deck, including when merge is skipped. */
+#assistantWarnings {
+  font-size: 0.85em;
+  line-height: 1.5;
+  margin-block: 0.5em;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+#assistantWarnings[hidden] { display: none; }
+#assistantWarningList {
+  position: relative;
+  border: 1px solid var(--assistant-notice-border);
+  border-inline-start-width: 3px;
+  border-radius: 8px;
+  background: var(--assistant-notice-background);
+  color: var(--assistant-notice-color);
+  margin: 0 0 0.5em;
+  padding: 12px 16px;
+  padding-inline-start: calc(16px + 1.3em);
+  max-height: 12em;
+  overflow-y: auto;
+}
+#assistantWarningList li + li { margin-top: 0.5em; }
+/* Preserve the text's exact layout while the retry is in progress. */
+#assistantWarnings[aria-busy="true"] #assistantWarningList li {
+  visibility: hidden;
+}
+#assistantWarnings[aria-busy="true"] #assistantWarningList::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.8em;
+  height: 1.8em;
+  border: 3px solid var(--assistant-notice-border);
+  border-top-color: var(--assistant-notice-color);
+  border-radius: 50%;
+  animation: assistant-validation-spin 0.6s linear infinite;
+}
+@keyframes assistant-validation-spin {
+  to { transform: rotate(360deg); }
+}
+#retryAssistantValidation {
+  display: block;
+  margin-inline-start: auto;
+  font-size: inherit;
 }

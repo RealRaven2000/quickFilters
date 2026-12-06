@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "L’action de filtre « $action$ » est indisponible.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Le critère de recherche « $term$ » est indisponible.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Installez FiltaQuilla si nécessaire, activez son action Archiver le message, puis vérifiez à nouveau. La modification des paramètres des actions peut nécessiter un redémarrage de Thunderbird."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Impossible de vérifier les prérequis du filtre. Veuillez réessayer."
+  },
+  "assistant.warnings.retry": {
+    "message": "Vérifier à nouveau"
+  },
+  "assistant.action.archive": {
+    "message": "Archiver le message"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Filteråtgärden ”$action$” är inte tillgänglig.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Sökvillkoret ”$term$” är inte tillgängligt.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Installera FiltaQuilla vid behov, aktivera åtgärden Arkivera meddelande och kontrollera igen. Ändringar av åtgärdsinställningarna kan kräva att Thunderbird startas om."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Det gick inte att kontrollera filtrets krav. Försök igen."
+  },
+  "assistant.warnings.retry": {
+    "message": "Kontrollera igen"
+  },
+  "assistant.action.archive": {
+    "message": "Arkivera meddelande"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

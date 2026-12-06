@@ -36,6 +36,11 @@
       <button id="quickFiltersBtnHelp" title="Support"></button>
     </header>
 
+    <aside id="assistantWarnings" hidden role="alert" aria-live="polite">
+      <ul id="assistantWarningList"></ul>
+      <button type="button" id="retryAssistantValidation">__MSG_assistant.warnings.retry__</button>
+    </aside>
+
     <!-- Assistant Step Area -->
     <main id="assistantDeck" class="flex-grow scrollable" currentStep="stepMerge">
       <!-- We'll dynamically show/hide .step containers inside here -->

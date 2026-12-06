@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Действие фильтра «$action$» недоступно.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Условие поиска «$term$» недоступно.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "При необходимости установите FiltaQuilla, включите действие «Архивировать сообщение» и повторите проверку. Изменение настроек действий может потребовать перезапуска Thunderbird."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Не удалось проверить требования фильтра. Повторите попытку."
+  },
+  "assistant.warnings.retry": {
+    "message": "Проверить снова"
+  },
+  "assistant.action.archive": {
+    "message": "Архивировать сообщение"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

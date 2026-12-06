@@ -70,7 +70,7 @@ const startup = async () => {
     // Ignore Enter on elements where it has its own default behavior
     if (
       ev.key === "Enter" &&
-      ev.target.matches("textarea, input[type=checkbox], input[type=radio]")
+      ev.target.matches("button, textarea, input[type=checkbox], input[type=radio]")
     ) {
       return; // let default happen
     }

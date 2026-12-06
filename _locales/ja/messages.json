@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "フィルターのアクション「$action$」は利用できません。",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "検索条件「$term$」は利用できません。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "必要に応じて FiltaQuilla をインストールし、「メッセージをアーカイブ」アクションを有効にしてから、もう一度確認してください。 アクションの設定を変更した場合、Thunderbird の再起動が必要になることがあります。"
+  },
+  "assistant.warnings.validation-error": {
+    "message": "フィルターの要件を確認できませんでした。もう一度お試しください。"
+  },
+  "assistant.warnings.retry": {
+    "message": "もう一度確認"
+  },
+  "assistant.action.archive": {
+    "message": "メッセージをアーカイブ"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

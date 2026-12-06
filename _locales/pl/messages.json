@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Działanie filtra „$action$” jest niedostępne.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Warunek wyszukiwania „$term$” jest niedostępny.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "W razie potrzeby zainstaluj FiltaQuilla, włącz działanie Archiwizuj wiadomość i sprawdź ponownie. Zmiana ustawień działań może wymagać ponownego uruchomienia Thunderbirda."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Nie udało się sprawdzić wymagań filtra. Spróbuj ponownie."
+  },
+  "assistant.warnings.retry": {
+    "message": "Sprawdź ponownie"
+  },
+  "assistant.action.archive": {
+    "message": "Archiwizuj wiadomość"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

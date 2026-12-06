@@ -20,6 +20,12 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
       });
     };
     const t = (key, substitutions = []) => context.extension.localeData.localizeMessage(key, substitutions.map(String));
+    const validationScope = {};
+    loadPackageScript("chrome/content/api/filtersAPI/assistant-validation.js", validationScope);
+    const { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
+    const validateAssistantDependencies = validationScope.createAssistantValidation({
+      MailServices, Components, getFolder: uri => MailUtils.getExistingFolder(uri),
+    });
     // Summary initialization is optional: failure must never break filter discovery.
     let summarizeActions;
     const getFilterActionText = async (filter) => {
@@ -28,7 +34,9 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
         loadPackageScript("chrome/content/api/filtersAPI/action-summary.js", actionSummaryScope);
         // Reuse the mail window's native constructor; no sandbox or new window binding.
         const Localization = Services.wm.getMostRecentWindow("mail:3pane")?.Localization;
-        if (!Localization) throw new Error("Mail window Localization unavailable");
+        if (!Localization) {
+          throw new Error("Mail window Localization unavailable");
+        }
         summarizeActions = actionSummaryScope.createFilterActionSummary({
           MailServices, ChromeUtils, Components, t, Localization,
         });
@@ -52,6 +60,7 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
       getSessionStorage: () => context.apiCan.findAPIPath("storage").session });
     return {
       FiltersAPI: {
+        validateAssistantDependencies: async request => validateAssistantDependencies(request),
         getFilterActionText: async (filter) => getFilterActionText(filter),
         getTroubleshooterInfo: async () => troubleshooterAPI.getTroubleshooterInfo(),
         beginTroubleshooting: async () => troubleshooterAPI.beginTroubleshooting(),

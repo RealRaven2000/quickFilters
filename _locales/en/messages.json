@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "The filter action “$action$” is unavailable.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "The search term “$term$” is unavailable.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Install FiltaQuilla if needed, enable its Archive Message action, then check again. Reconfiguring actions may require a Thunderbird restart."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Could not check the filter requirements. Please try again."
+  },
+  "assistant.warnings.retry": {
+    "message": "Check again"
+  },
+  "assistant.action.archive": {
+    "message": "Archive Message"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

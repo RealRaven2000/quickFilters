@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "篩選器動作「$action$」無法使用。",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "搜尋條件「$term$」無法使用。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "如有需要，請安裝 FiltaQuilla，啟用其「封存郵件」動作，然後重新檢查。 變更動作設定後可能需要重新啟動 Thunderbird。"
+  },
+  "assistant.warnings.validation-error": {
+    "message": "無法檢查篩選器需求。請再試一次。"
+  },
+  "assistant.warnings.retry": {
+    "message": "重新檢查"
+  },
+  "assistant.action.archive": {
+    "message": "封存郵件"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

@@ -147,9 +147,14 @@ function resizeWindowToContent() {
     return;
   }
 
-  const stepHeight = getTotalHeight(activeStep);
+  // Keep the warning and template choices in view; details remain scrollable below.
+  const compact = activeStep.id === "stepDetail" &&
+    quickFilters.Assistant.warnings.some(warning => warning.blocking);
+  const stepHeight = getTotalHeight(compact ? activeStep.querySelector(".step") : activeStep);
   const footerHeight = getTotalHeight(footer);
   const headerHeight = getTotalHeight(header);
+  const warningBox = document.getElementById("assistantWarnings");
+  const warningHeight = warningBox && !warningBox.hidden ? getTotalHeight(warningBox) : 0;
   const style = window.getComputedStyle(main);
   const captionHeight = window.outerHeight - window.innerHeight;
   const mainPaddingTop = parseInt(style.paddingTop, 10);
@@ -157,7 +162,7 @@ function resizeWindowToContent() {
   const EXTRA_PADDING = 20;
 
   const desiredHeight =
-    captionHeight + stepHeight + footerHeight + headerHeight + mainPaddingTop + EXTRA_PADDING;
+    captionHeight + stepHeight + footerHeight + headerHeight + warningHeight + mainPaddingTop + EXTRA_PADDING;
 
   const currentHeight = captionHeight + window.innerHeight;
 
@@ -281,6 +286,113 @@ quickFilters.Assistant = {
     return true;
   },
 
+  validationRequest: 0,
+  validationPending: true,
+  warnings: [],
+
+  renderWarnings: function (warnings) {
+    const wasBlocked = this.warnings.some(warning => warning.blocking);
+    this.warnings = warnings;
+    const list = document.getElementById("assistantWarningList");
+    list.replaceChildren();
+    for (const warning of warnings) {
+      const substitutions = (warning.substitutions || []).map(value =>
+        value.messageKey ? messenger.i18n.getMessage(value.messageKey) : value.text || "");
+      const item = document.createElement("li");
+      item.textContent = messenger.i18n.getMessage(warning.messageKey, substitutions);
+      if (warning.helpMessageKey) {
+        item.textContent += " " + messenger.i18n.getMessage(warning.helpMessageKey);
+      }
+      list.appendChild(item);
+    }
+    document.getElementById("assistantWarnings").hidden = !warnings.length;
+    this.enableCreate(!this.validationPending);
+    const isBlocked = warnings.some(warning => warning.blocking);
+    if (this.initialised && wasBlocked !== isBlocked) {
+      if (isBlocked) {
+        document.getElementById("main").scrollTop = 0;
+      }
+      resizeWindowToContent();
+    }
+  },
+
+  validationSelection: function () {
+    const isMerge = document.getElementById("chkMerge").checked;
+    return {
+      // Do not block reaching the template page because of a previously selected template.
+      template: this.currentPage === "stepDetail" ? this.TemplateList.value || "" : "",
+      mergeFilter: isMerge ? this.mergeCandidates?.[this.MatchedFilters.selectedIndex] || null : null,
+    };
+  },
+
+  retryValidation: async function () {
+    const panel = document.getElementById("assistantWarnings");
+    const button = document.getElementById("retryAssistantValidation");
+    button.disabled = true;
+    panel.setAttribute("aria-busy", "true");
+    try {
+      await this.validateSelection(true);
+    } finally {
+      panel.removeAttribute("aria-busy");
+      button.disabled = false;
+    }
+  },
+
+  validateSelection: async function (showProgress = false) {
+    const minimumDisplay = showProgress
+      ? new Promise(resolve => window.setTimeout(resolve, 500))
+      : null;
+    const serial = ++this.validationRequest;
+    const selection = this.validationSelection();
+    const selectionKey = JSON.stringify(selection);
+    this.validationPending = true;
+    this.enableCreate(false);
+    let warnings;
+    try {
+      warnings = await messenger.runtime.sendMessage({
+        command: "validateAssistant", validationId: this.validationId, selection,
+      });
+      if (!Array.isArray(warnings)) {
+        throw new Error("Invalid assistant validation response");
+      }
+    } catch (error) {
+      console.error("Assistant validation failed", error);
+      warnings = [{ messageKey: "assistant.warnings.validation-error", blocking: true }];
+    }
+    if (minimumDisplay) {
+      await minimumDisplay;
+    }
+    if (serial !== this.validationRequest) {
+      return false;
+    }
+    if (selectionKey !== JSON.stringify(this.validationSelection())) {
+      return this.validateSelection();
+    }
+    this.validationPending = false;
+    this.renderWarnings(warnings);
+    return !warnings.some(warning => warning.blocking);
+  },
+
+  sendValidatedResult: async function (result, params) {
+    this.hasSentResult = true;
+    try {
+      const response = await browser.runtime.sendMessage({
+        command: "assistantResult", requestId, result, params, validationId: this.validationId,
+      });
+      if (response?.accepted !== true) {
+        this.hasSentResult = false;
+        this.renderWarnings(response?.warnings || [{ messageKey: "assistant.warnings.validation-error", blocking: true }]);
+        return false;
+      }
+      return true;
+    } catch (error) {
+      this.hasSentResult = false;
+      this.renderWarnings([{ messageKey: "assistant.warnings.validation-error", blocking: true }]);
+      console.error("Assistant result failed", error);
+      return false;
+    }
+  },
+
   next: async function () {
     if (quickFilters.Assistant.blocks.tryBlock("next")) {
       // make sure event not fired multiple times
@@ -288,6 +400,9 @@ quickFilters.Assistant = {
       return;
     }
     try {
+      if (!(await this.validateSelection()) || this.hasSentResult) {
+        return;
+      }
       const showEditor = await quickFilters.Assistant.getPref("showEditorAfterCreateFilter"),
         showList = await quickFilters.Assistant.getPref("showListAfterCreateFilter"),
         _currentPage = this.currentPage;
@@ -328,19 +443,16 @@ quickFilters.Assistant = {
                 accountId: selectedFilter.accountId || null,
               },
             };
-            this.hasSentResult = true;
-            await browser.runtime.sendMessage({
-              command: "assistantResult",
-              requestId,
-              result: "merge",
-              params: resultParams,
-            });
+            if (!(await this.sendValidatedResult("merge", resultParams))) {
+              return;
+            }
             setTimeout(function () {
               window.close();
             }, 300);
             return;
           }
           this.toggleMergePane(false);
+          await this.validateSelection();
           // html version:
           resizeWindowToContent();
           break;
@@ -379,13 +491,9 @@ quickFilters.Assistant = {
               "Returning selected template to background:",
               selectedTemplate
             );
-            this.hasSentResult = true;
-            await browser.runtime.sendMessage({
-              command: "assistantResult",
-              requestId,
-              result: "success",
-              params: resultParams,
-            });
+            if (!(await this.sendValidatedResult("success", resultParams))) {
+              return;
+            }
             setTimeout(function () {
               window.close();
             });
@@ -467,6 +575,9 @@ quickFilters.Assistant = {
 
   mergeActionRequest: 0,
   async updateMergeActionSummary() {
+    if (this.initialised) {
+      this.validateSelection();
+    }
     const summary = document.getElementById("mergeActionSummary");
     const active = document.getElementById("chkMerge").checked;
     summary.classList.toggle("inactive", !active);
@@ -727,6 +838,9 @@ quickFilters.Assistant = {
     }
     const urlParams = new URLSearchParams(window.location.search);
     requestId = urlParams.get("requestId");
+    this.validationId = urlParams.get("validationId");
+    this.renderWarnings(JSON.parse(urlParams.get("warnings") || "[]"));
+    document.getElementById("retryAssistantValidation").addEventListener("click", () => this.retryValidation());
     await this.loadPreferences(); // set all checkboxes
     const urlApiMessages = urlParams.get("selectedApiMessages");
     this.selectedApiMessages = urlApiMessages ? JSON.parse(urlApiMessages) : [];
@@ -1036,7 +1150,7 @@ quickFilters.Assistant = {
 
   enableCreate: function (b) {
     if (this.NextButton) {
-      this.NextButton.disabled = !b;
+      this.NextButton.disabled = !b || this.validationPending || this.warnings.some(warning => warning.blocking);
     } else {
       quickFilters.Util.logToConsole(`enableCreate(${b})\nCannot access Create Filter Button!`);
     }
@@ -1049,6 +1163,7 @@ quickFilters.Assistant = {
     // async
     quickFilters.Util.logDebug("selectTemplateItemTimer()");
     quickFilters.Assistant.enableCreate(false);
+    this.validateSelection();
 
     // window.setTimeout(() => { quickFilters.Assistant.selectTemplateFromList(el); }, 500);
     window.setTimeout(() => {

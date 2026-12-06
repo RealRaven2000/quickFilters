@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Suodatintoiminto ”$action$” ei ole käytettävissä.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Hakuehto ”$term$” ei ole käytettävissä.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Asenna tarvittaessa FiltaQuilla, ota sen Arkistoi viesti -toiminto käyttöön ja tarkista uudelleen. Toimintojen asetusten muuttaminen saattaa edellyttää Thunderbirdin käynnistämistä uudelleen."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Suodattimen vaatimuksia ei voitu tarkistaa. Yritä uudelleen."
+  },
+  "assistant.warnings.retry": {
+    "message": "Tarkista uudelleen"
+  },
+  "assistant.action.archive": {
+    "message": "Arkistoi viesti"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

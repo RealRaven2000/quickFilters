@@ -4,6 +4,24 @@
     "description": "Experimental API for filter discovery, backup, restore and review.",
     "functions": [
       {
+        "name": "validateAssistantDependencies",
+        "type": "function",
+        "async": true,
+        "description": "Inspect custom action and search-term availability without changing filters. Returns unavailable dependencies; inspection failures reject.",
+        "parameters": [{ "name": "request", "type": "object", "properties": {
+          "sourceUri": { "type": "string" },
+          "archive": { "type": "boolean" },
+          "template": { "type": "string", "optional": true },
+          "mergeFilterName": { "type": "string", "optional": true },
+          "mergeFilters": { "type": "array", "items": { "type": "string" }, "optional": true },
+          "filterTypes": { "type": "array", "items": { "type": "string" } }
+        } }],
+        "returns": { "type": "array", "items": { "type": "object", "properties": {
+          "kind": { "type": "string" }, "id": { "type": "string" },
+          "name": { "type": "string" }, "registered": { "type": "boolean" }
+        } } }
+      },
+      {
         "name": "getFilterActionText",
         "type": "function",
         "async": true,

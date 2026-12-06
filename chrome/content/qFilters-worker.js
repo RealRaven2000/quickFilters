@@ -906,6 +906,8 @@ quickFilters.Worker = {
     */
     if (
       sourceFolder.URI == targetFolder.URI ||
+      // Tagging in an Inbox should not infer a Move action; explicit moves/copies still can.
+      (filterAction == Ci.nsMsgFilterAction.AddTag && targetFolder.getFlag(fflags.Inbox)) ||
       targetFolder.getFlag(fflags.Drafts) ||
       targetFolder.getFlag(fflags.SentMail) ||
       targetFolder.getFlag(fflags.Newsgroup) ||
@@ -2295,34 +2297,27 @@ quickFilters.Worker = {
       let addedActions = [];
       targetFilter.filterName = filterName;
       let theAction = null;
-      if (prefs.isMoveFolderAction) {
-        if (
-          buildParams.filterAction == nsMsgFilterAction.MoveToFolder ||
-          buildParams.filterAction == nsMsgFilterAction.CopyToFolder
-        ) {
-          // allow adding the folder if create from menu.
-          theAction = targetFilter.createAction(); // nsIMsgRuleAction
-          theAction.type = buildParams.filterAction; // nsMsgFilterAction.MoveToFolder; - also support CopyToFolder!!
-          theAction.targetFolderUri = buildParams.targetFolder.URI;
-          addedActions.push(buildParams.filterAction);
-        }
+      if (
+        prefs.isMoveFolderAction &&
+        (buildParams.filterAction == nsMsgFilterAction.MoveToFolder ||
+         buildParams.filterAction == nsMsgFilterAction.CopyToFolder)
+      ) {
+        theAction = targetFilter.createAction();
+        theAction.type = buildParams.filterAction;
+        theAction.targetFolderUri = buildParams.targetFolder.URI;
+        addedActions.push(buildParams.filterAction);
       } else if (buildParams.filterAction == nsMsgFilterAction.Custom) {
         // check if it's archiving (FiltaQuilla)
         if (buildParams.filterActionExt == "Archive") {
-          if (typeof FiltaQuilla == "undefined") {
-            quickFilters.Util.logDebug(
-              "Archiving filter cannot be built, as FiltaQuilla is not installed or active."
-            );
-          } else if (FiltaQuilla.Util.prefs.getBoolPref("archiveMessage.enabled")) {
-            quickFilters.Util.logDebug("Creating archiving filter...");
-            theAction = targetFilter.createAction(); // nsIMsgRuleAction
-            theAction.type = buildParams.filterAction; // nsMsgFilterAction.MoveToFolder; - also support CopyToFolder!!
-            theAction.customId = "filtaquilla@mesquilla.com#archiveMessage";
-          } else {
-            quickFilters.Util.logDebug(
-              "Archiving filter will not be built, because FiltaQuilla has archiving disabled."
-            );
+          // The background validated availability before accepting the assistant result.
+          // Use the registered action rather than another add-on's window global.
+          const archiveAction = MailServices.filters.getCustomAction("filtaquilla@mesquilla.com#archiveMessage");
+          if (!archiveAction) {
+            throw new Error("Archive Message action is no longer registered");
           }
+          theAction = targetFilter.createAction();
+          theAction.type = buildParams.filterAction;
+          theAction.customId = archiveAction.id;
           addedActions.push(buildParams.filterAction);
         }
       } else if (buildParams.filterAction == nsMsgFilterAction.Delete) {

@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Akce filtru „$action$“ není dostupná.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Podmínka hledání „$term$“ není dostupná.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "V případě potřeby nainstalujte FiltaQuilla, povolte akci Archivovat zprávu a zkontrolujte znovu. Změna nastavení akcí může vyžadovat restart Thunderbirdu."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Požadavky filtru se nepodařilo ověřit. Zkuste to znovu."
+  },
+  "assistant.warnings.retry": {
+    "message": "Zkontrolovat znovu"
+  },
+  "assistant.action.archive": {
+    "message": "Archivovat zprávu"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

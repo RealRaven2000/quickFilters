@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Die Filteraktion „$action$“ ist nicht verfügbar.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Die Suchbedingung „$term$“ ist nicht verfügbar.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Installieren Sie bei Bedarf FiltaQuilla, aktivieren Sie dort die Aktion „Nachricht archivieren“ und prüfen Sie erneut. Nach dem Ändern der Aktionseinstellungen kann ein Neustart von Thunderbird erforderlich sein."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Die Filtervoraussetzungen konnten nicht geprüft werden. Bitte versuchen Sie es erneut."
+  },
+  "assistant.warnings.retry": {
+    "message": "Erneut prüfen"
+  },
+  "assistant.action.archive": {
+    "message": "Nachricht archivieren"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

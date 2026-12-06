@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "Thao tác lọc “$action$” không khả dụng.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "Điều kiện tìm kiếm “$term$” không khả dụng.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Cài đặt FiltaQuilla nếu cần, bật thao tác Lưu trữ thư rồi kiểm tra lại. Việc thay đổi cài đặt thao tác có thể yêu cầu khởi động lại Thunderbird."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Không thể kiểm tra các yêu cầu của bộ lọc. Vui lòng thử lại."
+  },
+  "assistant.warnings.retry": {
+    "message": "Kiểm tra lại"
+  },
+  "assistant.action.archive": {
+    "message": "Lưu trữ thư"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },

@@ -1,5 +1,6 @@
 import { Preferences } from "./scripts/preferences.js";
 import { createAssistantLifecycle } from "./html/assistant-lifecycle.mjs";
+import { createAssistantValidator } from "./scripts/assistant-validation.mjs";
 import { openRegistrationTab } from "./html/registration/open-tab.mjs";
 import * as util from "./scripts/qi-util.mjs.js";
 import {Licenser} from "./scripts/Licenser.mjs.js";
@@ -30,11 +31,21 @@ var callbacks = [];
 var AssistantActive = false;
 var assistantWindowId = null; // [issue 380] track assistant window for focus restore
 var assistantCallerWindowId = null; // [issue 380] the window that launched the assistant
+const assistantValidationContexts = new Map();
+const validateAssistant = createAssistantValidator({
+  inspect: request => messenger.FiltersAPI.validateAssistantDependencies(request),
+  getPreference: key => Preferences.get(key),
+});
 const assistantLifecycle = createAssistantLifecycle({
   browser,
   resolveAssistant: (...args) => messenger.Utilities.resolveAssistant(...args),
   isDebug: () => Preferences.isDebug("assistant"),
   onWindowClosed: (windowId) => {
+    for (const [id, context] of assistantValidationContexts) {
+      if (context.windowId === windowId) {
+        assistantValidationContexts.delete(id);
+      }
+    }
     if (assistantWindowId === windowId) {
       assistantWindowId = null;
     }
@@ -539,6 +550,17 @@ async function displayAssistant(data) {
     url.searchParams.set("movePreview", JSON.stringify(data.movePreview));
   }
 
+  const validationId = crypto.randomUUID();
+  const validationContext = {
+    sourceUri: sourceFolder ? await messenger.Utilities.getFolderUri(sourceFolder.accountId, sourceFolder.path) : "",
+    archive: data.filterActionExt === "Archive",
+    mergeList: data.context === "mergeList",
+    mergeFilters: (data.selectedFilters || []).map(filter => filter.filterName),
+  };
+  url.searchParams.set("validationId", validationId);
+  url.searchParams.set("warnings", JSON.stringify(await validateAssistant(validationContext)));
+  assistantValidationContexts.set(validationId, validationContext);
+
   let screenH = window.screen.height,
     windowHeight = screenH > 650 ? 650 : screenH;
   // [issue 380] remember which window launched the assistant (for focus-restore sanity check)
@@ -559,7 +581,14 @@ async function displayAssistant(data) {
     createParams.left = savedBounds.left;
     createParams.top = savedBounds.top;
   }
-  const win = await browser.windows.create(createParams);
+  let win;
+  try {
+    win = await browser.windows.create(createParams);
+    validationContext.windowId = win.id;
+  } catch (error) {
+    assistantValidationContexts.delete(validationId);
+    throw error;
+  }
   assistantLifecycle.trackWindow(win, data?.requestId);
   assistantWindowId = win?.id ?? null; // [issue 380] track assistant window for focus restore
   // [issue 380] explicitly raise the assistant to front after creation
@@ -1010,7 +1039,9 @@ function registerNotifyListener() {
         // This bridge can go away when the worker moves to the background.
         const operationId = `move_${crypto.randomUUID()}`;
         const tabs = await messenger.mailTabs.query({ active: true, currentWindow: true });
-        if (tabs.length !== 1) return null;
+        if (tabs.length !== 1) {
+          return null;
+        }
         let page = await messenger.mailTabs.getSelectedMessages(tabs[0].id);
         const messages = [...page.messages];
         while (page.id) {
@@ -1348,7 +1379,17 @@ async function main() {
       );
       return filters;
     },
-    assistantResult: (data, sender) => assistantLifecycle.handleResult(data, sender),
+    validateAssistant: (data) => validateAssistant(assistantValidationContexts.get(data.validationId), data.selection),
+    assistantResult: async (data, sender) => {
+      if (data.result !== "cancelled") {
+        const warnings = await validateAssistant(assistantValidationContexts.get(data.validationId), data.params);
+        if (warnings.some(warning => warning.blocking)) {
+          return { accepted: false, warnings };
+        }
+      }
+      await assistantLifecycle.handleResult(data, sender);
+      return { accepted: true };
+    },
     focusAssistant: async (_data, _sender) => {
       // [issue 380] only steal focus back if the currently focused window is the known caller
       // (avoids hijacking a composer or other window the user intentionally opened)

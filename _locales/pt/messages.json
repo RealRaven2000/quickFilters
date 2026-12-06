@@ -1,4 +1,32 @@
 {
+  "assistant.warnings.action-missing": {
+    "message": "A ação de filtro «$action$» não está disponível.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.searchterm-missing": {
+    "message": "A condição de pesquisa «$term$» não está disponível.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "assistant.warnings.archive-help": {
+    "message": "Se necessário, instale o FiltaQuilla, ative a ação Arquivar mensagem e verifique novamente. Alterar as definições das ações pode exigir reiniciar o Thunderbird."
+  },
+  "assistant.warnings.validation-error": {
+    "message": "Não foi possível verificar os requisitos do filtro. Tente novamente."
+  },
+  "assistant.warnings.retry": {
+    "message": "Verificar novamente"
+  },
+  "assistant.action.archive": {
+    "message": "Arquivar mensagem"
+  },
   "_l10nstatus": {
     "message": "SPLASH+UI"
   },
