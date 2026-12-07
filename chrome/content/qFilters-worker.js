@@ -2216,7 +2216,10 @@ quickFilters.Worker = {
           // 1. create new filter
           let isMergeTargetFolder =
             prefs.isMoveFolderAction && typeof buildParams?.targetFolder === "object"; // if we move to folder, remove default folder target
-          util.copyActions(customFilter, targetFilter, isMergeTargetFolder);
+          util.copyActions(customFilter, targetFilter, {
+            suppressTargetFolder: isMergeTargetFolder,
+            dropOnlyPriorityNormal: true,
+          });
 
           // 2. copy Terms, replacing all variables
           //    replaceTerms={msgHdr,messageURI} as 4th parameter is REQUIRED in order to parse all mime headers!!

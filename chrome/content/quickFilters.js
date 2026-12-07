@@ -286,6 +286,7 @@ END LICENSE BLOCK
     # [issue 410] Hide the update announcement text in every toolbar button mode when the news label option is enabled
     # [issue 412] Restore settings page button and tab styling in Thunderbird 162
     # [issue 413] Add guidance for backing up selected filters from a single account
+    # Fixed filter merging and assistant action previews
     # --- miscellaneus ---
     # added privacy policy
     # TODO: Before the next ATN submission, paste the full privacy policy text

@@ -369,7 +369,8 @@ quickFilters.List = {
         selFilters.push({
           filterName: m.filterName,
           index: i,
-          accountId: m.accountId || null,
+          // All merge candidates belong to the filter list's source account.
+          accountId: m.accountId || sourceFolder.server.serverURI,
         });
       }
 
@@ -462,27 +463,7 @@ quickFilters.List = {
     }
     let newFilter = filtersList.createFilter(newName);
 		newFilter.clearActionList();
-    let actions = targetFilter.sortedActionList; // apparently actionList has been removed for this one
-		if (targetFilter.sortedActionList) {
-		  // Thunderbird
-			let newActions = newFilter.sortedActionList;
-			for (let a = 0; a <actions.length; a++) {
-			  let append = true;
-			  for (let b = 0; b < newActions.length; b++) { 
-          let ac = newActions[b].QueryInterface(Ci.nsIMsgRuleAction); // newActions.queryElementAt(b, Ci.nsIMsgRuleAction);
-				  if (ac.type == actions[a].type
-					    &&
-							ac.strValue == actions[a].strValue) {
-					  append = false; // avoid duplicated actions
-						break;
-					}
-				}
-				if (append) {
-				  newFilter.appendAction(actions[a]);
-        }
-			}
-		}
-
+    util.copyActions(targetFilter, newFilter);
 
     // 2. now copy the filter search terms of the filters in the array to the new filter
     // then delete the other filters

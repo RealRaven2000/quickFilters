@@ -27,7 +27,7 @@
         "async": true,
         "description": "Return the selected filter name, enabled state and a localized string for every action, in stored order. No troubleshooter session is required.",
         "parameters": [{ "name": "filter", "type": "object", "properties": {
-          "accountId": { "type": "string" },
+          "accountId": { "type": "string", "description": "Owning account identifier: account key (account1), incoming-server key (server2), or incoming-server URI. Must be a non-empty string; these alternative forms are specific to this API." },
           "filterName": { "type": "string" }
         }, "required": ["accountId", "filterName"] }],
         "returns": { "type": "object", "properties": {

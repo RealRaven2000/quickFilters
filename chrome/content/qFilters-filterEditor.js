@@ -13,7 +13,6 @@ END LICENSE BLOCK
 /*
   globals
     createSearchRow,
-    gFilter,
     getSearchRowIndexForElement,
     gSearchTermList,
     gSearchScope,
@@ -30,10 +29,7 @@ END LICENSE BLOCK
   
   quickFilters.FilterEditor = {
     get currentFilter() {
-      if (typeof gFilter !== "undefined") {
-        return gFilter;
-      }
-      return window?.currentFilter() || null;
+      return window.gFilter ?? null;
     },
     isBetterBird: false,
     isDisabled: false,

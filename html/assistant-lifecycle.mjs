@@ -72,7 +72,8 @@ export function createAssistantLifecycle({
     const mergeFilter = data.params?.mergeFilter || null;
     const resultIdx = mergeFilter ? mergeFilter.index : -1;
     const template = data.params?.template || null;
-    if (data.params?.answer && !data.params.template) {
+    // Merge results reuse the selected filter and do not require a creation template.
+    if (data.params?.answer && !data.params.template && !mergeFilter) {
       logger.warn("quickFilters: assistant returned without a template", {
         template: data.params.template,
         resultIdx,

@@ -1232,6 +1232,15 @@ function registerNotifyListener() {
       }
 
       case "quickFiltersAssistant": {
+        // For context="mergeList", selectedFilters contains same-account candidates:
+        // { filterName, index, accountId }. accountId must be a non-empty string:
+        // account key, server key, or server URI (not necessarily an MX account ID).
+        // displayAssistant passes these unchanged as the matchedFilters URL parameter;
+        // Assistant.initMatchedFilters stores them in mergeCandidates. The action
+        // preview sends the selected accountId/filterName to FiltersAPI.getFilterActionText,
+        // whose action-summary.js resolver interprets all three identifier forms.
+        // The assistant also returns the selected candidate as params.mergeFilter;
+        // the toolbar merge caller locates its native filter by index/name.
         try {
           await displayAssistant(data);
         } catch (ex) {

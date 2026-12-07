@@ -2062,7 +2062,7 @@ quickFilters.Util = {
       jsonFilter.getActionAt = function getAction(i) {
         return jsonFilter.actionList[i];
       };
-      util.copyActions(jsonFilter, newFilter, false, true);
+      util.copyActions(jsonFilter, newFilter, { isArray: true });
 
       await util.copyTerms(jsonFilter, newFilter, null);
     } catch (ex) {
@@ -2072,7 +2072,11 @@ quickFilters.Util = {
     return true;
   },
 
-  copyActions: function (fromFilter, toFilter, suppressTargetFolder, isArray) {
+  copyActions: function (
+    fromFilter,
+    toFilter,
+    { suppressTargetFolder = false, isArray = false, dropOnlyPriorityNormal = false } = {}
+  ) {
     const Ci = Components.interfaces,
       FA = Ci.nsMsgFilterAction;
     let actionCount = this.getActionCount(fromFilter);
@@ -2081,8 +2085,10 @@ quickFilters.Util = {
         append = true,
         newActions = toFilter.sortedActionList;
       act = isArray ? act : act.QueryInterface(Ci.nsIMsgRuleAction);
-      // don't add dummy action to filter (customTemplate uses set prio=normal as only action)
+      // Custom templates use a sole Normal-priority action as a placeholder.
+      // Preserve this action when copying existing filters, including merge targets.
       if (
+        dropOnlyPriorityNormal &&
         actionCount == 1 &&
         act.type == FA.ChangePriority &&
         act.priority == Ci.nsMsgPriority.normal
