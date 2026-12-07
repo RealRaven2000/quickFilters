@@ -1,0 +1,14 @@
+Hello John,
+
+Thank you for reviewing quickFilters 6.15.1. For the 6.16 submission, I have addressed the findings as follows:
+
+1. Removed the unused getProFeatureUsage() method from both the Utilities Experiment implementation and its schema. It had no callers and did not need to be exposed as an experimental API.
+
+2. Added an extension-specific privacy policy. The policy describes local data processing and storage, information sent to FastSpring during checkout and renewal, and the license-status parameter added when opening quickfilters.quickfolders.org pages. It explicitly explains that this parameter communicates the current license level and whether the license is valid or due for renewal, and indicates that quickFilters is installed. The website uses this information to present appropriate license upgrade offers, with the aim of providing the most competitive offer available to the user. The parameter contains no name, email address, or license key. The full policy text is prepared for the ATN privacy-policy field in docs/release/privacy.html.
+
+3. Replaced the plain HTTP FastSpring shop link in release-notes.html with HTTPS. The corresponding link in the GitHub release notes also uses HTTPS.
+
+Version 6.16 also retires the legacy XHTML filter assistant and uses the HTML assistant for filter creation and merging. The release notes describe the other user-facing changes.
+
+Best regards,
+Axel
