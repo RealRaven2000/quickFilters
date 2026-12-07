@@ -2983,11 +2983,11 @@
   },
   "whats-new-list": {
     "description": "🇻🇳 change log",
-    "message": "{L} Cải thiện các trang sao lưu và khôi phục cho nhiều tài khoản hoặc các tài khoản được chọn. Khôi phục bao gồm các bước kiểm tra cơ bản và cảnh báo về vấn đề của bộ lọc. Đây là tính năng Pro có các lượt dùng thử miễn phí. [issue 193]{/L}{L} Thêm trang khắc phục sự cố bộ lọc riêng, với phần tổng quan kết quả và các thao tác để giải quyết vấn đề. [issue 401]{/L}{L} Thống nhất việc theo dõi lượt dùng thử các tính năng cao cấp và cấp lại lượt dùng thử miễn phí cho người dùng nâng cấp từ phiên bản trước. [issue 400]{/L}"
+    "message": "{sect}Phiên bản 6.16{/sect}{L}Tương thích với Thunderbird 163.{/L}{L}Trợ lý bộ lọc HTML hiện được dùng để tạo và hợp nhất tất cả bộ lọc. Trợ lý XHTML cũ và tùy chọn chuyển lại sang giao diện đó đã được gỡ bỏ. [issue 414]{/L}{L}Cải thiện phần xem trước thư khi di chuyển thư giữa các tài khoản. [issue 327]{/L}{L}Cảnh báo khi các hành động lọc hoặc điều kiện tìm kiếm cần thiết không khả dụng, giúp tránh tạo bộ lọc không đầy đủ. [issue 415]{/L}{L}Nhật ký thay đổi hiện mở trong một thẻ nội dung của Thunderbird. Nếu bạn không xem lại thẻ đó trong vòng một ngày tiếp theo, thẻ sẽ tự động đóng vào lần khởi động Thunderbird kế tiếp. [issue 411]{/L}{L}Dòng chữ {+quickfiltersToolbarButton.updated} hiện được ẩn trong tất cả chế độ nút khi bật tùy chọn ẩn tin tức. [issue 410]{/L}{L}Khôi phục kiểu hiển thị của các nút và thẻ trên trang cài đặt trong Thunderbird 162. [issue 412]{/L}{L}Bổ sung hướng dẫn chọn và sao lưu từng bộ lọc từ một tài khoản. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Bản cập nhật này đưa Trợ lý bộ lọc HTML thành giao diện tiêu chuẩn và cải thiện phần xem trước thư cũng như việc kiểm tra bộ lọc.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Bản cập nhật bảo trì $ver$. Các bản sửa lỗi quan trọng và cập nhật tương thích sau bản phát hành nhỏ, bao gồm các lỗi hồi quy cần khắc phục khẩn cấp.",

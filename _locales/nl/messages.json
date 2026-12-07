@@ -2983,11 +2983,11 @@
   },
   "whats-new-list": {
     "description": "🇳🇱 change log",
-    "message": "{L} Verbeterde pagina’s voor back-up en herstel voor meerdere of geselecteerde accounts. Herstel omvat basiscontroles en waarschuwingen voor filterproblemen. Dit is een Pro-functie met gratis proefgebruik. [issue 193]{/L}{L} Een aparte pagina voor het oplossen van filterproblemen toegevoegd, met een resultatenoverzicht en acties om problemen op te lossen. [issue 401]{/L}{L} De registratie van proefgebruik van premiumfuncties is samengevoegd en gebruikers die vanaf de vorige versie bijwerken krijgen opnieuw gratis proefgebruik. [issue 400]{/L}"
+    "message": "{sect}Versie 6.16{/sect}{L}Compatibel met Thunderbird 163.{/L}{L}De HTML-filterassistent wordt nu gebruikt voor het maken en samenvoegen van alle filters. De oude XHTML-assistent en de optie om ernaar terug te schakelen zijn verwijderd. [issue 414]{/L}{L}Verbeterde berichtvoorbeelden bij het verplaatsen van berichten tussen accounts. [issue 327]{/L}{L}Waarschuwingen wanneer vereiste filteracties of zoekvoorwaarden niet beschikbaar zijn, helpen onvolledige filters te voorkomen. [issue 415]{/L}{L}Wijzigingslogboeken worden nu geopend in een inhoudstabblad van Thunderbird. Als u dat tabblad binnen de volgende dag niet opnieuw bezoekt, wordt het automatisch gesloten wanneer u Thunderbird de volgende keer start. [issue 411]{/L}{L}De tekst {+quickfiltersToolbarButton.updated} wordt nu in alle knopmodi verborgen wanneer de optie om nieuws te verbergen is ingeschakeld. [issue 410]{/L}{L}De opmaak van knoppen en tabbladen op de instellingenpagina in Thunderbird 162 is hersteld. [issue 412]{/L}{L}Instructies toegevoegd voor het selecteren en maken van een back-up van afzonderlijke filters van één account. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Deze update maakt de HTML-filterassistent standaard en verbetert berichtvoorbeelden en filtervalidatie.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Onderhoudsupdate $ver$. Belangrijke oplossingen en compatibiliteitsupdates na de kleine versie-update, waaronder dringende regressies.",

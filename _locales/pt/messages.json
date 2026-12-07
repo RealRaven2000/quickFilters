@@ -2983,11 +2983,11 @@
   },
   "whats-new-list": {
     "description": "🇵🇹 change log",
-    "message": "{L} Páginas de cópia de segurança e restauro melhoradas para várias contas ou contas selecionadas. O restauro inclui verificações básicas e avisos sobre problemas nos filtros. Esta é uma funcionalidade Pro com avaliações gratuitas. [issue 193]{/L}{L} Adicionada uma página dedicada à resolução de problemas dos filtros, com uma visão geral dos resultados e ações para resolver os problemas. [issue 401]{/L}{L} Unificado o acompanhamento da utilização experimental das funcionalidades premium e renovadas as avaliações gratuitas para os utilizadores que atualizam a partir da versão anterior. [issue 400]{/L}"
+    "message": "{sect}Versão 6.16{/sect}{L}Compatível com Thunderbird 163.{/L}{L}O Assistente de filtros HTML é agora utilizado para criar e combinar todos os filtros. O antigo assistente XHTML e a opção de voltar a utilizá-lo foram removidos. [issue 414]{/L}{L}Melhoradas as pré-visualizações de mensagens ao movê-las entre contas. [issue 327]{/L}{L}Os avisos sobre ações de filtro ou condições de pesquisa necessárias que não estão disponíveis ajudam a evitar filtros incompletos. [issue 415]{/L}{L}Os registos de alterações abrem agora num separador de conteúdo do Thunderbird. Se não voltar a visitar esse separador durante o dia seguinte, este será fechado automaticamente na próxima vez que iniciar o Thunderbird. [issue 411]{/L}{L}O texto {+quickfiltersToolbarButton.updated} é agora ocultado em todos os modos do botão quando a opção para ocultar novidades está ativada. [issue 410]{/L}{L}Restaurado o estilo dos botões e separadores da página de definições no Thunderbird 162. [issue 412]{/L}{L}Adicionadas instruções para selecionar e criar cópias de segurança de filtros individuais de uma conta. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Esta atualização torna o Assistente de filtros HTML padrão e melhora as pré-visualizações de mensagens e a validação de filtros.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Atualização de manutenção $ver$. Correções importantes e atualizações de compatibilidade após a versão menor, incluindo regressões urgentes.",

@@ -2983,11 +2983,11 @@
   },
   "whats-new-list": {
     "description": "🇫🇮 change log",
-    "message": "{L} Parannetut varmuuskopiointi- ja palautussivut useille tileille tai valituille tileille. Palautus sisältää perustarkistuksia ja varoituksia suodatinongelmista. Tämä on Pro-toiminto, jota voi kokeilla ilmaiseksi. [issue 193]{/L}{L} Lisätty erillinen suodattimien vianmäärityssivu, jossa on tulosten yhteenveto ja toimintoja ongelmien ratkaisemiseen. [issue 401]{/L}{L} Yhtenäistetty premium-toimintojen kokeilukäytön seuranta ja palautettu ilmaiset kokeilukerrat edellisestä versiosta päivittäville käyttäjille. [issue 400]{/L}"
+    "message": "{sect}Versio 6.16{/sect}{L}Yhteensopiva Thunderbird 163:n kanssa.{/L}{L}HTML-suodatinavustajaa käytetään nyt kaikkien suodattimien luomiseen ja yhdistämiseen. Vanha XHTML-avustaja ja mahdollisuus palata siihen on poistettu. [issue 414]{/L}{L}Parannettu viestien esikatselua siirrettäessä viestejä tilien välillä. [issue 327]{/L}{L}Varoitukset puuttuvista tarvittavista suodatintoiminnoista tai hakuehdoista auttavat estämään puutteellisten suodattimien luomisen. [issue 415]{/L}{L}Muutoslokit avautuvat nyt Thunderbirdin sisältövälilehdelle. Jos et käy välilehdellä uudelleen seuraavan vuorokauden aikana, se sulkeutuu automaattisesti, kun käynnistät Thunderbirdin seuraavan kerran. [issue 411]{/L}{L}Teksti {+quickfiltersToolbarButton.updated} piilotetaan nyt kaikissa painiketiloissa, kun uutisten piilotus on käytössä. [issue 410]{/L}{L}Palautettu asetussivun painikkeiden ja välilehtien muotoilu Thunderbird 162:ssa. [issue 412]{/L}{L}Lisätty ohjeet yksittäisten suodattimien valitsemiseen ja varmuuskopioimiseen yhdeltä tililtä. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Tämä päivitys ottaa HTML-suodatinavustajan vakiokäyttöön ja parantaa viestien esikatselua ja suodattimien tarkistusta.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Ylläpitopäivitys $ver$. Tärkeitä korjauksia ja yhteensopivuuspäivityksiä pienemmän julkaisun jälkeen, myös kiireellisiin regressioihin.",

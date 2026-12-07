@@ -281,12 +281,14 @@ END LICENSE BLOCK
     # Tools > Test > Browser Storage editor now shows general settings instead of debug settings
 
    6.16 - WIP
-    # Removed the legacy XHTML filter assistant and its settings option
+    # [issue 414] Removed the legacy XHTML filter assistant and its settings option
     # [issue 411] Show the changelog in a content tab and close restored tabs after 24 hours of inactivity
     # [issue 410] Hide the update announcement text in every toolbar button mode when the news label option is enabled
     # [issue 412] Restore settings page button and tab styling in Thunderbird 162
     # [issue 413] Add guidance for backing up selected filters from a single account
-    # Fixed filter merging and assistant action previews
+    # [issue 327] Improved the Email Preview when moving messages across accounts. 
+                  Cross-account filter merging tested; no regression found.
+    # Fixed filter merging and assistant action previews [a73e240]
     # --- miscellaneus ---
     # added privacy policy
     # TODO: Before the next ATN submission, paste the full privacy policy text

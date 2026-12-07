@@ -564,10 +564,11 @@ label.text-link:focus-visible {
 
 #L1.text-link:focus  {
 	color: #FFF !important;
-	background: rgb(191,210,85);
-	background: linear-gradient(to bottom, rgb(135, 158, 6) 0%, rgb(112, 146, 32) 50%, rgb(69, 95, 3) 100%) !important;
+	background-color: rgb(191,210,85);
+	background-image: url("img/arrow_green.png"), linear-gradient(to bottom, rgb(135, 158, 6) 0%, rgb(112, 146, 32) 50%, rgb(69, 95, 3) 100%) !important;
+	background-repeat: no-repeat, no-repeat;
+	background-position: 5px center, center;
 	border: 1px #006 solid;
-  list-style-image: url("chrome://messenger/skin/preferences/arrow_green.png");
 /* text-decoration: underline !important; */
 }
 
@@ -601,11 +602,9 @@ label#getCopySentToCurrent:hover {
 /* youtube - red */
 label#L2 {
 	appearance: none;
-  background: linear-gradient(to bottom, #860404 0%,#6b0505 100%);
+	background: linear-gradient(to bottom, #860404 0%,#6b0505 100%);
 	color: #F0F0F0 !important;
 	text-align: center;
-  list-style-image: url("chrome://messenger/skin/preferences/youtube_small.png");
-	-moz-image-region: rect(0, 16px, 16px, 0);
 }
 
 label#L2:hover,

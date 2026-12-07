@@ -2987,11 +2987,11 @@
   },
   "whats-new-list": {
     "description": "🇮🇹 change log",
-    "message": "{L} Pagine di backup e ripristino migliorate per più account o account selezionati. Il ripristino include controlli di base e avvisi sui problemi dei filtri. È una funzione Pro con prove gratuite. [issue 193]{/L}{L} Aggiunta una pagina dedicata alla risoluzione dei problemi dei filtri, con una panoramica dei risultati e azioni per risolvere i problemi. [issue 401]{/L}{L} Unificato il monitoraggio delle prove delle funzioni premium e rinnovate le prove gratuite per gli utenti che aggiornano dalla versione precedente. [issue 400]{/L}"
+    "message": "{sect}Versione 6.16{/sect}{L}Compatibile con Thunderbird 163.{/L}{L}L’Assistente filtri HTML viene ora usato per creare e unire tutti i filtri. Il vecchio assistente XHTML e l’opzione per tornare a utilizzarlo sono stati rimossi. [issue 414]{/L}{L}Migliorate le anteprime dei messaggi quando vengono spostati tra account. [issue 327]{/L}{L}Gli avvisi sulle azioni dei filtri o sulle condizioni di ricerca necessarie ma non disponibili aiutano a evitare filtri incompleti. [issue 415]{/L}{L}I registri delle modifiche si aprono ora in una scheda di contenuto di Thunderbird. Se non si torna a visitare la scheda entro il giorno successivo, questa si chiuderà automaticamente al successivo avvio di Thunderbird. [issue 411]{/L}{L}Il testo {+quickfiltersToolbarButton.updated} viene ora nascosto in tutte le modalità del pulsante quando è attiva l’opzione per nascondere le novità. [issue 410]{/L}{L}Ripristinato lo stile dei pulsanti e delle schede nella pagina delle impostazioni in Thunderbird 162. [issue 412]{/L}{L}Aggiunte istruzioni per selezionare ed eseguire il backup di singoli filtri di un account. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Questo aggiornamento rende standard l’Assistente filtri HTML e migliora le anteprime dei messaggi e la convalida dei filtri.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Aggiornamento di manutenzione $ver$. Correzioni importanti e aggiornamenti di compatibilità successivi alla versione minore, incluse regressioni urgenti.",

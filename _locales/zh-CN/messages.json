@@ -2975,11 +2975,11 @@
   },
   "whats-new-list": {
     "description": "🇨🇳 change log",
-    "message": "{L} 改进了用于多个账户或所选账户的备份和恢复页面。恢复功能包含针对过滤器问题的基本检查和警告。这是一项提供免费试用的 Pro 功能。 [issue 193]{/L}{L} 新增专用的过滤器故障排查页面，提供结果概览和解决问题的操作。 [issue 401]{/L}{L} 统一了高级功能的试用次数跟踪，并为从上一版本升级的用户重新提供免费试用次数。 [issue 400]{/L}"
+    "message": "{sect}版本 6.16{/sect}{L}兼容 Thunderbird 163。{/L}{L}现在所有过滤器的创建和合并都使用 HTML 过滤器助手。已移除旧版 XHTML 助手及切换回该界面的选项。 [issue 414]{/L}{L}改进了在账户之间移动邮件时的邮件预览。 [issue 327]{/L}{L}当所需的过滤器操作或搜索条件不可用时显示警告，帮助避免创建不完整的过滤器。 [issue 415]{/L}{L}更新日志现在会在 Thunderbird 的内容标签页中打开。如果在接下来的一天内没有再次访问该标签页，它将在下次启动 Thunderbird 时自动关闭。 [issue 411]{/L}{L}启用隐藏新闻的选项后，所有按钮模式下都会隐藏 {+quickfiltersToolbarButton.updated} 文本。 [issue 410]{/L}{L}恢复了 Thunderbird 162 中设置页面的按钮和标签页样式。 [issue 412]{/L}{L}添加了从单个账户中选择并备份个别过滤器的说明。 [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}此更新将 HTML 过滤器助手设为标准界面，并改进了邮件预览和过滤器验证。{/P}"
   },
   "whats-new-maintenance": {
     "message": "维护更新 $ver$。次要版本发布后的重要修复和兼容性更新，包括需要紧急修复的回归问题。",

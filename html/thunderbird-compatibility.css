@@ -88,6 +88,24 @@ nav.tabs ul {
   padding: 4px 12px;
 }
 
+/* quickfilters-settings.html: custom-template actions need the in-content button
+   treatment on Thunderbird versions where common-shared.css no longer applies. */
+#advancedTab #editCustomFilters,
+#advancedTab #newCustomFilter {
+  appearance: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1.2;
+  min-block-size: var(--qi-min-block-height, 26px);
+  margin: var(--space-xsmall, 0.25rem) var(--space-small, 0.25rem);
+  padding: 4px 12px;
+  background-color: var(--button-background-color, color-mix(in srgb, currentColor 7%, transparent));
+  border: var(--button-border, 1px solid currentColor);
+  border-radius: var(--button-border-radius, 3px);
+}
+
 /* quickfilters-settings.css: checkbox option rows (trim the existing 4px gap). */
 #actionsTab .vbox,
 #filterPropsTab .vbox {

@@ -573,11 +573,11 @@
   },
   "whats-new-list": {
     "description": "🇸🇮 change log",
-    "message": "{L} Izboljšani strani za varnostno kopiranje in obnovitev za več računov ali izbrane račune. Obnovitev vključuje osnovna preverjanja in opozorila o težavah s filtri. To je funkcija Pro z možnostjo brezplačnega preizkusa. [issue 193]{/L}{L} Dodana namenska stran za odpravljanje težav s filtri s pregledom rezultatov in dejanji za odpravljanje težav. [issue 401]{/L}{L} Poenoteno spremljanje preizkusne uporabe premijskih funkcij in obnovljena brezplačna preizkusna uporaba za uporabnike, ki nadgrajujejo s prejšnje različice. [issue 400]{/L}"
+    "message": "{sect}Različica 6.16{/sect}{L}Združljivo s Thunderbirdom 163.{/L}{L}HTML Asistent filtrov se zdaj uporablja za ustvarjanje in združevanje vseh filtrov. Starejši pomočnik XHTML in možnost preklopa nazaj nanj sta odstranjena. [issue 414]{/L}{L}Izboljšani predogledi sporočil pri premikanju med računi. [issue 327]{/L}{L}Opozorila o manjkajočih zahtevanih dejanjih filtrov ali iskalnih pogojih pomagajo preprečiti nepopolne filtre. [issue 415]{/L}{L}Dnevniki sprememb se zdaj odprejo na vsebinskem zavihku Thunderbirda. Če tega zavihka v naslednjem dnevu ne obiščete znova, se bo ob naslednjem zagonu Thunderbirda samodejno zaprl. [issue 411]{/L}{L}Besedilo {+quickfiltersToolbarButton.updated} je zdaj skrito v vseh načinih gumba, ko je omogočena možnost skrivanja novic. [issue 410]{/L}{L}Obnovljen videz gumbov in zavihkov na strani z nastavitvami v Thunderbirdu 162. [issue 412]{/L}{L}Dodana navodila za izbiro in varnostno kopiranje posameznih filtrov enega računa. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Ta posodobitev uvaja HTML Asistenta filtrov kot standard ter izboljšuje predogled sporočil in preverjanje filtrov.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Vzdrževalna posodobitev $ver$. Pomembni popravki in posodobitve združljivosti po manjši izdaji, vključno z nujnimi regresijami.",

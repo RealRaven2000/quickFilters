@@ -2983,11 +2983,11 @@
   },
   "whats-new-list": {
     "description": "🇵🇱 change log",
-    "message": "{L} Ulepszone strony tworzenia kopii zapasowych i przywracania filtrów dla wielu lub wybranych kont. Przywracanie obejmuje podstawowe kontrole i ostrzeżenia o problemach z filtrami. Jest to funkcja Pro z możliwością bezpłatnego wypróbowania. [issue 193]{/L}{L} Dodano osobną stronę rozwiązywania problemów z filtrami, z przeglądem wyników i działaniami umożliwiającymi usunięcie problemów. [issue 401]{/L}{L} Ujednolicono śledzenie próbnego użycia funkcji premium i odnowiono bezpłatne próby dla użytkowników aktualizujących z poprzedniej wersji. [issue 400]{/L}"
+    "message": "{sect}Wersja 6.16{/sect}{L}Zgodność z Thunderbirdem 163.{/L}{L}Asystent filtrów HTML jest teraz używany do tworzenia i scalania wszystkich filtrów. Usunięto starszego asystenta XHTML oraz opcję powrotu do niego. [issue 414]{/L}{L}Ulepszono podgląd wiadomości podczas przenoszenia ich między kontami. [issue 327]{/L}{L}Ostrzeżenia o niedostępnych wymaganych działaniach filtrów lub warunkach wyszukiwania pomagają zapobiegać tworzeniu niekompletnych filtrów. [issue 415]{/L}{L}Lista zmian otwiera się teraz na karcie treści Thunderbirda. Jeśli nie odwiedzisz tej karty ponownie w ciągu następnej doby, zostanie automatycznie zamknięta przy kolejnym uruchomieniu Thunderbirda. [issue 411]{/L}{L}Tekst {+quickfiltersToolbarButton.updated} jest teraz ukrywany we wszystkich trybach przycisku, gdy włączona jest opcja ukrywania nowości. [issue 410]{/L}{L}Przywrócono styl przycisków i kart na stronie ustawień w Thunderbirdzie 162. [issue 412]{/L}{L}Dodano wskazówki dotyczące wybierania i tworzenia kopii zapasowych poszczególnych filtrów z jednego konta. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": ""
+    "message": "{P}Ta aktualizacja wprowadza Asystenta filtrów HTML jako standard oraz ulepsza podgląd wiadomości i sprawdzanie filtrów.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Aktualizacja poprawkowa $ver$. Ważne poprawki i aktualizacje zgodności po wydaniu podrzędnym, w tym pilne regresje.",
