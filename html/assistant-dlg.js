@@ -359,7 +359,7 @@ quickFilters.Assistant = {
       console.error("Assistant validation failed", error);
       warnings = [{ messageKey: "assistant.warnings.validation-error", blocking: true }];
     }
-    if (minimumDisplay) {
+    if (minimumDisplay && warnings.length) {
       await minimumDisplay;
     }
     if (serial !== this.validationRequest) {
