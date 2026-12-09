@@ -139,7 +139,7 @@ pref("extensions.quickfilters.templates.custom", false);
 pref("extensions.quickfilters.multipaste", false);
 
 pref("extensions.quickfilters.notifications.runFilter", true);
-pref("extensions.quickfilters.notifications.changelog", true);
+pref("extensions.quickfilters.notifications.changelog", false);
 
 
 // Legacy storage counters: retained only to seed profile usage on first use.
