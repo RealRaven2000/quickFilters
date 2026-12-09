@@ -1,15 +1,18 @@
 
-This release retires the legacy XHTML filter assistant and improves Email Preview reliability, the update experience, settings page compatibility and filter backup guidance.
+Version 6.16.1 retires the legacy XHTML filter assistant and improves Email Preview reliability, the update experience, settings page compatibility and filter backup guidance.
 
 
 **Improvements**
+
+- **Filter creation:** Fix an error when the message window global is unavailable in Thunderbird 162. #416
+- **Filter assistant:** Preserve the selected merge target and offer matching flag and folder actions for starred messages. #417
 
 - **Filter validation:** The assistant checks for unavailable custom actions and search terms before creating or merging filters. Warnings explain missing requirements, including FiltaQuilla’s Archive Message action, and prevent incomplete filters. #415
 
 - **Filter assistant:** The HTML assistant is now used for all filter creation and merging, including profiles that previously selected the legacy interface. Removed the XHTML dialog, its exclusive scripts and styles, and the setting for switching between assistants. The existing HTML assistant workflow is preserved. #414
 - **Email Preview:** Improved previews when moving messages across accounts. #327
 - **Toolbar news indicator:** Keep the “quickFilters updated!” announcement hidden in all button modes when the news label option is enabled. #410
-- **Changelog tab:** Open change logs in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. #411
+- **Changelog tab:** Open change logs in a Thunderbird content tab without resizing the main window. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. #411
 - **Thunderbird 162 settings:** Restore button and tab styling in the settings page. #412
 - **Selected-filter backup:** Add guidance for selecting and backing up individual filters from one account. #413
 

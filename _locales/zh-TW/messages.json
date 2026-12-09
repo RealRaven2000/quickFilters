@@ -2906,7 +2906,7 @@
   },
   "whats-new-list": {
     "description": "🇹🇼 change log",
-    "message": "{sect}版本 6.16{/sect}{L}相容於 Thunderbird 163。{/L}{L}現在所有篩選器的建立與合併都使用 HTML 篩選器助手。已移除舊版 XHTML 助手及切換回該介面的選項。 [issue 414]{/L}{L}改善了在帳號之間移動郵件時的郵件預覽。 [issue 327]{/L}{L}當所需的篩選器動作或搜尋條件無法使用時顯示警告，協助避免建立不完整的篩選器。 [issue 415]{/L}{L}變更紀錄現在會在 Thunderbird 的內容分頁中開啟。如果在接下來的一天內沒有再次瀏覽該分頁，它將在下次啟動 Thunderbird 時自動關閉。 [issue 411]{/L}{L}啟用隱藏消息的選項後，所有按鈕模式下都會隱藏 {+quickfiltersToolbarButton.updated} 文字。 [issue 410]{/L}{L}還原了 Thunderbird 162 中設定頁面的按鈕與分頁樣式。 [issue 412]{/L}{L}新增從單一帳號選取並備份個別篩選器的說明。 [issue 413]{/L}"
+    "message": "{sect}版本 6.16.1{/sect}{L}相容於 Thunderbird 163。{/L}{L}現在所有篩選器的建立與合併都使用 HTML 篩選器助手。已移除舊版 XHTML 助手及切換回該介面的選項。 [issue 414]{/L}{L}改善了在帳號之間移動郵件時的郵件預覽。 [issue 327]{/L}{L}當所需的篩選器動作或搜尋條件無法使用時顯示警告，協助避免建立不完整的篩選器。 [issue 415]{/L}{L}變更紀錄現在會在 Thunderbird 的內容分頁中開啟。如果在接下來的一天內沒有再次瀏覽該分頁，它將在下次啟動 Thunderbird 時自動關閉。 [issue 411]{/L}{L}啟用隱藏消息的選項後，所有按鈕模式下都會隱藏 {+quickfiltersToolbarButton.updated} 文字。 [issue 410]{/L}{L}還原了 Thunderbird 162 中設定頁面的按鈕與分頁樣式。 [issue 412]{/L}{L}新增從單一帳號選取並備份個別篩選器的說明。 [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",

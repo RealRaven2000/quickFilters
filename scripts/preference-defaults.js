@@ -100,7 +100,7 @@ quickFilters._preferenceDefaults = {
 
     // === NOTIFICATIONS ===
     "notifications.runFilter": true,
-    "notifications.changelog": true,
+    "notifications.changelog": false,
 
     // === PREMIUM COUNTERS ===
     "restrictions.advancedSearchType.countDown": 15,

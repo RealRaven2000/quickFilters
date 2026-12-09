@@ -2975,7 +2975,7 @@
   },
   "whats-new-list": {
     "description": "🇨🇳 change log",
-    "message": "{sect}版本 6.16{/sect}{L}兼容 Thunderbird 163。{/L}{L}现在所有过滤器的创建和合并都使用 HTML 过滤器助手。已移除旧版 XHTML 助手及切换回该界面的选项。 [issue 414]{/L}{L}改进了在账户之间移动邮件时的邮件预览。 [issue 327]{/L}{L}当所需的过滤器操作或搜索条件不可用时显示警告，帮助避免创建不完整的过滤器。 [issue 415]{/L}{L}更新日志现在会在 Thunderbird 的内容标签页中打开。如果在接下来的一天内没有再次访问该标签页，它将在下次启动 Thunderbird 时自动关闭。 [issue 411]{/L}{L}启用隐藏新闻的选项后，所有按钮模式下都会隐藏 {+quickfiltersToolbarButton.updated} 文本。 [issue 410]{/L}{L}恢复了 Thunderbird 162 中设置页面的按钮和标签页样式。 [issue 412]{/L}{L}添加了从单个账户中选择并备份个别过滤器的说明。 [issue 413]{/L}"
+    "message": "{sect}版本 6.16.1{/sect}{L}兼容 Thunderbird 163。{/L}{L}现在所有过滤器的创建和合并都使用 HTML 过滤器助手。已移除旧版 XHTML 助手及切换回该界面的选项。 [issue 414]{/L}{L}改进了在账户之间移动邮件时的邮件预览。 [issue 327]{/L}{L}当所需的过滤器操作或搜索条件不可用时显示警告，帮助避免创建不完整的过滤器。 [issue 415]{/L}{L}更新日志现在会在 Thunderbird 的内容标签页中打开。如果在接下来的一天内没有再次访问该标签页，它将在下次启动 Thunderbird 时自动关闭。 [issue 411]{/L}{L}启用隐藏新闻的选项后，所有按钮模式下都会隐藏 {+quickfiltersToolbarButton.updated} 文本。 [issue 410]{/L}{L}恢复了 Thunderbird 162 中设置页面的按钮和标签页样式。 [issue 412]{/L}{L}添加了从单个账户中选择并备份个别过滤器的说明。 [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",

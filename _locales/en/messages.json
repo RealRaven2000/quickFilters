@@ -1,4 +1,4 @@
-{
+﻿{
   "assistant.warnings.action-missing": {
     "message": "The filter action “$action$” is unavailable.",
     "placeholders": {
@@ -3139,7 +3139,7 @@
   },
   "whats-new-list": {
     "description": "🇬🇧 change log",
-    "message": "{sect}Version 6.16{/sect}{L}Compatible with Thunderbird 163.{/L}{L}The HTML Filter Assistant is now used for all filter creation and merging. The legacy XHTML assistant and the option to switch back to it have been removed. [issue 414]{/L}{L}Improved email previews when moving messages across accounts. [issue 327]{/L}{L}Warns when required filter actions or search terms are unavailable, helping prevent incomplete filters. [issue 415]{/L}{L}Change logs now open in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. [issue 411]{/L}{L}The text {+quickfiltersToolbarButton.updated} is now hidden in all button modes when the option to hide news is enabled. [issue 410]{/L}{L}Restored settings page button and tab styling in Thunderbird 162. [issue 412]{/L}{L}Added guidance for selecting and backing up individual filters from one account. [issue 413]{/L}"
+    "message": "{sect}Version 6.16.1{/sect}{L}Compatible with Thunderbird 163.{/L}{L}The HTML Filter Assistant is now used for all filter creation and merging. The legacy XHTML assistant and the option to switch back to it have been removed. [issue 414]{/L}{L}Improved email previews when moving messages across accounts. [issue 327]{/L}{L}Warns when required filter actions or search terms are unavailable, helping prevent incomplete filters. [issue 415]{/L}{L}Change logs now open in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. [issue 411]{/L}{L}The text {+quickfiltersToolbarButton.updated} is now hidden in all button modes when the option to hide news is enabled. [issue 410]{/L}{L}Restored settings page button and tab styling in Thunderbird 162. [issue 412]{/L}{L}Added guidance for selecting and backing up individual filters from one account. [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
