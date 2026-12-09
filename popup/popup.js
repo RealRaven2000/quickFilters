@@ -190,22 +190,19 @@ async function updateActions(addonName) {
     hide('actionBox');
   }
   
-  // resize to contents if necessary...
-  const win = await browser.windows.getCurrent(),
-    wrapper = document.getElementById('innerwrapper'),
-    r = wrapper.getBoundingClientRect(),
-    maxHeight = window.screen.height;
-
-  let newHeight = Math.round(r.height) + 80;
-
-  /* retrieve specific OS for LInuz styling */
+  const wrapper = document.getElementById('innerwrapper');
+  /* retrieve specific OS for Linux styling */
   let { os } = await messenger.runtime.getPlatformInfo(); // mac / win / linux
   wrapper.setAttribute("os", os);
 
-     
-  if (newHeight>maxHeight) {newHeight = maxHeight-15;}
-  browser.windows.update(win.id, 
-    {height: newHeight}
-  );
+  // The change log is a tab, so its containing window must not be resized.
+  if (!document.body.classList.contains('changelog-page')) {
+    const win = await browser.windows.getCurrent(),
+      r = wrapper.getBoundingClientRect(),
+      maxHeight = window.screen.height;
+    let newHeight = Math.round(r.height) + 80;
+    if (newHeight > maxHeight) { newHeight = maxHeight - 15; }
+    await browser.windows.update(win.id, { height: newHeight });
+  }
 }
 

@@ -11,10 +11,21 @@
   font-weight: bold;
 }
 
-/* Keep tabbed change logs readable on wide windows. */
+/* Center short change logs; long ones remain scrollable from the top. */
 body.changelog-page {
+  display: grid;
+  align-content: safe center;
+  box-sizing: border-box;
+  min-height: 100vh;
   max-width: 52em;
-  margin-inline: auto;
+  margin: 0 auto;
+  padding-block: 1em;
+}
+
+@media (min-height: 800px) {
+  body.changelog-page h1 {
+    margin-bottom: 1em;
+  }
 }
 
 #innerwrapper {
