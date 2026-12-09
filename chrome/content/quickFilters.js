@@ -905,7 +905,8 @@ var quickFilters = {
           let msg = "",
             ac = account.incomingServer.QueryInterface(Ci.nsIMsgIncomingServer),
             // 2. getFilterList
-            filterList = ac.getFilterList(msgWindow).QueryInterface(Ci.nsIMsgFilterList);
+            context = util.getMail3PaneWindow()?.msgWindow || window.msgWindow || null,
+            filterList = ac.getFilterList(context).QueryInterface(Ci.nsIMsgFilterList);
           // 3. use  nsIMsgFilterList.matchOrChangeFilterTarget(oldUri, newUri, false)
           if (filterList) {
             // filterList.matchOrChangeFilterTarget(sourceURI, targetURI, false)

@@ -1060,7 +1060,8 @@ quickFilters.Worker = {
           // We have to do prefill filter so we are going to launch the
           // filterEditor dialog and prefill that with the emailAddress.
           const firstActionOnly = prefs.getBoolPref("assistant.merge.firstActionOnly");
-          filtersList = sourceFolder.getEditableFilterList(msgWindow);
+          const context = util.getMail3PaneWindow()?.msgWindow || window.msgWindow || null;
+          filtersList = sourceFolder.getEditableFilterList(context);
           // we can clone a new nsIMsgFilterList that has matching target folders.
           let matchingFilters = [];
           for (let f = 0; f < filtersList.filterCount; f++) {

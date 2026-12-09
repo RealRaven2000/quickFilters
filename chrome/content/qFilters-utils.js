@@ -2929,7 +2929,8 @@ quickFilters.clsGetHeaders = class classGetHeaders {
     inputStream.init(messageStream);
     
     try {
-      messageService.streamMessage(messageURI, messageStream, msgWindow, null, false, null);
+      const context = util.getMail3PaneWindow()?.msgWindow || window.msgWindow || null;
+      messageService.streamMessage(messageURI, messageStream, context, null, false, null);
     }
     catch (ex) {
       util.logException('clsGetHeaders - constructor - messageService.streamMessage failed', ex);
