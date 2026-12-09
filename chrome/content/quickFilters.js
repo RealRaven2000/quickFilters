@@ -280,7 +280,7 @@ END LICENSE BLOCK
     # [issue 403] Isolated native troubleshooter helpers in a factory with explicit dependencies
     # Tools > Test > Browser Storage editor now shows general settings instead of debug settings
 
-   6.16 - WIP
+   6.16 - 07/12/2026
     # [issue 414] Removed the legacy XHTML filter assistant and its settings option
     # [issue 411] Show the changelog in a content tab and close restored tabs after 24 hours of inactivity
     # [issue 410] Hide the update announcement text in every toolbar button mode when the news label option is enabled
@@ -296,6 +296,10 @@ END LICENSE BLOCK
     # removed thunderbird branding
     # replaced remaining insecure shoplinks with https
     # (misc for reviewer: removed obsolete getProFeatureUsage from experimental API)
+
+   6.16.1 - WIP
+    # [issue 416] Fixed: Creating a filter fails on Thunderbird 162: "msgWindow is not defined"
+    # [issue 417] Preserve the selected merge target for starred messages
     
   ============================================================================================================
   6.* - WIP

@@ -12,7 +12,7 @@ Version 6.16.1 retires the legacy XHTML filter assistant and improves Email Prev
 - **Filter assistant:** The HTML assistant is now used for all filter creation and merging, including profiles that previously selected the legacy interface. Removed the XHTML dialog, its exclusive scripts and styles, and the setting for switching between assistants. The existing HTML assistant workflow is preserved. #414
 - **Email Preview:** Improved previews when moving messages across accounts. #327
 - **Toolbar news indicator:** Keep the “quickFilters updated!” announcement hidden in all button modes when the news label option is enabled. #410
-- **Changelog tab:** Open change logs in a Thunderbird content tab without resizing the main window. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. #411
+- **Changelog tab:** Open change logs in a Thunderbird content tab without resizing the main window, and reuse the existing tab when opening the change log again. Short change logs are centered; longer ones remain scrollable from the top. If the tab has not been visited for 24 hours, it closes the next time Thunderbird starts. #411
 - **Thunderbird 162 settings:** Restore button and tab styling in the settings page. #412
 - **Selected-filter backup:** Add guidance for selecting and backing up individual filters from one account. #413
 
