@@ -79,15 +79,19 @@ permalink: version.html
     display: none;
   }
 
-  #newsSection {
-    color: white;
-    border-radius: 0.3rem;
-    padding: 0.05rem 1rem;
-    background-color: rgba(6, 6, 112, 0.9);
-    background-image: linear-gradient(55deg, rgba(6, 6, 112, 0.9) 0%, rgba(115, 3, 85, 0.9) 100%);
-    margin: 1rem auto 1.2rem 30px;
-    max-width: 60rem;
-  }  
+  #version-history div.announcement.release-announcement {
+    background: linear-gradient(55deg, rgba(6, 6, 112, 0.9) 0%, rgba(115, 3, 85, 0.9) 100%) !important;
+  }
+
+  .release-announcement h5 {
+    font-size: 1em;
+    margin: 0.65em 0;
+  }
+
+  #main-content-no-nav .release-announcement a[href] {
+    color: inherit !important;
+    text-decoration: underline;
+  }
 
   code, tt {
     font-family: 
@@ -197,7 +201,7 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
   </ul>
   <h5 class="inList"> Bugfixes </h5>  
   <ul>
-		<li></li>
+    <li><strong>Filter creation:</strong> Fix an error when the message window global is unavailable in Thunderbird 162. <a href="https://github.com/RealRaven2000/quickFilters/issues/416">[issue 416]</a></li>
 		<li></li>
 		<li></li>
   </ul>
@@ -206,12 +210,20 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
 -->
 
 <a name="6.16"> &nbsp; </a>
+<a name="6.16.1"> &nbsp; </a>
 <li>
-  <h4>
-	<a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.16" 
-		 onclick="alert('This is still Work in Progress!\nPlease mail me if you want a preview version for testing.')">
-     quickFilters 6.16 - WIP</a>
-	</h4>
+  <h4><a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.16">quickFilters 6.16</a></h4>
+  <div class="psa announcement release-announcement" role="region" aria-labelledby="filter-hotfix-heading">
+    <h5 id="filter-hotfix-heading">quickFilters 6.16.1 (WIP) &ndash; Filter creation hotfix</h5>
+    <p>
+      quickFilters 6.16.1 fixes a Thunderbird 162 error that can prevent filters from 
+      being created from messages, including when using custom templates. 
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/416">[issue 416]</a>
+    </p>
+    <p>
+      Version 6.16.1 also includes all the changes from 6.16, which is still pending 
+      publication on Thunderbird Add-ons.</p>
+  </div>
   <h5 class="inList"> Improvements </h5>
   <ul>
     <li><strong>Filter validation:</strong> The assistant checks for unavailable custom actions and search terms before creating or merging filters. Warnings explain missing requirements, including FiltaQuilla’s Archive Message action, and prevent incomplete filters. <a href="https://github.com/RealRaven2000/quickFilters/issues/415">[issue 415]</a></li>
@@ -234,6 +246,7 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
       The existing HTML assistant workflow is preserved. 
       <a href="https://github.com/RealRaven2000/quickFilters/issues/414">[issue 414]</a>
     </li>
+    <li><strong>Filter assistant:</strong> Preserve the selected merge target and offer matching flag and folder actions for starred messages. <a href="https://github.com/RealRaven2000/quickFilters/issues/417">[issue 417]</a></li>
     <li>
       <strong>Email Preview Enhancements:</strong>
       Improved preview handling when dropping messages onto the folder tree, especially
@@ -252,7 +265,8 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
     </li>
     <li>
       <strong>Changelog tab:</strong> 
-      Open change logs in a Thunderbird content tab. If you do not revisit the change log tab within the next day, it will automatically close when you next start Thunderbird. This keeps your Thunderbird from getting cluttered with tabs. 
+      The version history tab no longer opens automatically after updates by default. When you open the changelog, quickFilters reuses an existing changelog tab and keeps the Thunderbird window at its current size.
+      Short changelogs are centered, and longer ones remain scrollable from the top. A tab that has gone unvisited for 24 hours closes the next time Thunderbird starts.
       <a href="https://github.com/RealRaven2000/quickFilters/issues/411">[issue 411]</a>
     </li>
     <li>
@@ -267,11 +281,6 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
     </li>
   </ul>
 
-
-  <h5 class="inList"> Bugfixes </h5>  
-  <ul>
-		<li></li>
-  </ul>
 
 <h5 class="inList">Miscellaneous</h5>
 
