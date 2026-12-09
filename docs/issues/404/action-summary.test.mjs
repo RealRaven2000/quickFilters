@@ -24,6 +24,9 @@ function experiment({ failSummary = false, missingLocalization = false } = {}) {
       wm: { getMostRecentWindow: () => win }, prefs: {},
       scriptloader: { loadSubScriptWithOptions(path, { target }) {
         loaded.push(path);
+        if (path.endsWith("assistant-validation.js")) target.createAssistantValidation = () => async () => [];
+        if (path.endsWith("backup.js")) target.createBackupAPI = () => ({});
+        if (path.endsWith("restore.js")) target.createRestoreAPI = () => ({});
         if (path.endsWith("usage-store.js")) target.quickFiltersPremium.createUsageStore = () => ({});
         if (path.endsWith("troubleshooter.js")) target.createTroubleshooterAPI = () => ({});
         if (path.endsWith("action-summary.js")) {
@@ -37,6 +40,7 @@ function experiment({ failSummary = false, missingLocalization = false } = {}) {
       } } },
     ChromeUtils: { importESModule(path) {
       if (path.endsWith("ExtensionCommon.sys.mjs")) return { ExtensionCommon: { ExtensionAPI: class {} } };
+      if (path.endsWith("MailUtils.sys.mjs")) return { MailUtils: {} };
       assert.equal(path, "resource:///modules/MailServices.sys.mjs");
       return { MailServices: {} };
     } },
