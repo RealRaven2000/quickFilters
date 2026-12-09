@@ -1,0 +1,177 @@
+headers
+XPCWrappedNative_NoHelper { QueryInterface: QueryInterface(), getHeader: getHeader(), hasHeader: hasHeader(), getUnstructuredHeader: getUnstructuredHeader(), getAddressingHeader: getAddressingHeader(), getRawHeader: getRawHeader(), headerNames: Getter, buildMimeText: buildMimeText(), initialize: initialize(), extractHeader: extractHeader(), … }
+
+headers.allHeaders
+'X-Mozilla-Status: 0001
+
+X-Mozilla-Status2: 00000000
+
+Delivered-To: thunderbirddaily67@gmail.com
+
+Received: by 2002:a05:6358:d381:b0:1f8:90e8:9ed1 with SMTP id mp1csp3001245rwb;
+
+        Mon, 28 Jul 2025 06:30:23 -0700 (PDT)
+
+X-Google-Smtp-Source: AGHT+IG1A8NilQrws+fu0/sQA8NiADevH8zLD80aIeH+DaaYzOcJRBF/zcsBZlzUtlB+gOiHg8de
+
+X-Received: by 2002:a05:6602:6422:b0:87c:30d4:65f2 with SMTP id ca18e2360f4ac-8800f102102mr1988953139f.3.1753709422606;
+
+        Mon, 28 Jul 2025 06:30:22 -0700 (PDT)
+
+ARC-Seal: i=1; a=rsa-sha256; t=1753709422; cv=none;
+
+        d=google.com; s=arc-20240605;
+
+        b=MNu6QTHmKjT0QdMYtfYX2aUjeBaz1enE4rByL0vcNzWJVMaKpJKvlYzBdny1pUxdae
+
+         9Ve3k45+p1inwbdl4naaSjA3yqA50ayEXDRVahWkwMJuTXPazW0d05AZi4aPjM0NafGi
+
+         m4lQ8tDKZgqKSbV4XbFVHf0UKBSc3uiE7hk7YCX6sFFAec0W3X33KCX+iuqzB2KBindl
+
+         UzHhcAD0vNUEqZImCPKk39Ut4Ns+EO8Uc3V55DQ81sHPiMUENIFilZnv9Exn0QBhB4pB
+
+         8FVAzn1qn5F+Icr6/t9jmPw6sw91qebNrIwqZBel2lIF1VOq2ZO1QTLk3RrnK+Ghlu1b
+
+         NaSA==
+
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+
+        h=to:subject:message-id:mime-version:from:date:dkim-signature
+
+         :dkim-signature;
+
+        bh=42+GgIxbVwIQRWHw9pf3c0aX94VaNHXMffjXm3cXuiA=;
+
+        fh=6kELiB1EEndhw9UHF5wTuQN0tZAhEVzhBZs+/1nA12I=;
+
+        b=L41wVsq8up+V9wpxE2PtzTthHEpdnMjDTAsrI2ng/6xnpkzPluH8KYeaHIrHKi2fXP
+
+         NKuFJgt16vWhBRZQxVHIgY+yVN+lV6bzZBGj7/3JohVe4iYtuuwsioxESfg3qgKJkUzN
+
+         7PH6a3hQVEr24E3/vAOAl6t0+5mKWSACSy55C4MgKYmQwy2YQklUGFdQjXu+qJVdWbZI
+
+         am2CvRRMMEf922bq9SzsR/PMfojSOwjgtTDZyFIpcdliALBbhTbe1zTdGm59iqe5PJws
+
+         nVrtzbOo20/7IovThRKKpj/Qe8g6pzyffhBxtL/4eCDi7BHCIfeV5v4iy5PhvJwwNIW+
+
+         qygQ==;
+
+        dara=google.com
+
+ARC-Authentication-Results: i=1; mx.google.com;
+
+       dkim=pass header.i=@discord.com header.s=s1 header.b=cZJiKI0j;
+
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=tapohIC7;
+
+       spf=pass (google.com: domain of bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com designates 192.254.120.211 as permitted sender) smtp.mailfrom="bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com";
+
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=discord.com
+
+Return-Path: <bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com>
+
+Received: from o17.ptr8588.discord.com (o17.ptr8588.discord.com. [192.254.120.211])
+
+        by mx.google.com with ESMTPS id ca18e2360f4ac-880f79c19casi1062026539f.32.2025.07.28.06.30.22
+
+        for <thunderbirddaily67@gmail.com>
+
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+
+        Mon, 28 Jul 2025 06:30:22 -0700 (PDT)
+
+Received-SPF: pass (google.com: domain of bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com designates 192.254.120.211 as permitted sender) client-ip=192.254.120.211;
+
+Authentication-Results: mx.google.com;
+
+       dkim=pass header.i=@discord.com header.s=s1 header.b=cZJiKI0j;
+
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=tapohIC7;
+
+       spf=pass (google.com: domain of bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com designates 192.254.120.211 as permitted sender) smtp.mailfrom="bounces+12551241-578b-thunderbirddaily67=gmail.com@mail.discord.com";
+
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=discord.com
+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=discord.com;
+
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+
+	feedback-id:from:subject:to;
+
+	s=s1; bh=42+GgIxbVwIQRWHw9pf3c0aX94VaNHXMffjXm3cXuiA=;
+
+	b=cZJiKI0jVRLaQP5vpqctlEyVKZ3sHIZk4+NP+qQlsiVNl5AojAeTo8RAKCQYhDFaOGW1
+
+	yZcYNaDPTx9sG7isaf6u9C0EuAeJmTcOgQdslHyjAQIK/Yw/ygG7EK496zD0BUgqnZywV9
+
+	FJcK67BhC5wkmE9eP+esk44F2KogWHUBUz7cSbRXC/8zTAYpY1rTO3miP5VwCrqQEMHVxt
+
+	6viCCH16R2GibjN9BGRCOsEX60KAJJ3W01myygacdkg3bfx1AQt4jAe+shR8KQVOoXlV3Q
+
+	7Ma4GiCSAOiflBYbfOPA31NSIpx6eME+AGsGLrUecT28scQVgl9Yn6MCET29UiDw==
+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+
+	feedback-id:from:subject:to;
+
+	s=smtpapi; bh=42+GgIxbVwIQRWHw9pf3c0aX94VaNHXMffjXm3cXuiA=;
+
+	b=tapohIC7O4KospukgeD+Nit8YWdQH8apI+WsUG7iFKA/Eco6LHoND8kyS84S3+R+uEw/
+
+	1TKlFg71KwndPUl4IqOhMsBrVu0JPd4y10vcW7+SxjHY/b44vnoqYWM9z85Il4H6xLJel/
+
+	wPcfXJUvlj/aCinamJgvjtXfh3fzAV3Y8=
+
+Received: by recvd-85cd49b596-79jpt with SMTP id recvd-85cd49b596-79jpt-1-68877B6E-B
+
+	2025-07-28 13:30:22.038718721 +0000 UTC m=+4653937.921881689
+
+Received: from MTI1NTEyNDE (unknown)
+
+	by geopod-ismtpd-32 (SG) with HTTP
+
+	id pniCH00WSK2MaP3-NovjBQ
+
+	Mon, 28 Jul 2025 13:30:22.032 +0000 (UTC)
+
+Content-Type: multipart/alternative; boundary=88295932c67df44b59ceabdd0bb5325afb52194d72d449513642e5ef480b
+
+Date: Mon, 28 Jul 2025 13:30:22 +0000 (UTC)
+
+From: Discord <noreply@discord.com>
+
+Mime-Version: 1.0
+
+Message-ID: <pniCH00WSK2MaP3-NovjBQ@geopod-ismtpd-32>
+
+Subject: Discord Payment Succeeded
+
+X-SG-EID: 
+
+ =?us-ascii?Q?u001=2Encph=2Fx3Jw0NdHDwq6twCdiOEjRqduaW+3S=2FWXBRXzv62NXoGt1LlW8ZOp?=
+
+ =?us-ascii?Q?GajFHOcrr=2FzUdrNSGQV8pdp3jwIRQP0K2YM87mj?=
+
+ =?us-ascii?Q?5lkkDpaizjpAmCFhNYmYyRy91fS7E8he=2F42CjiQ?=
+
+ =?us-ascii?Q?csm+rAgvL8joRDpalhPTa8hCIjcTQaqqAmhHD6K?=
+
+ =?us-ascii?Q?mVnr3HH+ElmKDTH=2FFU+pZKyzF77jQwu+yr8c72T?=
+
+ =?us-ascii?Q?nLA6vL4jNEJha8TbmwCjWhYJkSjnRgRL6j4N9f9?= =?us-ascii?Q?JhhE?=
+
+X-SG-ID: 
+
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BqUwUzN0SBAEbAn+RArg=2FdBL+Tzcsk5jX1KgP?=
+
+ =?us-ascii?Q?IfRKjpjWHDyAqRmV7RGNZmk1C1wXLzzPT=2FnfnCi?=
+
+ =?us-ascii?Q?X6eZIoI6ltI=3D?=
+
+To: thunderbirddaily67@gmail.com
+
+X-Entity-ID: u001./CsYf4h0MhpT6Wn4uiuimw==
+
+'

@@ -1265,12 +1265,7 @@ quickFilters.Worker = {
             params = resultData.params;
             // make sure selectedMergedFilterIndex is correct
             let mergedFilter = params?.mergeFilter;
-            if (
-              !isCancelled &&
-              mergedFilter &&
-              mergedFilter.index >= 0 &&
-              mergedFilter.index < matchingFilters.length
-            ) {
+            if (!isCancelled && mergedFilter) {
               quickFilters.Util.logDebug("Filter assistant returned these params: ", params);
               quickFilters.Util.logDebugOptional(
                 "buildFilter",
@@ -1278,22 +1273,24 @@ quickFilters.Worker = {
                   `Current template: "${quickFilters.Preferences.getCurrentFilterTemplate()}"`,
                   resultData
               );
-              selectedMergedFilterIndex = params.mergeFilter.index;
-              const fName = params.mergeFilter.filterName;
-              // sanity check filter name
-              if (matchingFilters[selectedMergedFilterIndex].filterName == fName) {
-                quickFilters.Util.logDebug(
-                  `Successfully matched XPCOM filter[${selectedMergedFilterIndex}] by name:${fName}`
-                );
-              } else {
-                const xpcomIndex = matchingFilters.findIndex((f) => f.filterName === fName);
-                quickFilters.Util.logDebug(
-                  `Found a different filter index for xpcom filter [${xpcomIndex}] : ${fName}`
-                );
-                if (xpcomIndex >= 0) {
-                  selectedMergedFilterIndex = xpcomIndex;
+              // The assistant queries its own candidates; their indices need not match
+              // the legacy candidate list. Resolve the selected name in the source list.
+              const matches = [];
+              for (let i = 0; i < filtersList.filterCount; i++) {
+                const filter = filtersList.getFilterAt(i);
+                if (filter.filterName === mergedFilter.filterName) {
+                  matches.push(filter);
                 }
               }
+              if (matches.length !== 1) {
+                util.logToConsole(`Cannot merge: selected filter '${mergedFilter.filterName}' was not found uniquely in the source account.`);
+                await util.popupAlert("The selected filter could not be found uniquely in the source account. No filter was created or changed.");
+                this.promiseCreateFilter = false;
+                return 0;
+              }
+              matchingFilters.length = 0;
+              matchingFilters.push(matches[0]);
+              selectedMergedFilterIndex = 0;
             }
           }
 

@@ -191,6 +191,12 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
           const prefs = win.quickFilters.Preferences;
           const isFirstActionOnly = prefs.getBoolPref("assistant.merge.firstActionOnly");
           const isDebugDetail = prefs.getBoolPref("debug.FiltersAPI");
+          // A starred message can match a flag action as well as a move to its
+          // current folder. Do not infer an Inbox move from its current location.
+          const targetFolder = targetUri && filterAction === FA.MarkFlagged
+            ? util.getMsgFolderFromUri(targetUri)
+            : null;
+          const matchTargetFolder = !(targetFolder && (targetFolder.flags & util.FolderFlags.Inbox));
 
           for (let i = 0; i < filterCount; i++) {
             const filter = localFolderList.getFilterAt(i);
@@ -236,7 +242,7 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
               }
               result.matchedActionType = action?.type; // nsMsgFilterAction constant
               if (action.type === FA.MoveToFolder || action.type === FA.CopyToFolder) {
-                if (targetUri && action?.targetFolderUri === targetUri) {
+                if (targetUri && matchTargetFolder && action?.targetFolderUri === targetUri) {
                   result.matchedActionExt = targetUri; 
                   results.push(result);
                   break; // no need to check further actions
@@ -245,6 +251,7 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
               if (action.type === filterAction) {  
                 switch (action.type) {
                   case FA.Delete:
+                  case FA.MarkFlagged:
                     results.push(result);
                     break;
                   case FA.AddTag:
@@ -263,7 +270,9 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
                     }
                     break;
                 }
-                break;
+                if (results.includes(result)) {
+                  break;
+                }
               }
             }
           }
