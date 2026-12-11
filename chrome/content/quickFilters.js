@@ -778,15 +778,21 @@ var quickFilters = {
   },
 
   onApplyFilters: function (silent, forceFolder = null) {
-    // does this work in non-inbox current folder?
-    // Get the folder where filters should be defined, if that server
-    // can accept filters.
-    const util = quickFilters.Util,
-      Ci = Components.interfaces,
-      Cc = Components.classes;
+    const util = quickFilters.Util;
+    const about3Pane = window.gTabmail?.currentAbout3Pane;
+    const displayedFolder = about3Pane?.gFolder;
+    let folder = forceFolder || displayedFolder || util.getCurrentFolder();
+    if (!folder) {
+      util.logDebug("Run Filters on Folder: no current folder");
+      return;
+    }
 
-    let folder = forceFolder || util.getCurrentFolder(),
-      msgWindow = Cc["@mozilla.org/messenger/msgwindow;1"].createInstance(Ci.nsIMsgWindow);
+    const controller = about3Pane?.commandController;
+    const useCurrentFolderCommand = !forceFolder && displayedFolder && !folder.isServer && controller;
+    if (useCurrentFolderCommand && !controller.isCommandEnabled("cmd_applyFilters")) {
+      util.logDebug(`Run Filters on Folder: Thunderbird disabled the command for ${folder.prettyName || folder.localizedName}`);
+      return;
+    }
 
     // from  MsgApplyFiltersToSelection()
     if (!silent && quickFilters.Preferences.getBoolPref("notifications.runFilter")) {
@@ -800,9 +806,10 @@ var quickFilters = {
       );
     }
 
-    if (folder.flags & util.FolderFlags.Inbox) {
-      // MsgApplyFilters();
-      goDoCommand("cmd_applyFilters");
+    // Let Thunderbird run the command and report failures for the displayed folder.
+    if (useCurrentFolderCommand) {
+      util.logDebug(`Run Filters on Folder: dispatching Thunderbird's command for ${folder.prettyName || folder.localizedName}`);
+      controller.doCommand("cmd_applyFilters");
     } else {
       // is the account itself selected?
       if (folder.isServer) {
@@ -812,35 +819,25 @@ var quickFilters = {
           }]: no folder selected - trying to find related Inbox instead`
         );
         // use inbox instead.
-        folder = folder.subFolders.find((f) => f.flags & 4096);
+        folder = folder.subFolders.find((f) => f.flags & util.FolderFlags.Inbox);
         if (!folder) {
           console.log("Could not determine inbox - not running filters!");
           return;
         }
       }
 
-      // see mailWindowOverlay.js - MsgApplyFilters()
-      // If the selected server cannot have filters, get the default server
-      // If the default server cannot have filters, check all accounts
-      // and get a server that can have filters.
-
-      let curFilterList = folder.getFilterList(msgWindow);
+      // Thunderbird 162 replaced the message window with an interactive flag
+      // in applyFiltersToFolders and removed the window argument from getFilterList.
+      const msgWindowFactory = Components.classes["@mozilla.org/messenger/msgwindow;1"];
+      const msgWindow = msgWindowFactory?.createInstance(Components.interfaces.nsIMsgWindow);
+      const curFilterList = msgWindow ? folder.getFilterList(msgWindow) : folder.getFilterList();
       // create a new filter list and copy over the enabled filters to it.
       // We do this instead of having the filter after the fact code ignore
       // disabled filters because the Filter Dialog filter after the fact
       // code would have to clone filters to allow disabled filters to run,
       // and we don't support cloning filters currently.
-      let tempFilterList = MailServices.filters.getTempFilterList(folder),
-        numFilters = curFilterList.filterCount,
-        isListArray = util.versionGreaterOrEqual(util.AppverFull, "85"),
-        selectedFolders = isListArray
-          ? []
-          : Cc["@mozilla.org/array;1"].createInstance(Ci.nsIMutableArray);
-      if (isListArray) {
-        selectedFolders.push(folder);
-      } else {
-        selectedFolders.appendElement(folder, false);
-      }
+      const tempFilterList = MailServices.filters.getTempFilterList(folder);
+      const numFilters = curFilterList.filterCount;
       // make sure the temp filter list uses the same log stream
       tempFilterList.logStream = curFilterList.logStream;
       tempFilterList.loggingEnabled = curFilterList.loggingEnabled;
@@ -862,7 +859,13 @@ var quickFilters = {
         util.logException(ex);
       }
 
-      MailServices.filters.applyFiltersToFolders(tempFilterList, selectedFolders, msgWindow);
+      util.logDebug(`Run Filters on Folder: applying ${newFilterIndex} manual filters to ${folder.prettyName || folder.localizedName}`);
+      if (msgWindow) {
+        MailServices.filters.applyFiltersToFolders(tempFilterList, [folder], msgWindow);
+      } else {
+        const listener = about3Pane?.filterRunListener?.(folder);
+        MailServices.filters.applyFiltersToFolders(tempFilterList, [folder], true, listener ?? null);
+      }
     }
   },
 

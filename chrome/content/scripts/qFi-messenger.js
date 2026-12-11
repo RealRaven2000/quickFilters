@@ -160,8 +160,11 @@ async function onLoad(activatedWhileWindowOpen) {
       case "quickfilters-current-listbutton":
         window.quickFilters.onToolbarListCommand();
         break;
-      case "quickfilters-toolbar-runbutton": // fall-throughs
       case "quickfilters-runFilters":
+        window.quickFilters.onApplyFilters();
+        window.quickFilters._lastDoCommandTime = Date.now();
+        break;
+      case "quickfilters-toolbar-runbutton": // fall-throughs
       case "quickfilters-current-runbutton":
       case RUNFILTERFROMTREE_ID:
         window.quickFilters.onApplyFilters(
