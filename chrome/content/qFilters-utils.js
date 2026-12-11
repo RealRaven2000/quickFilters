@@ -11,7 +11,6 @@ END LICENSE BLOCK
 
 /* 
   globals 
-    gFilterListMsgWindow,
     MsgStatusFeedback
 */
 
@@ -2321,8 +2320,15 @@ quickFilters.Util = {
     }
   },
 
-  getFilterList: function (folder, win) {
-    return folder.getEditableFilterList(win);
+  get filterListNeedsMsgWindow() {
+    // Bug 2087437 removed the message window from the filter-list getters in 162.
+    return this.Appver < 162;
+  },
+
+  getFilterList: function (folder) {
+    return this.filterListNeedsMsgWindow
+      ? folder.getEditableFilterList(window.gFilterListMsgWindow ?? null)
+      : folder.getEditableFilterList();
   },
 
   createCustomTemplate: function () {
@@ -2555,9 +2561,9 @@ quickFilters.Util = {
           let ac = account.incomingServer.QueryInterface(Ci.nsIMsgIncomingServer);
           util.logDebugOptional("filters", "checking account for filter changes: " + ac.prettyName);
           // 2. getFilterList
-          let filterList = ac
-            .getFilterList(gFilterListMsgWindow)
-            .QueryInterface(Ci.nsIMsgFilterList);
+          const filterList = util.filterListNeedsMsgWindow
+            ? ac.getFilterList(window.gFilterListMsgWindow ?? null)
+            : ac.getFilterList();
           // 3. use  nsIMsgFilterList.matchOrChangeFilterTarget(oldUri, newUri, false)
           if (filterList) {
             filterList.matchOrChangeFilterTarget(sourceURI, targetURI, false);
@@ -2582,9 +2588,9 @@ quickFilters.Util = {
           let msg = "",
             ac = account.incomingServer.QueryInterface(Ci.nsIMsgIncomingServer),
             // 2. getFilterList
-            filtersList = ac
-              .getFilterList(gFilterListMsgWindow)
-              .QueryInterface(Ci.nsIMsgFilterList);
+            filtersList = util.filterListNeedsMsgWindow
+              ? ac.getFilterList(window.gFilterListMsgWindow ?? null)
+              : ac.getFilterList();
           if (filtersList) {
             // build a dictionary of terms; this might take some time!
             let numFilters = filtersList.filterCount;

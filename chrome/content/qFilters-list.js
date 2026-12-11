@@ -16,7 +16,6 @@ END LICENSE BLOCK
     gCurrentFolder,
     gCurrentFilterList: writable,
     gFilterTreeView,
-    gFilterListMsgWindow,
     gSelectedFolder,
     gRunFiltersFolder,
     getFirstFolder,
@@ -217,7 +216,7 @@ quickFilters.List = {
     if (await util.popupProFeature("sortFilters", true)) {
       if (this.pushSelectedToClipboard("sort")) {
         this.clipboardPending="sort";
-        this.pasteFilters(true);
+        await this.pasteFilters(true);
       }
     }
   } ,
@@ -722,11 +721,10 @@ quickFilters.List = {
         index = this.getListElementCount(list);
       }
 
-			let filtersList = this.FilterList,
-          sourceFolder = this.clipboardServer.rootFolder,
+      let filtersList = this.FilterList,
           cutFiltersList;
-			if (isRemove) {
-        cutFiltersList = sourceFolder.getEditableFilterList(gFilterListMsgWindow);
+      if (isRemove) {
+        cutFiltersList = util.getFilterList(this.clipboardServer);
       }
       if (isMove && !isSort) {  // we are moving within the same server, so let's get rid of all icons to avoid confusion.
         this.resetClipboardStylings();
@@ -735,7 +733,7 @@ quickFilters.List = {
 			if (isInsert) {
         // if sorting, determine insert position by taking smallest index of selected filterSearch
         if (isSort) {
-          sortIndex = 10000;
+          sortIndex = cutFiltersList.filterCount;
           for (let i = 0; i < clpFilters.length; i++) {
             let current = clpFilters[i];
             for (let cix = cutFiltersList.filterCount-1; cix >= 0; cix--) {   
@@ -745,9 +743,9 @@ quickFilters.List = {
             }
           }
           // append to sorted List in alphabetical order:
-          sortedFiltersList = clpFilters.sort(function(a,b) { 
-            return a.filterName.toLocaleLowerCase() > b.filterName.toLocaleLowerCase(); 
-          });
+          sortedFiltersList = [...clpFilters].sort((a, b) =>
+            a.filterName.toLocaleLowerCase().localeCompare(b.filterName.toLocaleLowerCase())
+          );
         }
 				// insert, in order, at cursor or append to end if no target filter selected.
 				for (let i = 0; i < clpFilters.length; i++) {
@@ -1634,7 +1632,7 @@ quickFilters.List = {
       serverPopup.selectFolder(aFolder); // this didn't rebuild anymore!
 			// rebuild list in case of server change
 			if (typeof gCurrentFilterList !== "undefined")  { // Tb
-				gCurrentFilterList = aFolder.getEditableFilterList(gFilterListMsgWindow);
+        gCurrentFilterList = quickFilters.Util.getFilterList(aFolder);
       }
 			qList.rebuildFilterList();
 			qList.RunFolder = aFolder;  // also refreshes buttons
@@ -2044,12 +2042,12 @@ nsresult nsMsgFilterList::SaveTextFilters(nsIOutputStream *aStream)
 		    folder = typeof gSelectedFolder == "string" 
 				  ? gSelectedFolder   // global in Thunderbird FitlerListDialog.js
 					: util.getMsgFolderFromUri(uri),
-        filtersList = util.getFilterList(folder, gFilterListMsgWindow),
+        filtersList = util.getFilterList(folder),
 				filterCount = filtersList.filterCount;
 				
 		// get selected account info: see FilterListDialog.js setFilterFolder()
 		// it sets gServerMenu._folder (was gCurrentFolder) and
-		// gCurrentFilterList = msgFolder.getEditableFilterList(gFilterListMsgWindow);
+		// gCurrentFilterList holds the selected folder's editable filter list.
 		// date can be converted back with new Date(jsonDate);
 		let	iSuccess = 0,
 				iFail = 0,
