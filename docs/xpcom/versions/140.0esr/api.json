@@ -1,0 +1,168 @@
+{
+  "version": "140.0esr",
+  "purpose": "baseline",
+  "buildId": "20250702181510",
+  "buildMetadata": "https://archive.mozilla.org/pub/thunderbird/candidates/140.0esr-candidates/build12/win64/en-US/thunderbird-140.0esr.txt",
+  "comm": {
+    "repository": "https://hg.mozilla.org/releases/comm-esr140",
+    "revision": "959edee1e81280ddfadeae63de076102502927b7"
+  },
+  "gecko": {
+    "repository": "https://hg.mozilla.org/releases/mozilla-esr140",
+    "revision": "c2cc55e4c6ab5f0b8d99ec3e60fdf742c4d8ff65"
+  },
+  "idl": {
+    "mailnews/base/public/nsIMsgFolder.idl": [
+      {
+        "api": "nsIMsgFolder.getFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": [
+          {
+            "type": "nsIMsgWindow",
+            "name": "msgWindow"
+          }
+        ]
+      },
+      {
+        "api": "nsIMsgFolder.getEditableFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": [
+          {
+            "type": "nsIMsgWindow",
+            "name": "aMsgWindow"
+          }
+        ]
+      },
+      {
+        "api": "nsIMsgFolder.updateFolder",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "nsIMsgWindow",
+            "name": "aWindow"
+          }
+        ]
+      }
+    ],
+    "mailnews/base/public/nsIMsgIncomingServer.idl": [
+      {
+        "api": "nsIMsgIncomingServer.getFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": [
+          {
+            "type": "nsIMsgWindow",
+            "name": "aMsgWindow"
+          }
+        ]
+      },
+      {
+        "api": "nsIMsgIncomingServer.getEditableFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": [
+          {
+            "type": "nsIMsgWindow",
+            "name": "aMsgWindow"
+          }
+        ]
+      }
+    ],
+    "mailnews/base/public/nsIMsgMessageService.idl": [
+      {
+        "api": "nsIMsgMessageService.streamMessage",
+        "returns": "nsIURI",
+        "parameters": [
+          {
+            "type": "AUTF8String",
+            "name": "aMessageURI"
+          },
+          {
+            "type": "nsIStreamListener",
+            "name": "aStreamlistener"
+          },
+          {
+            "type": "nsIMsgWindow",
+            "name": "aMsgWindow"
+          },
+          {
+            "type": "nsIUrlListener",
+            "name": "aUrlListener"
+          },
+          {
+            "type": "boolean",
+            "name": "aConvertData"
+          },
+          {
+            "type": "AUTF8String",
+            "name": "aAdditionalHeader"
+          },
+          {
+            "type": "boolean",
+            "name": "aLocalOnly",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "mailnews/search/public/nsIMsgFilterService.idl": [
+      {
+        "api": "nsIMsgFilterService.applyFiltersToFolders",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "nsIMsgFilterList",
+            "name": "aFilterList"
+          },
+          {
+            "type": "Array<nsIMsgFolder>",
+            "name": "aFolders"
+          },
+          {
+            "type": "nsIMsgWindow",
+            "name": "aMsgWindow"
+          },
+          {
+            "type": "nsIMsgOperationListener",
+            "name": "aCallback",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "mailnews/base/public/nsIMsgCopyService.idl": [
+      {
+        "api": "nsIMsgCopyService.copyMessages",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "nsIMsgFolder",
+            "name": "srcFolder"
+          },
+          {
+            "type": "Array<nsIMsgDBHdr>",
+            "name": "messages"
+          },
+          {
+            "type": "nsIMsgFolder",
+            "name": "dstFolder"
+          },
+          {
+            "type": "boolean",
+            "name": "isMove"
+          },
+          {
+            "type": "nsIMsgCopyServiceListener",
+            "name": "listener"
+          },
+          {
+            "type": "nsIMsgWindow",
+            "name": "msgWindow"
+          },
+          {
+            "type": "boolean",
+            "name": "allowUndo"
+          }
+        ]
+      }
+    ]
+  }
+}

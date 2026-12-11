@@ -1,0 +1,144 @@
+{
+  "version": "162.0",
+  "purpose": "baseline",
+  "buildId": "20261203224436",
+  "buildMetadata": "https://archive.mozilla.org/pub/thunderbird/candidates/162.0-candidates/build1/win64/en-US/thunderbird-162.0.txt",
+  "comm": {
+    "repository": "https://hg.mozilla.org/releases/comm-release",
+    "revision": "4f1c76d0853703f391527c838ebf861567971702"
+  },
+  "gecko": {
+    "repository": "https://hg.mozilla.org/releases/mozilla-release",
+    "revision": "29183ffe834af8f8622376858e079aa4585c2c1f"
+  },
+  "idl": {
+    "mailnews/base/public/nsIMsgFolder.idl": [
+      {
+        "api": "nsIMsgFolder.getFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": []
+      },
+      {
+        "api": "nsIMsgFolder.getEditableFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": []
+      },
+      {
+        "api": "nsIMsgFolder.updateFolder",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "boolean",
+            "name": "interactive"
+          }
+        ]
+      }
+    ],
+    "mailnews/base/public/nsIMsgIncomingServer.idl": [
+      {
+        "api": "nsIMsgIncomingServer.getFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": []
+      },
+      {
+        "api": "nsIMsgIncomingServer.getEditableFilterList",
+        "returns": "nsIMsgFilterList",
+        "parameters": []
+      }
+    ],
+    "mailnews/base/public/nsIMsgMessageService.idl": [
+      {
+        "api": "nsIMsgMessageService.streamMessage",
+        "returns": "nsIURI",
+        "parameters": [
+          {
+            "type": "AUTF8String",
+            "name": "aMessageURI"
+          },
+          {
+            "type": "nsIStreamListener",
+            "name": "aStreamlistener"
+          },
+          {
+            "type": "nsIUrlListener",
+            "name": "aUrlListener"
+          },
+          {
+            "type": "boolean",
+            "name": "aConvertData"
+          },
+          {
+            "type": "AUTF8String",
+            "name": "aAdditionalHeader"
+          },
+          {
+            "type": "boolean",
+            "name": "aLocalOnly",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "mailnews/search/public/nsIMsgFilterService.idl": [
+      {
+        "api": "nsIMsgFilterService.applyFiltersToFolders",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "nsIMsgFilterList",
+            "name": "aFilterList"
+          },
+          {
+            "type": "Array<nsIMsgFolder>",
+            "name": "aFolders"
+          },
+          {
+            "type": "boolean",
+            "name": "interactive"
+          },
+          {
+            "type": "nsIMsgOperationListener",
+            "name": "aCallback",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "mailnews/base/public/nsIMsgCopyService.idl": [
+      {
+        "api": "nsIMsgCopyService.copyMessages",
+        "returns": "void",
+        "parameters": [
+          {
+            "type": "nsIMsgFolder",
+            "name": "srcFolder"
+          },
+          {
+            "type": "Array<nsIMsgDBHdr>",
+            "name": "messages"
+          },
+          {
+            "type": "nsIMsgFolder",
+            "name": "dstFolder"
+          },
+          {
+            "type": "boolean",
+            "name": "isMove"
+          },
+          {
+            "type": "nsIMsgCopyServiceListener",
+            "name": "listener"
+          },
+          {
+            "type": "boolean",
+            "name": "interactive"
+          },
+          {
+            "type": "boolean",
+            "name": "allowUndo"
+          }
+        ]
+      }
+    ]
+  }
+}

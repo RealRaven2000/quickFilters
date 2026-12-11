@@ -1,0 +1,182 @@
+{
+  "services": {
+    "MailServices.filters": "nsIMsgFilterService",
+    "MailServices.copy": "nsIMsgCopyService",
+    "MailServices.accounts": "nsIMsgAccountManager",
+    "MailServices.folderLookup": "nsIFolderLookupService",
+    "MailServices.mfn": "nsIMsgFolderNotificationService",
+    "MailServices.tags": "nsIMsgTagService",
+    "MailServices.headerParser": "nsIMsgHeaderParser",
+    "Services.prefs": "nsIPrefService",
+    "Services.wm": "nsIWindowMediator",
+    "Services.obs": "nsIObserverService",
+    "Services.io": "nsIIOService"
+  },
+  "returnInterfaces": {
+    "getEditableFilterList": "nsIMsgFilterList",
+    "getFilterList": "nsIMsgFilterList",
+    "getTempFilterList": "nsIMsgFilterList",
+    "messageServiceFromURI": "nsIMsgMessageService",
+    "getIncomingServer": "nsIMsgIncomingServer",
+    "getMsgFolderFromUri": "nsIMsgFolder",
+    "getFolderForURL": "nsIMsgFolder",
+    "msgHdrFromURI": "nsIMsgDBHdr",
+    "messageURIToMsgHdr": "nsIMsgDBHdr",
+    "getFilterAt": "nsIMsgFilter"
+  },
+  "members": {
+    "getEditableFilterList": [
+      "nsIMsgFolder",
+      "nsIMsgIncomingServer"
+    ],
+    "getFilterList": [
+      "nsIMsgFolder",
+      "nsIMsgIncomingServer"
+    ],
+    "streamMessage": [
+      "nsIMsgMessageService"
+    ],
+    "applyFiltersToFolders": [
+      "nsIMsgFilterService"
+    ],
+    "updateFolder": [
+      "nsIMsgFolder"
+    ],
+    "getCurrentSession": [
+      "nsIDragService"
+    ],
+    "throwAlertMsg": [
+      "nsIMsgFolder"
+    ],
+    "getFolderURL": [
+      "nsIMsgFolder"
+    ],
+    "getDatabaseWithReparse": [
+      "nsIMsgFolder"
+    ]
+  },
+  "memberReceivers": {
+    "getFilterList": {
+      "folder": "nsIMsgFolder",
+      "incomingServer": "nsIMsgIncomingServer"
+    },
+    "getEditableFilterList": {
+      "folder": "nsIMsgFolder",
+      "sourceFolder": "nsIMsgFolder",
+      "aFolder": "nsIMsgFolder",
+      "root": "nsIMsgFolder",
+      "rootMsgFolder": "nsIMsgFolder",
+      "incomingServer": "nsIMsgIncomingServer"
+    },
+    "updateFolder": {
+      "folder": "nsIMsgFolder"
+    }
+  },
+  "signatures": [
+    {
+      "api": "nsIMsgFolder.getEditableFilterList",
+      "versions": "162+",
+      "returns": "nsIMsgFilterList",
+      "parameters": [],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgFolder.idl#425"
+    },
+    {
+      "api": "nsIMsgIncomingServer.getEditableFilterList",
+      "versions": "162+",
+      "returns": "nsIMsgFilterList",
+      "parameters": [],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgIncomingServer.idl#488"
+    },
+    {
+      "api": "nsIMsgFolder.getFilterList",
+      "versions": "162+",
+      "returns": "nsIMsgFilterList",
+      "parameters": [],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgFolder.idl#383"
+    },
+    {
+      "api": "nsIMsgIncomingServer.getFilterList",
+      "versions": "162+",
+      "returns": "nsIMsgFilterList",
+      "parameters": [],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgIncomingServer.idl#446"
+    },
+    {
+      "api": "nsIMsgFolder.updateFolder",
+      "versions": "162+",
+      "returns": "void",
+      "parameters": [
+        {
+          "name": "interactive",
+          "type": "boolean"
+        }
+      ],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgFolder.idl#280"
+    },
+    {
+      "api": "nsIMsgFilterService.applyFiltersToFolders",
+      "versions": "Current upstream",
+      "returns": "void",
+      "parameters": [
+        {
+          "name": "aFilterList",
+          "type": "nsIMsgFilterList"
+        },
+        {
+          "name": "aFolders",
+          "type": "Array<nsIMsgFolder>"
+        },
+        {
+          "name": "interactive",
+          "type": "boolean"
+        },
+        {
+          "name": "aCallback",
+          "type": "nsIMsgOperationListener",
+          "optional": true
+        }
+      ],
+      "revision": "91d89f648d14e2483640a6c035459ea4402e5f44",
+      "source": "https://searchfox.org/comm-central/source/mailnews/search/public/nsIMsgFilterService.idl#73"
+    },
+    {
+      "api": "nsIMsgMessageService.streamMessage",
+      "versions": "162+",
+      "returns": "nsIURI",
+      "parameters": [
+        {
+          "name": "aMessageURI",
+          "type": "AUTF8String"
+        },
+        {
+          "name": "aStreamlistener",
+          "type": "nsIStreamListener"
+        },
+        {
+          "name": "aUrlListener",
+          "type": "nsIUrlListener"
+        },
+        {
+          "name": "aConvertData",
+          "type": "boolean"
+        },
+        {
+          "name": "aAdditionalHeader",
+          "type": "AUTF8String"
+        },
+        {
+          "name": "aLocalOnly",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "revision": "af755c7775e404c740f1f5ad8408cb26451032b5",
+      "source": "https://searchfox.org/comm-central/source/mailnews/base/public/nsIMsgMessageService.idl#303"
+    }
+  ]
+}
