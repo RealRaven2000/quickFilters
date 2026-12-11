@@ -1,0 +1,33 @@
+Key event not available on some keyboard layouts: key=“r” modifiers=“accel,alt” id=“” extensionPopup.xhtml
+quickFilters {ASSISTANT} 17:56:11.125 [61080 ms]   
+ Returning selected template to background: topic assistant-util.js:61:13
+Resolving assistantResult[assistant_6b1995f9]: with result "success" 
+Object { command: "assistantResult", requestId: "assistant_6b1995f9", result: "success", params: {…}, validationId: "2e4b6cd7-4df0-4875-8154-00c5370328c6" }
+assistant-lifecycle.mjs:67:14
+quickFilters API resolveAssistant(assistant_6b1995f9) called with result: success, params: [object Object] qFilters-utils.js:1066:13
+quickFilters API Resolving assistant_6b1995f9 with Result: 
+Object { result: "success", params: {…} }
+qFilters-utils.js:1066:13
+quickFilters 17:56:11.145  [65203 ms]   
+ getIdentityMailAddresses() qFilters-utils.js:971:13
+quickFilters 17:56:11.145  [0 ms]   
+ getIdentityMailAddresses() found account without identities: account2 qFilters-utils.js:971:13
+quickFilters {DEFAULT} 17:56:11.146  [1 ms]   
+ getIdentityMailAddresses - retrieved 2 Addresses qFilters-utils.js:1093:13
+quickFilters 17:56:11.147  [1 ms]   
+ Adding new Filter 'Starred ⭐' for email noreply@medium.com: current filter list has: 5 items qFilters-utils.js:971:13
+FiltaQuilla [logTime init]
+ fq_FilterEditor.js - start... filtaquilla-util.js:254:13
+FiltaQuilla 17:56:11.649  [2 ms]   
+ fq_FilterEditor.js - Finished. filtaquilla-util.js:254:13
+quickFilters [logTime init]
+ qFilters-filterEditor.js - finished. qFilters-utils.js:971:13
+ quickFilters.Init()  
+Object { assistantActive: false, browserInfo: {…} }
+qFilters-utils.js:1066:13
+quickFilters 17:56:12.375  [94 ms]   
+ quickFilters.loadEditor() qFilters-utils.js:971:13
+quickFilters 17:56:12.476  [101 ms]   
+ No arguments for highlighting duplicates. qFilters-utils.js:971:13
+quickFilters 17:56:12.477  [1 ms]   
+ quickFilters.FilterEditor.showTitle() - filterName = Starred ⭐ qFilters-utils.js:971:13
