@@ -3,3 +3,4 @@
 *.xpi
 /docs/test
 /docs/support/
+/docs/issues/**/*.log
