@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>quickFilters Pro - settings prototype</title>
+  <style>
+    body { margin: 0; background: #191919; color-scheme: dark; }
+    #qf-pro-preview {
+      padding: 18px 10px;
+      font: 15px/1.45 system-ui, sans-serif;
+      color-scheme: dark;
+      --qf-text: light-dark(#242426, #eeeef0);
+      --qf-bg: light-dark(#fafafa, #191919);
+      --qf-line: light-dark(#d4d4d8, #65656c);
+      --qf-control: light-dark(#f0f0f2, #292931);
+      --qf-field: light-dark(#fff, #292931);
+      --qf-blue: light-dark(#0862a4, #83b9f1);
+      color: var(--qf-text);
+    }
+    #qf-pro-preview * { box-sizing: border-box; }
+    #qf-pro-preview .window {
+      margin: auto;
+      width: 100%;
+      max-width: 1240px;
+      background: var(--qf-bg);
+      border: 1px solid var(--qf-line);
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px light-dark(#00000016, #00000052);
+    }
+    #qf-pro-preview .heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 11px 15px 3px;
+    }
+    #qf-pro-preview .wordmark {
+      background: linear-gradient(110deg, #176497, #639b42 62%, #aa781c);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -.5px;
+      text-shadow: 0 1px 2px #0005;
+      padding: 4px 14px;
+      border-radius: 4px;
+      flex: 1;
+    }
+    #qf-pro-preview .wordmark small { font-size: .75em; font-weight: 600; }
+    #qf-pro-preview .version {
+      background: #197acb;
+      color: #fff;
+      padding: 4px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    #qf-pro-preview .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 4px solid #234570;
+      background: var(--qf-bg);
+      margin-inline: 16px;
+      gap: 2px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
+    }
+    #qf-pro-preview .tabs span {
+      padding: 7px 8px;
+      text-align: center;
+      border: 1px solid var(--qf-line);
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      background: var(--qf-control);
+    }
+    #qf-pro-preview .tabs .selected {
+      font-weight: 650;
+      color: var(--qf-blue);
+      background: #203d60;
+      border-color: #53739d;
+    }
+    #qf-pro-preview .content { padding: 15px 18px 20px; }
+    #qf-pro-preview label { margin: 0; }
+    #qf-pro-preview textarea, #qf-pro-preview input[type="text"],
+    #qf-pro-preview input[type="number"] {
+      border: 1px solid var(--qf-line);
+      background: var(--qf-field);
+      color: var(--qf-text);
+      border-radius: 4px;
+      padding: 5px 8px;
+      font: inherit;
+      min-width: 0;
+    }
+    #qf-pro-preview textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      min-height: 69px;
+      resize: none;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    #qf-pro-preview button {
+      font: inherit;
+      color: var(--qf-text);
+      background: var(--qf-control);
+      border: 1px solid var(--qf-line);
+      border-radius: 4px;
+      padding: 5px 11px;
+    }
+    #qf-pro-preview .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    #qf-pro-preview .actions { justify-content: flex-end; margin-top: 7px; }
+    #qf-pro-preview .license {
+      border-top: 1px solid var(--qf-line);
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+    #qf-pro-preview .license p { margin: 30px 0 0; color: light-dark(#276b36, #70d777); }
+    #qf-pro-preview .divider {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 650;
+      margin: 42px 0 18px;
+    }
+    #qf-pro-preview .divider::before, #qf-pro-preview .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--qf-line);
+    }
+    #qf-pro-preview .settings { display: grid; gap: 10px; padding-inline: 8px; }
+    #qf-pro-preview .tools { margin-bottom: 6px; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; }
+    #qf-pro-preview .check { display: flex; align-items: center; gap: 7px; }
+    #qf-pro-preview input[type="checkbox"] { accent-color: #568e13; margin: 0; }
+    #qf-pro-preview .key { width: 37px; text-align: center; }
+    #qf-pro-preview .indent { margin-left: 29px; }
+    #qf-pro-preview .days { width: 78px; }
+    #qf-pro-preview .days:focus { outline: 2px solid var(--qf-blue); outline-offset: 1px; }
+    #qf-pro-preview .link { text-align: right; color: var(--qf-text); text-decoration: underline; margin: 10px 0 0; }
+    #qf-pro-preview .help {
+      display: none;
+      margin-top: 5px;
+      border: 1px solid light-dark(#b5d3eb, #43698a);
+      border-inline-start-width: 3px;
+      border-radius: 4px;
+      background: light-dark(#edf5fc, #25394c);
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    #qf-pro-preview .settings:has(#qf-mock-days-setting:hover, #qf-mock-days-setting:focus-within) .help {
+      display: block;
+    }
+    #qf-pro-preview .settings:has(#qf-mock-days-setting:hover, #qf-mock-days-setting:focus-within) .link {
+      display: none;
+    }
+    @media (max-width: 465px) {
+      #qf-pro-preview { padding: 8px 0; }
+      #qf-pro-preview .content { padding: 13px; }
+      #qf-pro-preview .heading { margin: 9px; }
+      #qf-pro-preview .tabs span { padding: 8px; }
+      #qf-pro-preview .wordmark { font-size: 19px; }
+    }
+    </style>
+</head>
+<body>
+<div id="qf-pro-preview">
+  <section class="window" aria-label="quickFilters Pro settings prototype">
+    <header class="heading">
+      <div class="wordmark">quickFilters <small>Pro</small></div>
+      <span class="version">6.16.2pre16</span>
+    </header>
+    <nav class="tabs" aria-label="Settings tabs">
+      <span>Actions</span>
+      <span>New Filter Properties</span>
+      <span>Advanced</span>
+      <span>Support</span>
+      <span class="selected" aria-current="page">quickFilters Pro</span>
+    </nav>
+    <div class="content">
+      <label for="qf-mock-license">Insert your personal License key here:</label>
+      <textarea id="qf-mock-license" readonly>••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
+••••••••••••••••••••••••••••••••••••••••••••••••••••</textarea>
+      <div class="row actions">
+        <button type="button">paste</button>
+        <button type="button">validate</button>
+      </div>
+      <div class="license">
+        <div class="row">
+          <label for="qf-mock-valid">Your license is valid until:</label>
+          <strong id="qf-mock-valid">11/10/2027</strong>
+        </div>
+        <p>Thanks for registering quickFilters Pro! All premium features are now unlocked.</p>
+      </div>
+      <h2 class="divider">Premium Features</h2>
+      <div class="settings">
+        <div class="row tools">
+          <button type="button">Open filter troubleshooter…</button>
+          <button type="button">Backup filters…</button>
+          <button type="button">Restore filters…</button>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox"> Shortcut for Running Filters on Folder: Shift +</label>
+          <input class="key" type="text" value="F" readonly aria-label="Folder shortcut">
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox"> Shortcut for Running Filters on Selected Mails: Shift +</label>
+          <input class="key" type="text" value="R" readonly aria-label="Selected mail shortcut">
+        </div>
+        <label class="check indent"><input type="checkbox" checked> Ask before executing filters when not in an Inbox</label>
+        <label class="check"><input type="checkbox" checked> Run filters on Local Folders Inbox automatically</label>
+        <label class="check"><input type="checkbox"> Show a notification when running filter manually.</label>
+        <label class="row" id="qf-mock-days-setting" for="qf-mock-days">
+          Filter recent mails - time window in days:
+          <input id="qf-mock-days" class="days" type="number" value="28" min="1" step="1" required aria-describedby="qf-mock-help">
+        </label>
+        <p class="link">Read more about Premium Features on our Website</p>
+        <div class="help" id="qf-mock-help">
+          Filters run on messages received within the selected number of days.
+          Unusually delayed messages may be missed.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
