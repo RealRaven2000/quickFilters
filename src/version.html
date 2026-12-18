@@ -218,20 +218,75 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
 
 <a name="6.16"> &nbsp; </a>
 <a name="6.16.1"> &nbsp; </a>
+<a name="6.16.2"> &nbsp; </a>
 <li>
-  <h4><a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.16">quickFilters 6.16</a></h4>
+  <h4>
+    <a href="https://addons.thunderbird.net/thunderbird/addon/quickfilters/versions/6.16.2">quickFilters 6.16.1 - 10/12/2026</a>
+  </h4>
   <div class="psa announcement release-announcement" role="region" aria-labelledby="filter-hotfix-heading">
-    <h5 id="filter-hotfix-heading">6.16.1 - Filter creation hotfix for Thunderbird 162</h5>
+    <h5 id="filter-hotfix-heading">6.16.2 - Filter execution and sorting hotfix</h5>
     <p>
-      quickFilters 6.16.1 fixes a Thunderbird 162 error that can prevent filters from 
-      being created from messages, including when using custom templates. 
-      <a href="https://github.com/RealRaven2000/quickFilters/issues/416">[issue 416]</a>
+      This maintenance release fixes a Thunderbird 162 regression that prevents
+      <i>Run Filters on Folder</i> from working, including from the folder context
+      menu and keyboard shortcut.
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/418">[issue 418]</a>
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/422">[issue 422]</a>
     </p>
     <p>
-      Version 6.16.1 is awaiting approval and includes all the changes from 6.16, which is still pending
-      publication on Thunderbird Add-ons.
+      It also restores alphabetical sorting of selected message filters in
+      Thunderbird 162 and later and corrects the sort order.
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/420">[issue 420]</a>
+    </p>
+    <p>
+      Version 6.16.2 is currently being tested. Version 6.16.1 is available on
+      Thunderbird Add-ons.
     </p>
   </div>
+  <h5 class="inList">Further changes in 6.16.2</h5>
+  <ul>
+    <li>
+      <p>
+        <strong>New Pro feature:</strong> Choose <i>Filter recent mails</i> from the
+        quickFilters toolbar menu to run enabled filters on recent messages in the
+        current folder. The time window of 28 days can be changed in <i>Settings</i>
+        » <i>quickFilters Pro</i> » <i>Premium Features</i>.
+        <a href="https://github.com/RealRaven2000/quickFilters/issues/421">[issue 421]</a>
+      </p>
+      <img src="img/run-filters-on-recent-mails.png" class="screenshot" 
+           style="max-width: 90%; width: 400px; height: auto;"
+           alt="Run filters on recent mails" />
+      <p>
+        If filter-run notifications are enabled, quickFilters shows how many
+        messages were passed to Thunderbird's filter runner. Unusually delayed
+        messages may be missed.
+      </p>
+    </li>
+    <li>
+      Fixed misaligned toolbar icons when hovering over buttons in the Message
+      Filters dialog in Thunderbird 163.
+    </li>
+    <li>Updated the settings page to use the system font.</li>
+  </ul>
+  <h5 class="inList">Maintenance Version 6.16.1 - 10/12/2026</h5>
+  <ul>
+    <li>
+      <strong>Filter creation:</strong> Fixed a Thunderbird 162 error that could
+      prevent filters from being created from messages, including when using
+      custom templates. The fix also covers finding filters for a folder.
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/416">[issue 416]</a>
+    </li>
+    <li>
+      <strong>Filter assistant:</strong> Preserve the selected merge target and
+      offer matching flag and folder actions for starred messages.
+      <a href="https://github.com/RealRaven2000/quickFilters/issues/417">[issue 417]</a>
+    </li>
+    <li>
+      <strong>Changelog tab:</strong> The version history tab no longer opens
+      automatically after updates by default. Opening it keeps the Thunderbird
+      window at its current size. Short changelogs are centered, and longer ones
+      remain scrollable from the top.
+    </li>
+  </ul>
   <h5 class="inList"> Improvements </h5>
   <ul>
     <li><strong>Filter validation:</strong> The assistant checks for unavailable custom actions and search terms before creating or merging filters. Warnings explain missing requirements, including FiltaQuilla’s Archive Message action, and prevent incomplete filters. <a href="https://github.com/RealRaven2000/quickFilters/issues/415">[issue 415]</a></li>
@@ -258,7 +313,6 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
       The existing HTML assistant workflow is preserved. 
       <a href="https://github.com/RealRaven2000/quickFilters/issues/414">[issue 414]</a>
     </li>
-    <li><strong>Filter assistant:</strong> Preserve the selected merge target and offer matching flag and folder actions for starred messages. <a href="https://github.com/RealRaven2000/quickFilters/issues/417">[issue 417]</a></li>
     <li>
       <strong>Email Preview Enhancements:</strong>
       Improved preview handling when dropping messages onto the folder tree, especially
@@ -279,8 +333,9 @@ simply send me a personal email from the quickFilters Options dialog, on the Sup
     </li>
     <li>
       <strong>Changelog tab:</strong> 
-      The version history tab no longer opens automatically after updates by default. When you open the changelog, quickFilters reuses an existing changelog tab and keeps the Thunderbird window at its current size.
-      Short changelogs are centered, and longer ones remain scrollable from the top. A tab that has gone unvisited for 24 hours closes the next time Thunderbird starts.
+      Open the changelog in a Thunderbird content tab, reusing an existing
+      changelog tab when possible. A tab that has gone unvisited for 24 hours
+      closes the next time Thunderbird starts.
       <a href="https://github.com/RealRaven2000/quickFilters/issues/411">[issue 411]</a>
     </li>
     <li>
