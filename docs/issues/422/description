@@ -1,0 +1,59 @@
+Shortcut for filter are not working anymore
+ 
+Since a few days filters are not working anymore - i use Shift + Q and also a right klick on a folder --> quickFilters - "run filter" results in nothing. Only "Extras" --> "run filters" on current folder does and works.
+
+BR
+---
+
+
+Thanks for reporting this, probably a recent regression. I tested on beta, with some debug options disabled, the actual event gets through maybe there is something wrong in the backend. I am not using the mail extension API but my own global keyboard event handler - so it is possible that your shortcut Shift+Q has been "snatched" away by a new behavior in Thunderbird, which I will need to investigate separately.
+
+on my own system I use Shift+R, here is the current lot from browser error console:
+
+quickFilters {EVENTS.KEYBOARD} 13:3:48.563  [4014 ms]   
+ key event: 
+keypress Shift { target: tbody, key: "R", charCode: 82, keyCode: 0 }
+qFilters-utils.js:1092:13
+quickFilters 13:3:48.564  [1 ms]   
+ detected: Shortcut for Run filters on Selected Mails qFilters-utils.js:970:13
+quickFilters 13:3:48.566  [2 ms]   
+ slideAlert(Apply filters to selected messages…, quickFilters) qFilters-utils.js:970:13
+=========================
+BACKGROUND LISTENER received: slideAlert
+========================= qFi-background.js:1028:15
+
+
+----
+
+Hi Axel,
+
+ich kann aktuell nix posten - "there was a problem saving your comment" ... mehrfach probiert.
+Hier der Auszug:
+Uncaught TypeError: can't access property "createInstance", Cc['@mozilla.org/messenger/msgwindow;1'] is undefined
+    onApplyFilters chrome://quickfilters/content/quickFilters.js:789
+    windowKeyPress chrome://quickfilters/content/quickFilters.js:1744
+    quickFilters_keyListener chrome://quickfilters/content/quickFilters.js:2332
+ quickFilters.js:789:19
+
+---
+
+@franzschoeller sent me the following error excerpt:
+
+```log
+Uncaught TypeError: can't access property "createInstance", Cc['@mozilla.org/messenger/msgwindow;1'] is undefined
+    onApplyFilters chrome://quickfilters/content/quickFilters.js:789
+    windowKeyPress chrome://quickfilters/content/quickFilters.js:1744
+    quickFilters_keyListener chrome://quickfilters/content/quickFilters.js:2332
+ quickFilters.js:789:19
+
+```
+
+apparently this is caused by changes we addressed in issue #418 which affects Tb 162 - we still need to release a maintenance version with the fix
+
+Please try this test version below:
+
+[quickFilters-6.16.2pre11.zip](https://github.com/user-attachments/files/36542830/quickFilters-6.16.2pre11.zip)
+
+---
+
+To install version above download zip file and drag the file into Thunderbird Add-ons Manager (do not extract contents, it won't install like that)
