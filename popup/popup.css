@@ -172,6 +172,12 @@ b.maintenance {
   background-color: transparent;
 }
 
+.importantInfo i,
+.importantInfo em {
+  color: inherit;
+  background-color: transparent;
+}
+
 #new-licensing.announcement {
   background-color: rgba(0,0,50,0.9); 
   margin-bottom: 1.2em;

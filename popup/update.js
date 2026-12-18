@@ -178,8 +178,8 @@ const RENEW_REDUCTION = "20%";  // reduction for renewals
         specialOffer, 
         messenger.i18n
           .getMessage("special-offer-content", [localEndSale, reduction])
-          .replace(/\{boldStart\}/g, "<b>")
-          .replace(/\{boldEnd\}/g, "</b>"),
+          .replaceAll("{boldStart}", "<b>")
+          .replaceAll("{boldEnd}", "</b>"),
         true
       );
     }
@@ -192,8 +192,8 @@ const RENEW_REDUCTION = "20%";  // reduction for renewals
         specialRenew,
         messenger.i18n
           .getMessage("special-offer-renew", [localEndSale, reduction])
-          .replace(/\{boldStart\}/g, "<b>")
-          .replace(/\{boldEnd\}/g, "</b>"),
+          .replaceAll("{boldStart}", "<b>")
+          .replaceAll("{boldEnd}", "</b>"),
         true
       );
     }
@@ -201,8 +201,8 @@ const RENEW_REDUCTION = "20%";  // reduction for renewals
     let elementsSI = document.querySelectorAll(".specialOfferIntro"),
       txtSI = messenger.i18n
         .getMessage("special-offer-intro", addonName)
-        .replace(/\{boldStart\}/g, "<b>")
-        .replace(/\{boldEnd\}/g, "</b>")
+        .replaceAll("{boldStart}", "<b>")
+        .replaceAll("{boldEnd}", "</b>")
         .replace("{name}", userName);
     for (let el of elementsSI) {
       insertHtmlSafely(el, txtSI, true);

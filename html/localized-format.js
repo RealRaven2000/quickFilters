@@ -92,7 +92,7 @@ function formatAll(txt) {
       /\{support(?: ([\w\-]+))?\}/g,
       (dummy, topic) => `<a class='contactsupport' data-topic='${topic || ""}' href='#'>`
     )
-    .replace(/\{\/support\}/g, "</a>");
+    .replaceAll("{/support}", "</a>");
 
   let salesEnd = "";
   if (typeof getSaleEndLabel === "function") {
@@ -106,54 +106,54 @@ function formatAll(txt) {
       // attrs will be undefined if no class specified
       return attrs ? `<li ${attrs}>` : "<li>";
     })
-    .replace(/\{\/L\}/g, "</li>")
-    .replace(/\{salesEnd\}/g, salesEnd)
-    .replace(/\{h3\}/g, "<h3>")
-    .replace(/\{\/h3\}/g, "</h3>")
-    .replace(/\{bold\}/g, "<b>")
-    .replace(/\{\/bold\}/g, "</b>")
+    .replaceAll("{/L}", "</li>")
+    .replaceAll("{salesEnd}", salesEnd)
+    .replaceAll("{h3}", "<h3>")
+    .replaceAll("{/h3}", "</h3>")
+    .replaceAll("{bold}", "<b>")
+    .replaceAll("{/bold}", "</b>")
     .replace(/\{b(?:\s+([^}]+))?\}(.*?)\{\/b\}/g, (_, attrs, content) => {
       const attrStr = attrs ? specialAttributes(attrs, content) : "";
       return attrStr ? `<b ${attrStr}>${content}</b>` : `<b>${content}</b>`;
     })
-    .replace(/\{hr\}/g, "<hr>")
-    .replace(/\{pre\}/g, "<pre>")
-    .replace(/\{preEnd\}/g, "</pre>")
-    .replace(/\{italic\}/g, "<i>")
-    .replace(/\{\/italic\}/g, "</i>")
-    .replace(/\{i\}/g, "<i>")
-    .replace(/\{\/i\}/g, "</i>")
-    .replace(/\{emph\}/g, "<span class='important'>")
-    .replace(/\{\/emph\}/g, "</span>")
+    .replaceAll("{hr}", "<hr>")
+    .replaceAll("{pre}", "<pre>")
+    .replaceAll("{preEnd}", "</pre>")
+    .replaceAll("{italic}", "<i>")
+    .replaceAll("{/italic}", "</i>")
+    .replaceAll("{i}", "<i>")
+    .replaceAll("{/i}", "</i>")
+    .replaceAll("{emph}", "<span class='important'>")
+    .replaceAll("{/emph}", "</span>")
     .replace(/\{\{(%.*?%)\}\}/g, "<code>$1</code>")
     .replace(/\{\{(.*?)\}\}/g, "<code param>$1</code>")
-    .replace(/\{U\}/g, "<ul>")
-    .replace(/\{\/U\}/g, "</ul>")
+    .replaceAll("{U}", "<ul>")
+    .replaceAll("{/U}", "</ul>")
     .replace(/\{P(?:\s+([^}]+))?\}/g, (_, attrs) => {
       // attrs will be undefined if no class specified
       return attrs ? `<p ${attrs}>` : "<p>";
     })
-    .replace(
-      /\{ARelease\}/g,
+    .replaceAll(
+      "{ARelease}",
       "<a href='https://blog.thunderbird.net/2025/03/thunderbird-release-channel-update/'>"
     )
-    .replace(
-      /\{AcompatCheck\}/g,
+    .replaceAll(
+      "{AcompatCheck}",
       "<a href='https://addons.thunderbird.net/thunderbird/addon/addon-compatibility-check/' class='native'>"
     )
     .replace("$news.minimal$", messenger.i18n.getMessage("news.minimal"))
-    .replace(/\{\/A\}/g, "</a>")
-    .replace(/\{\/P\}/g, "</p>")
-    .replace(/\{aSnippets\}/g, "<a class='snippets-settings' href='#'>")
+    .replaceAll("{/A}", "</a>")
+    .replaceAll("{/P}", "</p>")
+    .replaceAll("{aSnippets}", "<a class='snippets-settings' href='#'>")
     .replace(/\{a ([^}]+?)\}/g, "<a $1>")
     .replace(/\{\/a\}/gi, "</a>")
-    .replace(/\{addonName\}/g, "quickFilters")
-    .replace(/\{createFilterFromMessage\}/g, messenger.i18n.getMessage("FromMessage.label"))
-    .replace(/\{autoMerge\}/g, messenger.i18n.getMessage("chkMergeAuto.label"))
+    .replaceAll("{addonName}", "quickFilters")
+    .replaceAll("{createFilterFromMessage}", messenger.i18n.getMessage("FromMessage.label"))
+    .replaceAll("{autoMerge}", messenger.i18n.getMessage("chkMergeAuto.label"))
     .replace(/\{code\}(.*?)\{\/code\}/g, "<code>$1</code>")
-    .replace(/\{br\}/g, "<br>")
-    .replace(/\{sect\}/g, "</ul> <h3 class='section'>")
-    .replace(/\{\/sect\}/g, "</h3> <ul>")
+    .replaceAll("{br}", "<br>")
+    .replaceAll("{sect}", "</ul> <h3 class='section'>")
+    .replaceAll("{/sect}", "</h3> <ul>")
     .replace(/\[issue (\d*)\]/g, "<a class='issue' no='$1' href='#'>[issue $1]</a>")
     .replace(/\[Bugzilla (\d*)\]/g, "<a class='bugzilla' no='$1' href='#'>[Bugzilla $1]</a>")
     .replace(/\[(.)\]/g, "<code class='keystroke'>$1</code>") // single keys [A] [1]
