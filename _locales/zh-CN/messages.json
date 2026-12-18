@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "保存报告..."
   },
+  "backup.restore.selectBackupHint": {
+    "message": "未选择备份。点击 {1} 打开文件。"
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "选择目标帐户：$accountNames$。",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "免费恢复会话正在进行中。剩余额外会话：{1}。"
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "免费备份会话已激活。还剩 **{1} 次额外会话**。"
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "还剩 **{1} 次免费备份会话**。同一天内的多次备份共用一次会话。"
   },
   "backup.trial.sessionsRemaining": {
     "message": "剩余免费恢复会话：{1}。同一天的多次恢复共用一个会话。"
@@ -2971,6 +2980,12 @@
   "troubleshooter.trialRemaining": {
     "message": "试用版：剩余 $1 次使用机会"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "会话已激活。"
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "还剩 **{1} 次免费故障排除会话**。请保持此标签页打开，以便执行更多检查而不消耗新的会话。"
+  },
   "troubleshooter.unsafeEditor": {
     "message": "在编辑器中打开此过滤器不安全。请查看其条件或禁用它。"
   },
@@ -3012,11 +3027,11 @@
   },
   "whats-new-list": {
     "description": "🇨🇳 change log",
-    "message": "{sect}版本 6.16.1{/sect}{L}兼容 Thunderbird 163。{/L}{L}现在所有过滤器的创建和合并都使用 HTML 过滤器助手。已移除旧版 XHTML 助手及切换回该界面的选项。 [issue 414]{/L}{L}改进了在账户之间移动邮件时的邮件预览。 [issue 327]{/L}{L}当所需的过滤器操作或搜索条件不可用时显示警告，帮助避免创建不完整的过滤器。 [issue 415]{/L}{L}更新日志现在会在 Thunderbird 的内容标签页中打开。如果在接下来的一天内没有再次访问该标签页，它将在下次启动 Thunderbird 时自动关闭。 [issue 411]{/L}{L}启用隐藏新闻的选项后，所有按钮模式下都会隐藏 {+quickfiltersToolbarButton.updated} 文本。 [issue 410]{/L}{L}恢复了 Thunderbird 162 中设置页面的按钮和标签页样式。 [issue 412]{/L}{L}添加了从单个账户中选择并备份个别过滤器的说明。 [issue 413]{/L}"
+    "message": "{sect}维护更新 6.16.2{/sect}{L}新增 Pro 功能：{i}{+filterRecent.label}{/i} 将已启用的过滤器应用于当前文件夹中的近期邮件。28 天的时间范围可在 {i}设定{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i} 中更改。 [issue 421]{/L}{L}修复了 Thunderbird 162 中对文件夹运行过滤器的问题，包括文件夹右键菜单和键盘快捷键。 [issue 418] [issue 422]{/L}{L}恢复了 Thunderbird 162 及更高版本中对选定过滤器按字母顺序排序的功能。 [issue 420]{/L}{L}修复了 Thunderbird 163 中邮件过滤器对话框的工具栏图标未对齐的问题。{/L}{L}设置页面现在使用系统字体。{/L}{sect}维护版本 6.16.1 的变更{/sect}{L}修复了 Thunderbird 162 中创建过滤器时的错误。 [issue 416]{/L}{L}改进了过滤器合并以及为带星标邮件建议的操作。 [issue 417]{/L}{L}更新日志默认不再自动打开。{/L}{sect}6.16 版亮点{/sect}{L}兼容 Thunderbird 163。{/L}{L}HTML 过滤器助手现已成为创建和合并所有过滤器的标准界面，改进了邮件预览，并在过滤器操作或搜索条件不可用时发出警告。 [issue 414] [issue 327] [issue 415]{/L}{L}更新日志在可重复使用的 Thunderbird 标签页中打开，24 小时未访问后会在下次启动时关闭。改进了工具栏的新闻提示。 [issue 411] [issue 410]{/L}{L}恢复了 Thunderbird 162 中设置页面的样式，添加了备份选定过滤器的说明。 [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}此更新将 HTML 过滤器助手设为标准界面，并改进了邮件预览和过滤器验证。{/P}"
+    "message": "{P}此维护更新恢复了 Thunderbird 162 中运行过滤器的命令和排序功能，并新增了一项用于过滤近期邮件的 Pro 功能。{/P}"
   },
   "whats-new-maintenance": {
     "message": "维护更新 $ver$。次要版本发布后的重要修复和兼容性更新，包括需要紧急修复的回归问题。",

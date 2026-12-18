@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Tallenna raportti…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Varmuuskopiota ei ole valittu. Avaa tiedosto napsauttamalla {1}."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Valitse kohdetilit: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Ilmainen palautusistunto on aktiivinen. Muita istuntoja jäljellä: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Ilmainen varmuuskopiointi-istunto on aktiivinen. Jäljellä on **{1} lisäistuntoa**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Jäljellä on **{1} ilmaista varmuuskopiointi-istuntoa**. Saman päivän useat varmuuskopiot käyttävät samaa istuntoa."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Ilmaisia palautusistuntoja jäljellä: {1}. Saman päivän palautukset käyttävät samaa istuntoa."
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Kokeiluversio: $1 käyttökertaa jäljellä"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Istunto on aktiivinen."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Jäljellä on **{1} ilmaista vianmääritysistuntoa**. Pidä tämä välilehti auki, jotta voit suorittaa lisää tarkistuksia käyttämättä uutta istuntoa."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Suodattimen avaaminen muokkaimessa ei ole turvallista. Näytä ehdot tai poista se käytöstä."
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇫🇮 change log",
-    "message": "{sect}Versio 6.16.1{/sect}{L}Yhteensopiva Thunderbird 163:n kanssa.{/L}{L}HTML-suodatinavustajaa käytetään nyt kaikkien suodattimien luomiseen ja yhdistämiseen. Vanha XHTML-avustaja ja mahdollisuus palata siihen on poistettu. [issue 414]{/L}{L}Parannettu viestien esikatselua siirrettäessä viestejä tilien välillä. [issue 327]{/L}{L}Varoitukset puuttuvista tarvittavista suodatintoiminnoista tai hakuehdoista auttavat estämään puutteellisten suodattimien luomisen. [issue 415]{/L}{L}Muutoslokit avautuvat nyt Thunderbirdin sisältövälilehdelle. Jos et käy välilehdellä uudelleen seuraavan vuorokauden aikana, se sulkeutuu automaattisesti, kun käynnistät Thunderbirdin seuraavan kerran. [issue 411]{/L}{L}Teksti {+quickfiltersToolbarButton.updated} piilotetaan nyt kaikissa painiketiloissa, kun uutisten piilotus on käytössä. [issue 410]{/L}{L}Palautettu asetussivun painikkeiden ja välilehtien muotoilu Thunderbird 162:ssa. [issue 412]{/L}{L}Lisätty ohjeet yksittäisten suodattimien valitsemiseen ja varmuuskopioimiseen yhdeltä tililtä. [issue 413]{/L}"
+    "message": "{sect}Ylläpitopäivitys 6.16.2{/sect}{L}Uusi Pro-ominaisuus: {i}{+filterRecent.label}{/i} suorittaa käytössä olevat suodattimet nykyisen kansion viimeaikaisille viesteille. 28 päivän ajanjaksoa voi muuttaa kohdassa {i}Asetukset{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Korjattu suodattimien suorittaminen kansioissa Thunderbird 162:ssa, myös kansion pikavalikosta ja pikanäppäimellä. [issue 418] [issue 422]{/L}{L}Palautettu valittujen suodattimien aakkosjärjestykseen lajittelu Thunderbird 162:ssa ja uudemmissa. [issue 420]{/L}{L}Korjattu työkalupalkin kuvakkeiden kohdistus Viestisuodattimet-valintaikkunassa Thunderbird 163:ssa.{/L}{L}Asetussivu käyttää nyt järjestelmän fonttia.{/L}{sect}Ylläpitojulkaisun 6.16.1 muutokset{/sect}{L}Korjattu virheet suodattimia luotaessa Thunderbird 162:ssa. [issue 416]{/L}{L}Parannettu suodattimien yhdistämistä ja tähdellä merkittyjen viestien toimintoehdotuksia. [issue 417]{/L}{L}Muutosloki ei enää avaudu automaattisesti oletusarvoisesti.{/L}{sect}Version 6.16 kohokohdat{/sect}{L}Yhteensopiva Thunderbird 163:n kanssa.{/L}{L}HTML-suodatinavustaja on nyt käytössä kaikkien suodattimien luomisessa ja yhdistämisessä. Viestien esikatselua on parannettu, ja puuttuvista suodatintoiminnoista tai hakuehdoista varoitetaan. [issue 414] [issue 327] [issue 415]{/L}{L}Muutoslokit avautuvat uudelleenkäytettävään Thunderbird-välilehteen, joka sulkeutuu seuraavalla käynnistyskerralla, jos sillä ei ole käyty 24 tuntiin. Työkalupalkin uutisilmaisinta on parannettu. [issue 411] [issue 410]{/L}{L}Palautettu asetusten muotoilu Thunderbird 162:ssa ja lisätty ohjeet valittujen suodattimien varmuuskopioimiseen. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Tämä päivitys ottaa HTML-suodatinavustajan vakiokäyttöön ja parantaa viestien esikatselua ja suodattimien tarkistusta.{/P}"
+    "message": "{P}Tämä ylläpitopäivitys palauttaa suodattimien suorituskomennot ja lajittelun Thunderbird 162:ssa ja lisää uuden Pro-ominaisuuden viimeaikaisten viestien suodattamiseen.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Ylläpitopäivitys $ver$. Tärkeitä korjauksia ja yhteensopivuuspäivityksiä pienemmän julkaisun jälkeen, myös kiireellisiin regressioihin.",

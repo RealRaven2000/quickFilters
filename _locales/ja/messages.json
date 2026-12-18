@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "レポートを保存…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "バックアップが選択されていません。{1} をクリックしてファイルを開いてください。"
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "宛先アカウントを選択してください: $accountNames$。",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "無料の復元セッションが有効です。残りの追加セッション：{1}。"
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "無料のバックアップセッションが有効です。残り **{1} 回の追加セッション**。"
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "残り **{1} 回の無料バックアップセッション**。同じ日に複数のバックアップを実行しても 1 回のセッションとしてカウントされます。"
   },
   "backup.trial.sessionsRemaining": {
     "message": "残りの無料復元セッション：{1}。同じ日の複数の復元は同じセッションを使用します。"
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "試用版: 残り $1 回"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "セッションは有効です。"
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "残り **{1} 回の無料トラブルシューティングセッション**。このタブを開いたままにすると、追加のセッションを消費せずにさらにチェックできます。"
+  },
   "troubleshooter.unsafeEditor": {
     "message": "このフィルターをエディターで開くのは安全ではありません。条件を表示するか無効にしてください。"
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇯🇵 change log",
-    "message": "{sect}バージョン 6.16.1{/sect}{L}Thunderbird 163 に対応しました。{/L}{L}すべてのフィルターの作成と統合に HTML フィルターアシスタントを使用するようになりました。従来の XHTML アシスタントと、それに切り替える設定を削除しました。 [issue 414]{/L}{L}アカウント間でメールを移動する際のプレビューを改善しました。 [issue 327]{/L}{L}必要なフィルターアクションや検索条件が利用できない場合に警告を表示し、不完全なフィルターの作成を防ぎます。 [issue 415]{/L}{L}変更履歴は Thunderbird のコンテンツタブで開くようになりました。その後 1 日以内にこのタブを再表示しなかった場合、次回の Thunderbird 起動時に自動的に閉じます。 [issue 411]{/L}{L}ニュースを非表示にする設定が有効な場合、すべてのボタン表示モードで {+quickfiltersToolbarButton.updated} のテキストを非表示にするようになりました。 [issue 410]{/L}{L}Thunderbird 162 で設定ページのボタンとタブのスタイルを復元しました。 [issue 412]{/L}{L}1 つのアカウントから個別のフィルターを選択してバックアップするための説明を追加しました。 [issue 413]{/L}"
+    "message": "{sect}メンテナンスアップデート 6.16.2{/sect}{L}新しい Pro 機能：{i}{+filterRecent.label}{/i} は、現在のフォルダー内の最近のメッセージに有効なフィルターを適用します。28 日間の対象期間は {i}設定{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i} で変更できます。 [issue 421]{/L}{L}Thunderbird 162 でフォルダーにフィルターを実行できない問題を修正しました。フォルダーのコンテキストメニューとキーボードショートカットも含まれます。 [issue 418] [issue 422]{/L}{L}Thunderbird 162 以降で選択したフィルターのアルファベット順の並べ替えを復旧しました。 [issue 420]{/L}{L}Thunderbird 163 のメッセージフィルターダイアログでツールバーアイコンの位置がずれる問題を修正しました。{/L}{L}設定ページでシステムフォントを使用するようになりました。{/L}{sect}メンテナンスリリース 6.16.1 の変更点{/sect}{L}Thunderbird 162 でフィルター作成時のエラーを修正しました。 [issue 416]{/L}{L}フィルターの統合と、スター付きメッセージに対して提案されるアクションを改善しました。 [issue 417]{/L}{L}変更履歴は既定では自動的に開かなくなりました。{/L}{sect}バージョン 6.16 の主な変更点{/sect}{L}Thunderbird 163 に対応しました。{/L}{L}すべてのフィルターの作成と統合に HTML フィルターアシスタントを使用します。メッセージのプレビューを改善し、利用できないフィルターアクションや検索条件について警告を表示します。 [issue 414] [issue 327] [issue 415]{/L}{L}変更履歴は再利用可能な Thunderbird のタブで開き、24 時間閲覧されなかった場合は次回起動時に閉じます。ツールバーのニュース表示を改善しました。 [issue 411] [issue 410]{/L}{L}Thunderbird 162 の設定のスタイルを復元し、選択したフィルターをバックアップするための説明を追加しました。 [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}この更新では HTML フィルターアシスタントを標準とし、メールのプレビューとフィルターの検証を改善しました。{/P}"
+    "message": "{P}このメンテナンスアップデートでは、Thunderbird 162 でフィルターの実行コマンドと並べ替えを復旧し、最近のメールをフィルターする新しい Pro 機能を追加します。{/P}"
   },
   "whats-new-maintenance": {
     "message": "メンテナンス更新 $ver$。マイナーリリース後の重要な修正と互換性更新です。緊急のリグレッション修正も含みます。",

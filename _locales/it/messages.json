@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Salva rapporto…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Nessun backup selezionato. Fai clic su {1} per aprire un file."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Selezionare gli account di destinazione per: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Una sessione di ripristino gratuita è attiva. Sessioni aggiuntive rimanenti: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "È attiva una sessione di backup gratuita. Rimangono **{1} sessioni aggiuntive**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Rimangono **{1} sessioni di backup gratuite**. Più backup eseguiti nello stesso giorno condividono una sessione."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Sessioni di ripristino gratuite rimanenti: {1}. Più ripristini nello stesso giorno condividono una sessione."
@@ -2983,6 +2992,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Versione di prova: $1 utilizzi rimasti"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Sessione attiva."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Rimangono **{1} sessioni gratuite dello strumento di risoluzione dei problemi**. Mantieni aperta questa scheda per eseguire ulteriori controlli senza utilizzare un’altra sessione."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Aprire questo filtro nell’editor non è sicuro. Visualizza le condizioni o disattivalo."
   },
@@ -3024,11 +3039,11 @@
   },
   "whats-new-list": {
     "description": "🇮🇹 change log",
-    "message": "{sect}Versione 6.16.1{/sect}{L}Compatibile con Thunderbird 163.{/L}{L}L’Assistente filtri HTML viene ora usato per creare e unire tutti i filtri. Il vecchio assistente XHTML e l’opzione per tornare a utilizzarlo sono stati rimossi. [issue 414]{/L}{L}Migliorate le anteprime dei messaggi quando vengono spostati tra account. [issue 327]{/L}{L}Gli avvisi sulle azioni dei filtri o sulle condizioni di ricerca necessarie ma non disponibili aiutano a evitare filtri incompleti. [issue 415]{/L}{L}I registri delle modifiche si aprono ora in una scheda di contenuto di Thunderbird. Se non si torna a visitare la scheda entro il giorno successivo, questa si chiuderà automaticamente al successivo avvio di Thunderbird. [issue 411]{/L}{L}Il testo {+quickfiltersToolbarButton.updated} viene ora nascosto in tutte le modalità del pulsante quando è attiva l’opzione per nascondere le novità. [issue 410]{/L}{L}Ripristinato lo stile dei pulsanti e delle schede nella pagina delle impostazioni in Thunderbird 162. [issue 412]{/L}{L}Aggiunte istruzioni per selezionare ed eseguire il backup di singoli filtri di un account. [issue 413]{/L}"
+    "message": "{sect}Aggiornamento di manutenzione 6.16.2{/sect}{L}Nuova funzione Pro: {i}{+filterRecent.label}{/i} applica i filtri attivi ai messaggi recenti nella cartella corrente. L’intervallo di 28 giorni può essere modificato in {i}Impostazioni{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Ripristinata l’esecuzione dei filtri sulle cartelle in Thunderbird 162, anche dal menu contestuale della cartella e tramite la scorciatoia da tastiera. [issue 418] [issue 422]{/L}{L}Ripristinato l’ordinamento alfabetico dei filtri selezionati in Thunderbird 162 e versioni successive. [issue 420]{/L}{L}Corretto l’allineamento delle icone della barra degli strumenti nella finestra Filtri messaggi di Thunderbird 163.{/L}{L}La pagina delle impostazioni ora usa il carattere di sistema.{/L}{sect}Modifiche della versione di manutenzione 6.16.1{/sect}{L}Corretti gli errori durante la creazione dei filtri in Thunderbird 162. [issue 416]{/L}{L}Migliorate l’unione dei filtri e le azioni suggerite per i messaggi contrassegnati con una stella. [issue 417]{/L}{L}Per impostazione predefinita, il registro delle modifiche non si apre più automaticamente.{/L}{sect}Punti salienti della versione 6.16{/sect}{L}Compatibile con Thunderbird 163.{/L}{L}L’Assistente filtri HTML è ora lo standard per creare e unire tutti i filtri, con anteprime dei messaggi migliorate e avvisi per le azioni dei filtri o le condizioni di ricerca non disponibili. [issue 414] [issue 327] [issue 415]{/L}{L}I registri delle modifiche si aprono in una scheda riutilizzabile di Thunderbird che si chiude al successivo avvio dopo 24 ore senza visite. Migliorato l’indicatore delle novità sulla barra degli strumenti. [issue 411] [issue 410]{/L}{L}Ripristinato lo stile delle impostazioni in Thunderbird 162 e aggiunte istruzioni per il backup dei filtri selezionati. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Questo aggiornamento rende standard l’Assistente filtri HTML e migliora le anteprime dei messaggi e la convalida dei filtri.{/P}"
+    "message": "{P}Questo aggiornamento di manutenzione ripristina i comandi per eseguire i filtri e il loro ordinamento in Thunderbird 162 e introduce una nuova funzione Pro per filtrare i messaggi recenti.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Aggiornamento di manutenzione $ver$. Correzioni importanti e aggiornamenti di compatibilità successivi alla versione minore, incluse regressioni urgenti.",

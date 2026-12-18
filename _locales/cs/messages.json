@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Uložit zprávu…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Není vybrána žádná záloha. Kliknutím na {1} otevřete soubor."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Vyberte cílové účty pro: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Bezplatná relace obnovení je aktivní. Další zbývající relace: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Bezplatná relace zálohování je aktivní. Zbývá **{1} dalších relací**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Zbývá **{1} bezplatných relací zálohování**. Více záloh ve stejný den se počítá jako jedna relace."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Zbývající bezplatné relace obnovení: {1}. Více obnovení ve stejný den sdílí jednu relaci."
@@ -2965,6 +2974,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Zkušební verze: zbývá $1 použití"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Relace je aktivní."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Zbývá **{1} bezplatných relací řešení problémů**. Nechte tuto kartu otevřenou, abyste mohli provést další kontroly bez čerpání další relace."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Otevření filtru v editoru není bezpečné. Zobrazte podmínky nebo jej zakažte."
   },
@@ -3003,11 +3018,11 @@
   },
   "whats-new-list": {
     "description": "🇨🇿 change log",
-    "message": "{sect}Verze 6.16.1{/sect}{L}Kompatibilní s Thunderbirdem 163.{/L}{L}HTML Asistent filtrů se nyní používá pro veškeré vytváření a slučování filtrů. Starší asistent XHTML a možnost přepnout zpět na něj byly odstraněny. [issue 414]{/L}{L}Vylepšeny náhledy zpráv při přesouvání mezi účty. [issue 327]{/L}{L}Upozornění na nedostupné požadované akce filtrů nebo vyhledávací podmínky pomáhají předcházet vytváření neúplných filtrů. [issue 415]{/L}{L}Přehled změn se nyní otevírá na kartě v Thunderbirdu. Pokud se na tuto kartu během následujícího dne nevrátíte, při dalším spuštění Thunderbirdu se automaticky zavře. [issue 411]{/L}{L}Text {+quickfiltersToolbarButton.updated} je nyní skrytý ve všech režimech tlačítka, pokud je zapnutá možnost skrýt novinky. [issue 410]{/L}{L}Obnoven vzhled tlačítek a karet na stránce nastavení v Thunderbirdu 162. [issue 412]{/L}{L}Přidány pokyny pro výběr a zálohování jednotlivých filtrů z jednoho účtu. [issue 413]{/L}"
+    "message": "{sect}Údržbová aktualizace 6.16.2{/sect}{L}Nová funkce Pro: {i}{+filterRecent.label}{/i} spouští povolené filtry na nedávné zprávy v aktuální složce. Časové období 28 dní lze změnit v {i}Nastavení{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Opraveno spouštění filtrů ve složkách v Thunderbirdu 162, včetně kontextové nabídky složky a klávesové zkratky. [issue 418] [issue 422]{/L}{L}Obnoveno abecední řazení vybraných filtrů v Thunderbirdu 162 a novějších. [issue 420]{/L}{L}Opraveny nesprávně zarovnané ikony nástrojové lišty v dialogu Filtry zpráv v Thunderbirdu 163.{/L}{L}Stránka nastavení nyní používá systémové písmo.{/L}{sect}Změny v údržbové verzi 6.16.1{/sect}{L}Opraveny chyby při vytváření filtrů v Thunderbirdu 162. [issue 416]{/L}{L}Vylepšeno slučování filtrů a navrhování akcí pro zprávy s hvězdičkou. [issue 417]{/L}{L}Přehled změn se již ve výchozím nastavení neotevírá automaticky.{/L}{sect}Hlavní novinky verze 6.16{/sect}{L}Kompatibilní s Thunderbirdem 163.{/L}{L}HTML Asistent filtrů je nyní standardem pro vytváření a slučování všech filtrů, s vylepšenými náhledy zpráv a varováním před nedostupnými akcemi filtrů či vyhledávacími podmínkami. [issue 414] [issue 327] [issue 415]{/L}{L}Přehled změn se otevírá na opakovaně použitelné kartě Thunderbirdu a po 24 hodinách bez návštěvy se při dalším spuštění zavře. Vylepšen indikátor novinek na nástrojové liště. [issue 411] [issue 410]{/L}{L}Obnoven vzhled nastavení v Thunderbirdu 162 a přidány pokyny k zálohování vybraných filtrů. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Tato aktualizace zavádí HTML Asistenta filtrů jako standard a zlepšuje náhledy zpráv a kontrolu filtrů.{/P}"
+    "message": "{P}Tato aktualizace obnovuje příkazy pro spouštění filtrů a jejich řazení v Thunderbirdu 162 a přináší novou funkci Pro pro filtrování nedávných zpráv.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Opravná aktualizace $ver$. Důležité opravy a aktualizace kompatibility po dílčí verzi, včetně naléhavých regresí.",

@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Spara rapport..."
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Ingen säkerhetskopia vald. Klicka på {1} för att öppna en fil."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Välj destinationskonton för: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "En gratis återställningssession är aktiv. Ytterligare sessioner kvar: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "En kostnadsfri säkerhetskopieringssession är aktiv. **{1} ytterligare sessioner** återstår."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "**{1} kostnadsfria säkerhetskopieringssessioner** återstår. Flera säkerhetskopieringar samma dag delar en session."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Gratis återställningssessioner kvar: {1}. Flera återställningar samma dag delar en session."
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Testversion: $1 användningar kvar"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Sessionen är aktiv."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "**{1} kostnadsfria felsökningssessioner** återstår. Behåll den här fliken öppen för att köra fler kontroller utan att använda en ny session."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Det är osäkert att öppna filtret i redigeraren. Visa villkoren eller inaktivera det."
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇸🇪 change log",
-    "message": "{sect}Version 6.16.1{/sect}{L}Kompatibel med Thunderbird 163.{/L}{L}HTML-filterassistenten används nu för att skapa och slå samman alla filter. Den äldre XHTML-assistenten och alternativet att växla tillbaka till den har tagits bort. [issue 414]{/L}{L}Förbättrade meddelandeförhandsvisningar när meddelanden flyttas mellan konton. [issue 327]{/L}{L}Varningar när nödvändiga filteråtgärder eller sökvillkor inte är tillgängliga hjälper till att förhindra ofullständiga filter. [issue 415]{/L}{L}Ändringsloggar öppnas nu i en innehållsflik i Thunderbird. Om du inte besöker fliken igen inom det följande dygnet stängs den automatiskt nästa gång du startar Thunderbird. [issue 411]{/L}{L}Texten {+quickfiltersToolbarButton.updated} döljs nu i alla knapplägen när alternativet att dölja nyheter är aktiverat. [issue 410]{/L}{L}Återställd formatering av knappar och flikar på inställningssidan i Thunderbird 162. [issue 412]{/L}{L}Tillagda anvisningar för att välja och säkerhetskopiera enskilda filter från ett konto. [issue 413]{/L}"
+    "message": "{sect}Underhållsuppdatering 6.16.2{/sect}{L}Ny Pro-funktion: {i}{+filterRecent.label}{/i} tillämpar aktiverade filter på de senaste meddelandena i den aktuella mappen. Tidsperioden på 28 dagar kan ändras under {i}Inställningar{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Åtgärdat problem med att köra filter på mappar i Thunderbird 162, även via mappens snabbmeny och kortkommandot. [issue 418] [issue 422]{/L}{L}Återställd alfabetisk sortering av markerade filter i Thunderbird 162 och senare. [issue 420]{/L}{L}Korrigerat felplacerade verktygsfältsikoner i dialogrutan Meddelandefilter i Thunderbird 163.{/L}{L}Inställningssidan använder nu systemets teckensnitt.{/L}{sect}Ändringar i underhållsversion 6.16.1{/sect}{L}Åtgärdat fel vid skapande av filter i Thunderbird 162. [issue 416]{/L}{L}Förbättrad sammanslagning av filter och föreslagna åtgärder för stjärnmärkta meddelanden. [issue 417]{/L}{L}Ändringsloggen öppnas inte längre automatiskt som standard.{/L}{sect}Höjdpunkter från version 6.16{/sect}{L}Kompatibel med Thunderbird 163.{/L}{L}HTML-filterassistenten är nu standard för att skapa och slå samman alla filter, med förbättrad förhandsvisning av meddelanden och varningar om otillgängliga filteråtgärder eller sökvillkor. [issue 414] [issue 327] [issue 415]{/L}{L}Ändringsloggar öppnas i en återanvändbar Thunderbird-flik som stängs vid nästa start efter 24 timmar utan besök. Förbättrad nyhetsindikator i verktygsfältet. [issue 411] [issue 410]{/L}{L}Återställd formatering av inställningarna i Thunderbird 162 samt tillagda anvisningar för säkerhetskopiering av markerade filter. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Den här uppdateringen gör HTML-filterassistenten till standard och förbättrar meddelandeförhandsvisningar och filtervalidering.{/P}"
+    "message": "{P}Den här underhållsuppdateringen återställer kommandona för att köra filter och sorteringen i Thunderbird 162 samt introducerar en ny Pro-funktion för filtrering av de senaste meddelandena.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Underhållsuppdatering $ver$. Viktiga rättningar och kompatibilitetsuppdateringar efter den mindre versionen, inklusive brådskande regressioner.",

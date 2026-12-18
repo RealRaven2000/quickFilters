@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Guardar informe…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "No se seleccionó ninguna copia de seguridad. Hacé clic en {1} para abrir un archivo."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Seleccione cuentas de destino para: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Hay una sesión de restauración gratuita activa. Sesiones adicionales restantes: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Hay una sesión de copia de seguridad gratuita activa. Quedan **{1} sesiones adicionales**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Quedan **{1} sesiones gratuitas de copia de seguridad**. Varias copias de seguridad del mismo día comparten una sesión."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Sesiones de restauración gratuitas restantes: {1}. Varias restauraciones el mismo día comparten una sesión."

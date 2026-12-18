@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Zapisz raport…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Nie wybrano kopii zapasowej. Kliknij {1}, aby otworzyć plik."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Wybierz konta docelowe dla: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Darmowa sesja przywracania jest aktywna. Pozostałe dodatkowe sesje: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Trwa bezpłatna sesja tworzenia kopii zapasowych. Pozostało **{1} dodatkowych sesji**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Pozostało **{1} bezpłatnych sesji tworzenia kopii zapasowych**. Kilka kopii utworzonych tego samego dnia wykorzystuje jedną sesję."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Pozostałe darmowe sesje przywracania: {1}. Przywracania tego samego dnia korzystają z jednej sesji."
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Wersja próbna: pozostało $1 użyć"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Sesja aktywna."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Pozostało **{1} bezpłatnych sesji narzędzia do rozwiązywania problemów**. Pozostaw tę kartę otwartą, aby wykonać więcej kontroli bez zużywania kolejnej sesji."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Otwieranie filtru w edytorze jest niebezpieczne. Pokaż jego warunki lub go wyłącz."
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇵🇱 change log",
-    "message": "{sect}Wersja 6.16.1{/sect}{L}Zgodność z Thunderbirdem 163.{/L}{L}Asystent filtrów HTML jest teraz używany do tworzenia i scalania wszystkich filtrów. Usunięto starszego asystenta XHTML oraz opcję powrotu do niego. [issue 414]{/L}{L}Ulepszono podgląd wiadomości podczas przenoszenia ich między kontami. [issue 327]{/L}{L}Ostrzeżenia o niedostępnych wymaganych działaniach filtrów lub warunkach wyszukiwania pomagają zapobiegać tworzeniu niekompletnych filtrów. [issue 415]{/L}{L}Lista zmian otwiera się teraz na karcie treści Thunderbirda. Jeśli nie odwiedzisz tej karty ponownie w ciągu następnej doby, zostanie automatycznie zamknięta przy kolejnym uruchomieniu Thunderbirda. [issue 411]{/L}{L}Tekst {+quickfiltersToolbarButton.updated} jest teraz ukrywany we wszystkich trybach przycisku, gdy włączona jest opcja ukrywania nowości. [issue 410]{/L}{L}Przywrócono styl przycisków i kart na stronie ustawień w Thunderbirdzie 162. [issue 412]{/L}{L}Dodano wskazówki dotyczące wybierania i tworzenia kopii zapasowych poszczególnych filtrów z jednego konta. [issue 413]{/L}"
+    "message": "{sect}Aktualizacja konserwacyjna 6.16.2{/sect}{L}Nowa funkcja Pro: {i}{+filterRecent.label}{/i} stosuje włączone filtry do ostatnich wiadomości w bieżącym folderze. Okres 28 dni można zmienić w {i}Ustawienia{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Naprawiono uruchamianie filtrów w folderach w Thunderbirdzie 162, także z menu kontekstowego folderu i za pomocą skrótu klawiaturowego. [issue 418] [issue 422]{/L}{L}Przywrócono sortowanie alfabetyczne zaznaczonych filtrów w Thunderbirdzie 162 i nowszych wersjach. [issue 420]{/L}{L}Poprawiono wyrównanie ikon paska narzędzi w oknie filtrów wiadomości w Thunderbirdzie 163.{/L}{L}Strona ustawień używa teraz czcionki systemowej.{/L}{sect}Zmiany w wydaniu konserwacyjnym 6.16.1{/sect}{L}Naprawiono błędy tworzenia filtrów w Thunderbirdzie 162. [issue 416]{/L}{L}Ulepszono scalanie filtrów i proponowane działania dla wiadomości oznaczonych gwiazdką. [issue 417]{/L}{L}Lista zmian domyślnie nie otwiera się już automatycznie.{/L}{sect}Najważniejsze nowości wersji 6.16{/sect}{L}Zgodność z Thunderbirdem 163.{/L}{L}Asystent filtrów HTML jest teraz standardem podczas tworzenia i scalania wszystkich filtrów, z ulepszonym podglądem wiadomości oraz ostrzeżeniami o niedostępnych działaniach filtrów lub warunkach wyszukiwania. [issue 414] [issue 327] [issue 415]{/L}{L}Listy zmian są otwierane w karcie Thunderbirda wielokrotnego użytku, która zostanie zamknięta przy kolejnym uruchomieniu, jeśli nie była wyświetlana przez 24 godziny. Ulepszono wskaźnik nowości na pasku narzędzi. [issue 411] [issue 410]{/L}{L}Przywrócono wygląd ustawień w Thunderbirdzie 162 i dodano instrukcje tworzenia kopii zapasowych zaznaczonych filtrów. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Ta aktualizacja wprowadza Asystenta filtrów HTML jako standard oraz ulepsza podgląd wiadomości i sprawdzanie filtrów.{/P}"
+    "message": "{P}Ta aktualizacja konserwacyjna przywraca polecenia uruchamiania filtrów i ich sortowanie w Thunderbirdzie 162 oraz wprowadza nową funkcję Pro do filtrowania ostatnich wiadomości.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Aktualizacja poprawkowa $ver$. Ważne poprawki i aktualizacje zgodności po wydaniu podrzędnym, w tym pilne regresje.",

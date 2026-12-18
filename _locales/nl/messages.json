@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Rapport opslaan…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Geen back-up geselecteerd. Klik op {1} om een bestand te openen."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Selecteer bestemmingsaccounts voor: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Een gratis herstelsessie is actief. Aanvullende sessies resterend: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Er is een gratis back-upsessie actief. Er zijn nog **{1} extra sessies** over."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Er zijn nog **{1} gratis back-upsessies** over. Meerdere back-ups op dezelfde dag delen één sessie."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Gratis herstelsessies resterend: {1}. Meerdere herstelacties op dezelfde dag delen één sessie."
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Proefversie: nog $1 keer te gebruiken"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Sessie actief."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Er zijn nog **{1} gratis probleemoplossingssessies** over. Houd dit tabblad open om meer controles uit te voeren zonder een nieuwe sessie te gebruiken."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Dit filter openen in de editor is onveilig. Bekijk de voorwaarden of schakel het uit."
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇳🇱 change log",
-    "message": "{sect}Versie 6.16.1{/sect}{L}Compatibel met Thunderbird 163.{/L}{L}De HTML-filterassistent wordt nu gebruikt voor het maken en samenvoegen van alle filters. De oude XHTML-assistent en de optie om ernaar terug te schakelen zijn verwijderd. [issue 414]{/L}{L}Verbeterde berichtvoorbeelden bij het verplaatsen van berichten tussen accounts. [issue 327]{/L}{L}Waarschuwingen wanneer vereiste filteracties of zoekvoorwaarden niet beschikbaar zijn, helpen onvolledige filters te voorkomen. [issue 415]{/L}{L}Wijzigingslogboeken worden nu geopend in een inhoudstabblad van Thunderbird. Als u dat tabblad binnen de volgende dag niet opnieuw bezoekt, wordt het automatisch gesloten wanneer u Thunderbird de volgende keer start. [issue 411]{/L}{L}De tekst {+quickfiltersToolbarButton.updated} wordt nu in alle knopmodi verborgen wanneer de optie om nieuws te verbergen is ingeschakeld. [issue 410]{/L}{L}De opmaak van knoppen en tabbladen op de instellingenpagina in Thunderbird 162 is hersteld. [issue 412]{/L}{L}Instructies toegevoegd voor het selecteren en maken van een back-up van afzonderlijke filters van één account. [issue 413]{/L}"
+    "message": "{sect}Onderhoudsupdate 6.16.2{/sect}{L}Nieuwe Pro-functie: {i}{+filterRecent.label}{/i} past ingeschakelde filters toe op recente berichten in de huidige map. De periode van 28 dagen kan worden gewijzigd via {i}Instellingen{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Het uitvoeren van filters op mappen in Thunderbird 162 is hersteld, ook via het contextmenu van de map en de sneltoets. [issue 418] [issue 422]{/L}{L}Alfabetische sortering van geselecteerde filters in Thunderbird 162 en later is hersteld. [issue 420]{/L}{L}Verkeerd uitgelijnde werkbalkpictogrammen in het dialoogvenster Berichtfilters van Thunderbird 163 zijn gecorrigeerd.{/L}{L}De instellingenpagina gebruikt nu het systeemlettertype.{/L}{sect}Wijzigingen in onderhoudsversie 6.16.1{/sect}{L}Fouten bij het aanmaken van filters in Thunderbird 162 zijn verholpen. [issue 416]{/L}{L}Verbeterde filtersamenvoeging en voorgestelde acties voor berichten met een ster. [issue 417]{/L}{L}Het wijzigingslogboek wordt standaard niet meer automatisch geopend.{/L}{sect}Hoogtepunten van versie 6.16{/sect}{L}Compatibel met Thunderbird 163.{/L}{L}De HTML-filterassistent is nu standaard voor het maken en samenvoegen van alle filters, met verbeterde berichtvoorbeelden en waarschuwingen voor niet-beschikbare filteracties of zoekvoorwaarden. [issue 414] [issue 327] [issue 415]{/L}{L}Wijzigingslogboeken worden geopend in een herbruikbaar Thunderbird-tabblad dat na 24 uur zonder bezoek bij de volgende start wordt gesloten. De nieuwsindicator op de werkbalk is verbeterd. [issue 411] [issue 410]{/L}{L}De opmaak van de instellingen in Thunderbird 162 is hersteld en instructies voor het maken van een back-up van geselecteerde filters zijn toegevoegd. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Deze update maakt de HTML-filterassistent standaard en verbetert berichtvoorbeelden en filtervalidatie.{/P}"
+    "message": "{P}Deze onderhoudsupdate herstelt de filteruitvoeropdrachten en sortering in Thunderbird 162 en introduceert een nieuwe Pro-functie voor het filteren van recente berichten.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Onderhoudsupdate $ver$. Belangrijke oplossingen en compatibiliteitsupdates na de kleine versie-update, waaronder dringende regressies.",

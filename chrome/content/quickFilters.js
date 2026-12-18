@@ -297,9 +297,15 @@ END LICENSE BLOCK
     # replaced remaining insecure shoplinks with https
     # (misc for reviewer: removed obsolete getProFeatureUsage from experimental API)
 
-   6.16.1 - WIP
+   6.16.1 - 09/12/2026
     # [issue 416] Fixed: Creating a filter fails on Thunderbird 162: "msgWindow is not defined"
     # [issue 417] Preserve the selected merge target for starred messages
+
+  6.16.2 - WIP
+    # [issue 418] [issue 422] Thunderbird 162.0 : Run filters on folder fails  
+    # [issue 419] Add an XPCOM API inventory and pinned Thunderbird versions for compatibility checks
+    # [issue 420] Restore alphabetical sorting of selected message filters on Thunderbird 162 and later
+    # [issue 421] Feature: Run filters on recent mails
     
   ============================================================================================================
   6.* - WIP

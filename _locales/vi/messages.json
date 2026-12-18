@@ -1067,6 +1067,9 @@
   "backup.restore.saveReport": {
     "message": "Lưu báo cáo…"
   },
+  "backup.restore.selectBackupHint": {
+    "message": "Chưa chọn bản sao lưu. Nhấp vào {1} để mở một tệp."
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "Chọn tài khoản đích cho: $accountNames$.",
     "placeholders": {
@@ -1130,6 +1133,12 @@
   },
   "backup.trial.activeSession": {
     "message": "Một phiên khôi phục miễn phí đang hoạt động. Số phiên bổ sung còn lại: {1}."
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "Một phiên sao lưu miễn phí đang hoạt động. Còn **{1} phiên bổ sung**."
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "Còn **{1} phiên sao lưu miễn phí**. Nhiều lần sao lưu trong cùng một ngày dùng chung một phiên."
   },
   "backup.trial.sessionsRemaining": {
     "message": "Số phiên khôi phục miễn phí còn lại: {1}. Nhiều lần khôi phục trong cùng ngày dùng chung một phiên."
@@ -2979,6 +2988,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Phiên bản dùng thử: còn $1 lượt sử dụng"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Phiên đang hoạt động."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Còn **{1} phiên khắc phục sự cố miễn phí**. Giữ thẻ này mở để thực hiện thêm kiểm tra mà không sử dụng phiên khác."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "Không an toàn khi mở bộ lọc này trong trình sửa. Xem điều kiện hoặc tắt bộ lọc."
   },
@@ -3020,11 +3035,11 @@
   },
   "whats-new-list": {
     "description": "🇻🇳 change log",
-    "message": "{sect}Phiên bản 6.16.1{/sect}{L}Tương thích với Thunderbird 163.{/L}{L}Trợ lý bộ lọc HTML hiện được dùng để tạo và hợp nhất tất cả bộ lọc. Trợ lý XHTML cũ và tùy chọn chuyển lại sang giao diện đó đã được gỡ bỏ. [issue 414]{/L}{L}Cải thiện phần xem trước thư khi di chuyển thư giữa các tài khoản. [issue 327]{/L}{L}Cảnh báo khi các hành động lọc hoặc điều kiện tìm kiếm cần thiết không khả dụng, giúp tránh tạo bộ lọc không đầy đủ. [issue 415]{/L}{L}Nhật ký thay đổi hiện mở trong một thẻ nội dung của Thunderbird. Nếu bạn không xem lại thẻ đó trong vòng một ngày tiếp theo, thẻ sẽ tự động đóng vào lần khởi động Thunderbird kế tiếp. [issue 411]{/L}{L}Dòng chữ {+quickfiltersToolbarButton.updated} hiện được ẩn trong tất cả chế độ nút khi bật tùy chọn ẩn tin tức. [issue 410]{/L}{L}Khôi phục kiểu hiển thị của các nút và thẻ trên trang cài đặt trong Thunderbird 162. [issue 412]{/L}{L}Bổ sung hướng dẫn chọn và sao lưu từng bộ lọc từ một tài khoản. [issue 413]{/L}"
+    "message": "{sect}Bản cập nhật bảo trì 6.16.2{/sect}{L}Tính năng Pro mới: {i}{+filterRecent.label}{/i} áp dụng các bộ lọc đang bật cho thư gần đây trong thư mục hiện tại. Có thể thay đổi khoảng thời gian 28 ngày tại {i}Settings{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Đã sửa lỗi chạy bộ lọc trên thư mục trong Thunderbird 162, bao gồm cả qua menu ngữ cảnh của thư mục và phím tắt. [issue 418] [issue 422]{/L}{L}Khôi phục sắp xếp theo thứ tự bảng chữ cái cho các bộ lọc đã chọn trên Thunderbird 162 trở lên. [issue 420]{/L}{L}Sửa lỗi biểu tượng thanh công cụ bị lệch trong hộp thoại Bộ lọc thư trên Thunderbird 163.{/L}{L}Trang cài đặt hiện sử dụng phông chữ hệ thống.{/L}{sect}Các thay đổi trong bản bảo trì 6.16.1{/sect}{L}Sửa lỗi khi tạo bộ lọc trên Thunderbird 162. [issue 416]{/L}{L}Cải thiện việc hợp nhất bộ lọc và các hành động được đề xuất cho thư có gắn sao. [issue 417]{/L}{L}Theo mặc định, nhật ký thay đổi không còn tự động mở.{/L}{sect}Điểm nổi bật của phiên bản 6.16{/sect}{L}Tương thích với Thunderbird 163.{/L}{L}Trợ lý bộ lọc HTML hiện là giao diện chuẩn để tạo và hợp nhất mọi bộ lọc, với bản xem trước thư được cải thiện và cảnh báo về các hành động lọc hoặc điều kiện tìm kiếm không khả dụng. [issue 414] [issue 327] [issue 415]{/L}{L}Nhật ký thay đổi mở trong một thẻ Thunderbird có thể tái sử dụng và tự đóng vào lần khởi động kế tiếp sau 24 giờ không được xem. Cải thiện chỉ báo tin tức trên thanh công cụ. [issue 411] [issue 410]{/L}{L}Khôi phục kiểu hiển thị cài đặt trên Thunderbird 162 và bổ sung hướng dẫn sao lưu các bộ lọc đã chọn. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Bản cập nhật này đưa Trợ lý bộ lọc HTML thành giao diện tiêu chuẩn và cải thiện phần xem trước thư cũng như việc kiểm tra bộ lọc.{/P}"
+    "message": "{P}Bản cập nhật bảo trì này khôi phục các lệnh chạy bộ lọc và chức năng sắp xếp trên Thunderbird 162, đồng thời giới thiệu tính năng Pro mới để lọc thư gần đây.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Bản cập nhật bảo trì $ver$. Các bản sửa lỗi quan trọng và cập nhật tương thích sau bản phát hành nhỏ, bao gồm các lỗi hồi quy cần khắc phục khẩn cấp.",

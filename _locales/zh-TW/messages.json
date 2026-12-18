@@ -1052,6 +1052,9 @@
   "backup.restore.saveReport": {
     "message": "儲存報告..."
   },
+  "backup.restore.selectBackupHint": {
+    "message": "尚未選取備份。點選 {1} 開啟檔案。"
+  },
   "backup.restore.selectDestinationAccountsFor": {
     "message": "選擇目標帳號：$accountNames$。",
     "placeholders": {
@@ -1115,6 +1118,12 @@
   },
   "backup.trial.activeSession": {
     "message": "免費還原工作階段進行中。剩餘額外工作階段：{1}。"
+  },
+  "backup.trial.backupActiveSession": {
+    "message": "免費備份工作階段已啟用。還剩 **{1} 次額外工作階段**。"
+  },
+  "backup.trial.backupSessionsRemaining": {
+    "message": "還剩 **{1} 次免費備份工作階段**。同一天內的多次備份共用一次工作階段。"
   },
   "backup.trial.sessionsRemaining": {
     "message": "剩餘免費還原工作階段：{1}。同一天的多次還原共用一個工作階段。"
@@ -2902,6 +2911,12 @@
   "troubleshooter.trialRemaining": {
     "message": "試用版：剩餘 $1 次使用機會"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "工作階段已啟用。"
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "還剩 **{1} 次免費疑難排解工作階段**。請保持此分頁開啟，以便執行更多檢查而不消耗新的工作階段。"
+  },
   "troubleshooter.unsafeEditor": {
     "message": "在編輯器中開啟此篩選器不安全。請檢視其條件或停用它。"
   },
@@ -2943,11 +2958,11 @@
   },
   "whats-new-list": {
     "description": "🇹🇼 change log",
-    "message": "{sect}版本 6.16.1{/sect}{L}相容於 Thunderbird 163。{/L}{L}現在所有篩選器的建立與合併都使用 HTML 篩選器助手。已移除舊版 XHTML 助手及切換回該介面的選項。 [issue 414]{/L}{L}改善了在帳號之間移動郵件時的郵件預覽。 [issue 327]{/L}{L}當所需的篩選器動作或搜尋條件無法使用時顯示警告，協助避免建立不完整的篩選器。 [issue 415]{/L}{L}變更紀錄現在會在 Thunderbird 的內容分頁中開啟。如果在接下來的一天內沒有再次瀏覽該分頁，它將在下次啟動 Thunderbird 時自動關閉。 [issue 411]{/L}{L}啟用隱藏消息的選項後，所有按鈕模式下都會隱藏 {+quickfiltersToolbarButton.updated} 文字。 [issue 410]{/L}{L}還原了 Thunderbird 162 中設定頁面的按鈕與分頁樣式。 [issue 412]{/L}{L}新增從單一帳號選取並備份個別篩選器的說明。 [issue 413]{/L}"
+    "message": "{sect}維護更新 6.16.2{/sect}{L}新增 Pro 功能：{i}{+filterRecent.label}{/i} 將已啟用的篩選器套用至目前資料夾中的近期郵件。28 天的時間範圍可在 {i}選項{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i} 中變更。 [issue 421]{/L}{L}修正 Thunderbird 162 中對資料夾執行篩選器的問題，包括資料夾右鍵選單及鍵盤快速鍵。 [issue 418] [issue 422]{/L}{L}恢復 Thunderbird 162 及更新版本中對選取的篩選器按字母順序排序的功能。 [issue 420]{/L}{L}修正 Thunderbird 163 中郵件篩選器對話框的工具列圖示未對齊的問題。{/L}{L}設定頁面現在使用系統字型。{/L}{sect}維護版本 6.16.1 的變更{/sect}{L}修正 Thunderbird 162 中建立篩選器時的錯誤。 [issue 416]{/L}{L}改善篩選器合併及為加上星號的郵件建議的動作。 [issue 417]{/L}{L}變更紀錄預設不再自動開啟。{/L}{sect}6.16 版亮點{/sect}{L}相容於 Thunderbird 163。{/L}{L}HTML 篩選器助手現已成為建立及合併所有篩選器的標準介面，改善郵件預覽，並在篩選器動作或搜尋條件無法使用時發出警告。 [issue 414] [issue 327] [issue 415]{/L}{L}變更紀錄在可重複使用的 Thunderbird 分頁中開啟，24 小時未瀏覽後會在下次啟動時關閉。改善工具列的消息提示。 [issue 411] [issue 410]{/L}{L}還原 Thunderbird 162 中設定頁面的樣式，並新增備份選取篩選器的說明。 [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}此更新將 HTML 篩選器助手設為標準介面，並改善郵件預覽與篩選器驗證。{/P}"
+    "message": "{P}此維護更新恢復了 Thunderbird 162 中執行篩選器的命令及排序功能，並新增一項用於篩選近期郵件的 Pro 功能。{/P}"
   },
   "whats-new-maintenance": {
     "message": "維護更新 $ver$。次要版本發布後的重要修正與相容性更新，包括需要緊急修正的迴歸問題。",
