@@ -262,7 +262,7 @@ test("shared compact table keeps remedies explicit and condition explanations ex
 test("live page messages and relative assets exist; ATN release notes use supported tags", async () => {
   const root = new URL("../../../", import.meta.url);
   const page = await readFile(new URL("html/filter-troubleshooter.html", root), "utf8");
-  const catalog = JSON.parse(await readFile(new URL("_locales/en/messages.json", root), "utf8"));
+  const catalog = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(new URL("_locales/en/messages.json", root))));
   const common = new Set(["account", "edit"]);
   for (const [, key] of page.matchAll(/data-i18n="([^"]+)"/g)) assert(common.has(key) || catalog[`troubleshooter.${key}`], key);
   for (const [, asset] of page.matchAll(/(?:src|href)="([^"]+)"/g)) await readFile(new URL(asset, new URL("html/filter-troubleshooter.html", root)));
@@ -273,7 +273,7 @@ test("live page messages and relative assets exist; ATN release notes use suppor
 });
 test("troubleshooter localization respects locale scope and preserves placeholders", async () => {
   const base = new URL("../../../_locales/", import.meta.url);
-  const english = JSON.parse(await readFile(new URL("en/messages.json", base), "utf8"));
+  const english = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(new URL("en/messages.json", base))));
   const entries = Object.entries(english).filter(([key]) => key.startsWith("troubleshooter."));
   for (const locale of await readdir(base)) {
     const catalog = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(new URL(`${locale}/messages.json`, base))));

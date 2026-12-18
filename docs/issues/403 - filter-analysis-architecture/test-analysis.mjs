@@ -92,6 +92,8 @@ test("experimental API wires the factory without implicit dependencies for file 
         if (url.endsWith("troubleshooter.js")) {
           assert.deepEqual(Object.keys(options.target), [], "factory loader has no injected helpers");
           vm.runInNewContext(nativeSource, options.target);
+        } else if (url.endsWith("assistant-validation.js")) {
+          options.target.createAssistantValidation = () => () => {};
         } else if (url.endsWith("usage-store.js")) {
           options.target.quickFiltersPremium.createUsageStore = () => ({});
         }

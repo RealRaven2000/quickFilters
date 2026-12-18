@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
-const defaultsSource = await readFile(new URL("../../scripts/preference-defaults.js", import.meta.url), "utf8");
+const defaultsSource = await readFile(new URL("../../../scripts/preference-defaults.js", import.meta.url), "utf8");
 const defaultsScope = vm.createContext({ quickFilters: { existingMember: true } });
 vm.runInContext(defaultsSource, defaultsScope);
 assert.equal(defaultsScope.quickFilters.existingMember, true);
 assert.deepEqual(Object.keys(defaultsScope), ['quickFilters']);
 globalThis.quickFilters = defaultsScope.quickFilters;
-const source = await readFile(new URL("../../scripts/preferences.js", import.meta.url), "utf8");
+const source = await readFile(new URL("../../../scripts/preferences.js", import.meta.url), "utf8");
 
 // Exercise the legacy loader contract and reinjection without window globals.
-const storageSource = await readFile(new URL("../../chrome/content/qFilters-storage.js", import.meta.url), "utf8");
+const storageSource = await readFile(new URL("../../../chrome/content/qFilters-storage.js", import.meta.url), "utf8");
 let defaultLoads = 0;
 const legacyScope = vm.createContext({
   quickFilters: {},

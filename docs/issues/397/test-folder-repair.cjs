@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const source = fs.readFileSync(path.resolve(__dirname, "../../chrome/content/qFilters-worker.js"), "utf8");
+const source = fs.readFileSync(path.resolve(__dirname, "../../../chrome/content/qFilters-worker.js"), "utf8");
 new vm.Script(source);
 const start = source.indexOf("  rebuildFolderSummary: async function (folder)");
 const end = source.indexOf("  /** legacy function", start);

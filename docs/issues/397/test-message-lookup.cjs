@@ -4,7 +4,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
-const root = path.resolve(__dirname, "../..");
+const root = path.resolve(__dirname, "../../..");
 const source = fs.readFileSync(path.join(root, "chrome/content/qFilters-worker.js"), "utf8");
 new vm.Script(source);
 const start = source.indexOf("  createFilterAsync: async function (");
@@ -21,7 +21,7 @@ const quickFilters = {
     logException(...args) { errors.push(args); },
     logWithOption(...args) { failures.push(args); },
     getBundleString(key, fallback) {
-      const messages = JSON.parse(fs.readFileSync(path.join(root, "_locales/en/messages.json"), "utf8"));
+      const messages = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(path.join(root, "_locales/en/messages.json"))));
       assert.ok(messages[key], "English translation exists");
       return messages[key].message || fallback;
     },

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const root = new URL("../../", import.meta.url);
+const root = new URL("../../../", import.meta.url);
 const listenerSource = readFileSync(new URL("chrome/content/api/WindowListener/implementation.js", root), "utf8");
 const paneSource = readFileSync(new URL("chrome/content/scripts/qFi-3pane.js", root), "utf8");
 
@@ -138,8 +138,9 @@ test("3pane recovery preserves integrated buttons and recreates only missing ele
 
 test("the caller gates initialization and integration on QuickFolders being active", async () => {
   const background = readFileSync(new URL("qFi-background.js", root), "utf8");
-  const start = background.indexOf('        if (message.command == "injectButtonsQFNavigationBar")');
-  const end = background.indexOf("        break;", start);
+  const start = background.indexOf('          if (message.command == "injectButtonsQFNavigationBar")');
+  const end = background.indexOf("\n        })();", start);
+  assert(start >= 0 && end > start);
   const calls = [];
   let active = false;
   const context = {
