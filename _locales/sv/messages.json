@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Filtrera senaste meddelanden"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - tidsperiod i dagar:"
+  },
+  "filterRecent.days.help": {
+    "message": "Filtren körs på meddelanden som tagits emot under det valda antalet dagar. Ovanligt försenade meddelanden kan missas."
+  },
+  "filterRecent.started": {
+    "message": "Filtren körs på $count$ meddelanden.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Filtren körs på 1 meddelande."
+  },
+  "filterRecent.empty": {
+    "message": "Inga meddelanden har tagits emot i den här mappen under de senaste $days$ dagarna.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "Inga meddelanden har tagits emot i den här mappen under det senaste dygnet."
+  },
+  "filterRecent.unsupported": {
+    "message": "Öppna en vanlig e-postmapp för att filtrera de senaste meddelandena."
+  },
+  "filterRecent.failed": {
+    "message": "Det gick inte att köra filtren på de senaste meddelandena."
+  },
   "assistant.warnings.action-missing": {
     "message": "Filteråtgärden ”$action$” är inte tillgänglig.",
     "placeholders": {

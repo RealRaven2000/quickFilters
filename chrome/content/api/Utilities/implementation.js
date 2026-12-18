@@ -44,6 +44,16 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
     });
     return {
       Utilities: {
+        async getMessageReceivedTimes(messageIds, folderUri) {
+          const timestamps = [];
+          for (const id of messageIds) {
+            const header = context.extension.messageManager.get(id);
+            if (header?.folder?.URI === folderUri) {
+              timestamps.push({ id, received: header.getUint32Property("dateReceived") });
+            }
+          }
+          return timestamps;
+        },
         initializeProFeatureUsage: async () => usage.initialize(),
         consumeProFeatureUsage: async (feature) => usage.consume(feature),
         updateProFeatureUsageLicenseState: async (valid) => usage.updateLicenseState(valid),

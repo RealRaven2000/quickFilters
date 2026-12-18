@@ -60,6 +60,12 @@
   -moz-context-properties: fill, fill-opacity, stroke;
 }
 
+#quickfilters-runFiltersRecent {
+  list-style-image: url("chrome://quickfilters/content/skin/runFilters-recent.svg");
+  fill: currentColor;
+  -moz-context-properties: fill, fill-opacity, stroke;
+}
+
 #quickfilters-settings {
   list-style-image: url("chrome://quickfilters/content/skin/settings-simple.svg");
   -moz-context-properties: fill, fill-opacity, stroke;

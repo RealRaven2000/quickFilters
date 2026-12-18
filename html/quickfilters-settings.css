@@ -876,6 +876,33 @@ button.configSettings {
   margin: 0;
 }
 
+#filterRecentDaysSetting > label {
+  flex-wrap: wrap;
+}
+
+#filterRecentDaysHelp {
+  display: none;
+  margin: 0.45em 6px 0;
+  padding: 0.75em 1em;
+  border: 1px solid light-dark(#b5d3eb, #43698a);
+  border-inline-start-width: 3px;
+  border-radius: 4px;
+  background-color: light-dark(#edf5fc, #25394c);
+  color: currentColor;
+  font-size: 90%;
+  line-height: 1.45;
+}
+
+#premiumConfig:has(#filterRecentDaysSetting:hover, #filterRecentDaysSetting:focus-within)
+  #filterRecentDaysHelp {
+  display: block;
+}
+
+#premiumConfig:has(#filterRecentDaysSetting:hover, #filterRecentDaysSetting:focus-within)
+  #premiumFeaturesMore {
+  display: none;
+}
+
 #premiumConfig .premiumShortcutRow {
   flex-wrap: wrap;
   gap: 8px;

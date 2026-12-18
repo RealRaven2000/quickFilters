@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Filtrovat nedávné zprávy"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - časové období ve dnech:"
+  },
+  "filterRecent.days.help": {
+    "message": "Filtry se spustí na zprávách přijatých během zvoleného počtu posledních dní. Výrazně zpožděné zprávy mohou být vynechány."
+  },
+  "filterRecent.started": {
+    "message": "Probíhá filtrování zpráv (počet: $count$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Probíhá filtrování jedné zprávy."
+  },
+  "filterRecent.empty": {
+    "message": "V této složce nebyly v posledních $days$ dnech přijaty žádné zprávy.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "V této složce nebyly za poslední den přijaty žádné zprávy."
+  },
+  "filterRecent.unsupported": {
+    "message": "Otevřete běžnou poštovní složku a filtrujte nedávné zprávy."
+  },
+  "filterRecent.failed": {
+    "message": "Filtry se nepodařilo spustit pro nedávné zprávy."
+  },
   "assistant.warnings.action-missing": {
     "message": "Akce filtru „$action$“ není dostupná.",
     "placeholders": {

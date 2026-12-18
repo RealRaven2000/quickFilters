@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Neuere Nachrichten filtern"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - Zeitraum in Tagen:"
+  },
+  "filterRecent.days.help": {
+    "message": "Die Filter werden auf Nachrichten angewendet, die im gewählten Zeitraum empfangen wurden. Ungewöhnlich spät zugestellte Nachrichten können übersehen werden."
+  },
+  "filterRecent.started": {
+    "message": "Filter werden auf $count$ Nachrichten angewendet.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Filter werden auf eine Nachricht angewendet."
+  },
+  "filterRecent.empty": {
+    "message": "In den letzten $days$ Tagen wurden keine Nachrichten in diesem Ordner empfangen.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "Am letzten Tag wurden keine Nachrichten in diesem Ordner empfangen."
+  },
+  "filterRecent.unsupported": {
+    "message": "Öffnen Sie einen normalen E-Mail-Ordner, um neuere Nachrichten zu filtern."
+  },
+  "filterRecent.failed": {
+    "message": "Filter konnten nicht auf neuere Nachrichten angewendet werden."
+  },
   "assistant.warnings.action-missing": {
     "message": "Die Filteraktion „$action$“ ist nicht verfügbar.",
     "placeholders": {

@@ -1,4 +1,41 @@
 ﻿{
+  "filterRecent.label": {
+    "message": "Filter recent mails"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - time window in days:"
+  },
+  "filterRecent.days.help": {
+    "message": "Filters run on messages received within the selected number of days. Unusually delayed messages may be missed."
+  },
+  "filterRecent.started": {
+    "message": "Running filters on $count$ messages.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Running filters on 1 message."
+  },
+  "filterRecent.empty": {
+    "message": "No messages in this folder were received within the last $days$ days.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "No messages in this folder were received within the last day."
+  },
+  "filterRecent.unsupported": {
+    "message": "Open a regular mail folder to filter recent messages."
+  },
+  "filterRecent.failed": {
+    "message": "Could not run filters on recent messages."
+  },
   "assistant.warnings.action-missing": {
     "message": "The filter action “$action$” is unavailable.",
     "placeholders": {

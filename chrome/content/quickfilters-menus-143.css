@@ -43,6 +43,12 @@
   --menuitem-icon: url("chrome://quickfilters/content/skin/runFilters-selected.svg") !important;
 }
 
+#quickfilters-runFiltersRecent {
+  --menuitem-icon: url("chrome://quickfilters/content/skin/runFilters-recent.svg") !important;
+  fill: currentColor;
+  -moz-context-properties: fill, fill-opacity, stroke;
+}
+
 #quickfilters-menu-filterlist {
   --menuitem-icon: url("chrome://quickfilters/content/skin/filterList.svg") !important;
 }

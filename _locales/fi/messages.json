@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Suodata viimeaikaiset viestit"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - aikaväli päivinä:"
+  },
+  "filterRecent.days.help": {
+    "message": "Suodattimia sovelletaan valitsemasi ajanjakson aikana vastaanotettuihin viesteihin. Poikkeuksellisen myöhään saapuneet viestit voivat jäädä huomaamatta."
+  },
+  "filterRecent.started": {
+    "message": "Suodattimia käytetään $count$ viestiin.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Suodattimia käytetään yhteen viestiin."
+  },
+  "filterRecent.empty": {
+    "message": "Tähän kansioon ei saapunut viestejä viimeisten $days$ päivän aikana.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "Tähän kansioon ei saapunut viestejä viimeisen vuorokauden aikana."
+  },
+  "filterRecent.unsupported": {
+    "message": "Avaa tavallinen postikansio suodattaaksesi viimeaikaiset viestit."
+  },
+  "filterRecent.failed": {
+    "message": "Suodattimia ei voitu käyttää viimeaikaisiin viesteihin."
+  },
   "assistant.warnings.action-missing": {
     "message": "Suodatintoiminto ”$action$” ei ole käytettävissä.",
     "placeholders": {

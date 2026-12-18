@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Lọc thư gần đây"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - khoảng thời gian tính theo ngày:"
+  },
+  "filterRecent.days.help": {
+    "message": "Bộ lọc được áp dụng cho thư nhận được trong số ngày đã chọn. Những thư đến muộn bất thường có thể bị bỏ sót."
+  },
+  "filterRecent.started": {
+    "message": "Đang áp dụng bộ lọc cho $count$ thư.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Đang áp dụng bộ lọc cho 1 thư."
+  },
+  "filterRecent.empty": {
+    "message": "Thư mục này không nhận được thư nào trong $days$ ngày qua.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "Thư mục này không nhận được thư nào trong 24 giờ qua."
+  },
+  "filterRecent.unsupported": {
+    "message": "Hãy mở một thư mục thư thông thường để lọc thư gần đây."
+  },
+  "filterRecent.failed": {
+    "message": "Không thể áp dụng bộ lọc cho thư gần đây."
+  },
   "assistant.warnings.action-missing": {
     "message": "Thao tác lọc “$action$” không khả dụng.",
     "placeholders": {

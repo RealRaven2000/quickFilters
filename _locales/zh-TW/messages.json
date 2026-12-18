@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "篩選近期郵件"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - 時間範圍（天）："
+  },
+  "filterRecent.days.help": {
+    "message": "篩選器會處理在指定天數內收到的郵件。異常延遲送達的郵件可能會被遺漏。"
+  },
+  "filterRecent.started": {
+    "message": "正在對 $count$ 封郵件套用篩選條件。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "正在對 1 封郵件套用篩選條件。"
+  },
+  "filterRecent.empty": {
+    "message": "此資料夾在過去 $days$ 天內未收到郵件。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "此資料夾在過去 24 小時內未收到郵件。"
+  },
+  "filterRecent.unsupported": {
+    "message": "請開啟一般郵件資料夾以篩選近期郵件。"
+  },
+  "filterRecent.failed": {
+    "message": "無法對近期郵件套用篩選條件。"
+  },
   "assistant.warnings.action-missing": {
     "message": "篩選器動作「$action$」無法使用。",
     "placeholders": {

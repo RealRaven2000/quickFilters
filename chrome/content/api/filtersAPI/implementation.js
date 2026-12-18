@@ -60,6 +60,50 @@ var FiltersAPI = class extends ExtensionCommon.ExtensionAPI {
       getSessionStorage: () => context.apiCan.findAPIPath("storage").session });
     return {
       FiltersAPI: {
+        async applyManualFiltersToMessages(tabId, folderUri, browsingContextId, messageIds, debug = false) {
+          const tab = context.extension.tabManager.get(tabId);
+          const browser = tab.nativeTab.chromeBrowser;
+          const pane = browser?.contentWindow;
+          const folder = pane?.gFolder;
+          const Ci = Components.interfaces;
+          if (!folder || folder.URI !== folderUri ||
+              browser.browsingContext?.id !== browsingContextId || folder.isServer ||
+              folder.noSelect || (folder.flags & Ci.nsMsgFolderFlags.Virtual) ||
+              !folder.server.canHaveFilters) {
+            if (debug) {
+              console.log("quickFilters: native manual filter run skipped (folder unavailable or unsupported)");
+            }
+            return { status: "unsupported", messageCount: 0 };
+          }
+
+          // A message might have been moved or deleted during selection in the background.
+          const resolvedHeaders = Array.from(new Set(messageIds), id =>
+            context.extension.messageManager.get(id)
+          );
+          const headers = resolvedHeaders.filter(header => header?.folder?.URI === folderUri);
+          if (debug) {
+            console.log(
+              `quickFilters: native manual filter run, ${headers.length} of ${messageIds.length} messages ready`,
+              headers.map(header => header.messageId || `message key ${header.messageKey}`)
+            );
+          }
+          if (!headers.length) {
+            return { status: "empty", messageCount: 0 };
+          }
+
+          // Use the same filter type, service and feedback as the native selection command.
+          const compare = version => Services.vc.compare(Services.appinfo.version, version);
+          const manual = Ci.nsMsgFilterType.Manual;
+          if (compare("162.0a1") >= 0) {
+            MailServices.filters.applyFilters(manual, headers, [], folder, true,
+              pane.filterRunListener(folder));
+          } else if (compare("150.0a1") >= 0) {
+            MailServices.filters.applyFilters(manual, headers, [], folder, pane.top.msgWindow);
+          } else {
+            MailServices.filters.applyFilters(manual, headers, folder, pane.top.msgWindow);
+          }
+          return { status: "started", messageCount: headers.length };
+        },
         validateAssistantDependencies: async request => validateAssistantDependencies(request),
         getFilterActionText: async (filter) => getFilterActionText(filter),
         getTroubleshooterInfo: async () => troubleshooterAPI.getTroubleshooterInfo(),

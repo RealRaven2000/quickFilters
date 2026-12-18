@@ -430,6 +430,14 @@
             <label style="margin-left:2em;"><input type="checkbox" data-pref-name="shortcuts.challenge">__MSG_proFeatures.shortcuts.challenge__</label>
             <label class="proFeature"><input type="checkbox" id="chkLocalFoldersAutorun" data-pref-name="localFoldersRun">__MSG_chkLocalFoldersAutorun.label__</label>
             <label class="proFeature"><input type="checkbox" id="chkNotifyRunFilter" data-pref-name="notifications.runFilter">__MSG_chkNotify.RunFilter__</label>
+            <div id="filterRecentDaysSetting">
+              <label class="proFeature">
+                <span class="localized-markup">__MSG_filterRecent.days__</span>
+                <input id="filterRecentDays" type="number" min="1" step="1"
+                  required data-pref-name="filters.recentDays" style="width: 5em;"
+                  aria-describedby="filterRecentDaysHelp">
+              </label>
+            </div>
 
             <div class="hbox" id="premiumFeaturesMore">
               <label class="plain-link" href="https://quickfilters.quickfolders.org/premium.html#featureList">
@@ -437,6 +445,7 @@
               </label>
             </div>
 
+            <p id="filterRecentDaysHelp">__MSG_filterRecent.days.help__</p>
           </div>
         </fieldset>
       </div>

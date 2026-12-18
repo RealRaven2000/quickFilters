@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Filtrar mensagens recentes"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - intervalo de tempo em dias:"
+  },
+  "filterRecent.days.help": {
+    "message": "Os filtros são aplicados às mensagens recebidas nos últimos dias indicados. As mensagens recebidas com um atraso invulgar podem ser ignoradas."
+  },
+  "filterRecent.started": {
+    "message": "A aplicar filtros a $count$ mensagens.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "A aplicar filtros a 1 mensagem."
+  },
+  "filterRecent.empty": {
+    "message": "Não foram recebidas mensagens nesta pasta nos últimos $days$ dias.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "Não foram recebidas mensagens nesta pasta nas últimas 24 horas."
+  },
+  "filterRecent.unsupported": {
+    "message": "Abra uma pasta de correio normal para filtrar as mensagens recentes."
+  },
+  "filterRecent.failed": {
+    "message": "Não foi possível aplicar filtros às mensagens recentes."
+  },
   "assistant.warnings.action-missing": {
     "message": "A ação de filtro «$action$» não está disponível.",
     "placeholders": {

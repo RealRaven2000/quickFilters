@@ -1,4 +1,5 @@
 import { Preferences } from "./scripts/preferences.js";
+import { getRecentMessageIds } from "./scripts/recent-messages.mjs";
 import { createAssistantLifecycle } from "./html/assistant-lifecycle.mjs";
 import { createAssistantValidator } from "./scripts/assistant-validation.mjs";
 import { openRegistrationTab } from "./html/registration/open-tab.mjs";
@@ -1033,6 +1034,100 @@ function registerNotifyListener() {
       );
     }
     switch (data.func) {
+      case "runRecentFilters": {
+        const log = isLog
+          ? (...args) => console.log("quickFilters: Filter recent mails", ...args)
+          : null;
+        if (!currentLicense?.isValid) {
+          log?.("Skipped because the Pro license is unavailable or invalid.");
+          break;
+        }
+        const { folderUri, browsingContextId } = data;
+        const days = Preferences.get("filters.recentDays");
+        const validDays =
+          Number.isSafeInteger(days) && days > 0
+            ? days
+            : Preferences.Defaults["filters.recentDays"];
+        let result = { status: "unsupported", messageCount: 0 };
+        try {
+          if (folderUri && browsingContextId) {
+            const [tab] = await messenger.mailTabs.query({ active: true, currentWindow: true });
+            const folder = tab?.displayedFolder;
+            if (
+              folder?.id &&
+              !folder.isRoot &&
+              !folder.isVirtual &&
+              !folder.isUnified &&
+              !folder.isTag
+            ) {
+              const { version } = await messenger.runtime.getBrowserInfo();
+              const useSortedList = compareVersions(version, "148.0a1") >= 0;
+              const now = Math.floor(Date.now() / 1000);
+              log?.(
+                `Checking stored received dates in the displayed folder for the last ${validDays} days (${useSortedList ? "descending date list" : "1,000-message query"}).`
+              );
+              const logCallback =
+                log &&
+                ((checked, matched, stoppedEarly) =>
+                  log(`Checked ${checked} messages, ${matched} within the time window.${stoppedEarly ? " Stopping at received-date cutoff." : ""}`));
+              const ids = await getRecentMessageIds(
+                messenger.messages,
+                folder.id,
+                (ids) => messenger.Utilities.getMessageReceivedTimes(ids, folderUri),
+                now - validDays * 86400,
+                now,
+                logCallback,
+                useSortedList
+              );
+              if (!currentLicense?.isValid) {
+                log?.("Stopped because the Pro license became unavailable or invalid.");
+                break;
+              }
+              log?.(`Scan complete. Message IDs going to the native filter runner: ${ids.length}.`);
+              result = await messenger.FiltersAPI.applyManualFiltersToMessages(
+                tab.id,
+                folderUri,
+                browsingContextId,
+                ids,
+                isLog
+              );
+            } else {
+              log?.("Skipped because the active mail tab has no supported folder.");
+            }
+          } else {
+            log?.("Skipped because the menu command did not identify a source folder and tab.");
+          }
+        } catch (error) {
+          console.error("quickFilters: Filter recent mails", error);
+          result.status = "failed";
+        }
+        const { status, messageCount } = result;
+        log?.(`Result: ${status}. Messages passed to Thunderbird: ${messageCount}.`);
+        if (status === "started" && !Preferences.getBool("notifications.runFilter")) {
+          log?.("Skipped the notification because notifications.runFilter is disabled.");
+          break;
+        }
+
+        let key = status;
+        let substitutions;
+        if (status === "started") {
+          key = messageCount === 1 ? "startedOne" : "started";
+          substitutions = key === "started" ? [String(messageCount)] : undefined;
+        } else if (status === "empty") {
+          key = validDays === 1 ? "emptyOneDay" : "empty";
+          substitutions = key === "empty" ? [String(validDays)] : undefined;
+        }
+        try {
+          await util.slideAlert(
+            "quickFilters",
+            messenger.i18n.getMessage(`filterRecent.${key}`, substitutions)
+          );
+          log?.("Thunderbird accepted the notification request.");
+        } catch (error) {
+          console.error("quickFilters: Filter recent mails could not show the notification", error);
+        }
+        break;
+      }
       case "captureMovePreview": {
         // [issue 407] Capture API metadata before the legacy wrapper moves the
         // messages: source-folder IDs may return empty headers after the move.
@@ -1048,25 +1143,41 @@ function registerNotifyListener() {
           page = await messenger.messages.continueList(page.id);
           messages.push(...page.messages);
         }
-        const normalizeId = id => (id || "").replace(/^<|>$/g, "");
+        const normalizeId = (id) => (id || "").replace(/^<|>$/g, "");
         const expected = (data.headerIds || []).map(normalizeId);
         const remaining = [...messages];
-        const ordered = expected.map(id => {
-          const index = id ? remaining.findIndex(message => normalizeId(message.headerMessageId) === id) : -1;
+        const ordered = expected.map((id) => {
+          const index = id
+            ? remaining.findIndex((message) => normalizeId(message.headerMessageId) === id)
+            : -1;
           return index < 0 ? null : remaining.splice(index, 1)[0];
         });
-        if (expected.length !== messages.length || ordered.some(message => !message)) {
-          console.warn("Move preview capture: selected messages do not match the move selection", operationId);
+        if (expected.length !== messages.length || ordered.some((message) => !message)) {
+          console.warn(
+            "Move preview capture: selected messages do not match the move selection",
+            operationId
+          );
           return null;
         }
         if (Preferences.isDebug("assistant.msg")) {
-          console.log(`Move preview captured: operation=${operationId}, tab=${tabs[0].id}, count=${ordered.length}, time=${Date.now()}`);
+          console.log(
+            `Move preview captured: operation=${operationId}, tab=${tabs[0].id}, count=${ordered.length}, time=${Date.now()}`
+          );
         }
-        return { operationId, tabId: tabs[0].id, messages: ordered.map(message => ({
-          messageId: message.id, folder: message.folder,
-          author: message.author, recipients: message.recipients, subject: message.subject,
-          date: message.date, size: message.size, flagged: message.flagged === true,
-        })) };
+        return {
+          operationId,
+          tabId: tabs[0].id,
+          messages: ordered.map((message) => ({
+            messageId: message.id,
+            folder: message.folder,
+            author: message.author,
+            recipients: message.recipients,
+            subject: message.subject,
+            date: message.date,
+            size: message.size,
+            flagged: message.flagged === true,
+          })),
+        };
       }
       case "UIListenersReady":
         // makes sure all event listeners in st-messenger.js are set up and ready to receive
@@ -1300,9 +1411,10 @@ function registerNotifyListener() {
         } catch (ex) {
           console.error("Error in FilterAPI", ex);
         }
-  
+
         break;
-      case "updateCurrentFolderBar": { // updateCurrentFolderButtons
+      case "updateCurrentFolderBar": {
+        // updateCurrentFolderButtons
         const tabId = data?.tabId ?? null;
         if (tabId !== null) {
           try {
@@ -1310,7 +1422,9 @@ function registerNotifyListener() {
             if (tab.type !== "mail") {
               break; // quickFilters buttons are only injected in 3pane tabs
             }
-          } catch { /* tab may no longer exist, proceed */ }
+          } catch {
+            /* tab may no longer exist, proceed */
+          }
         }
         notifyWhenUIReady({
           event: "updateCurrentFolderBar",

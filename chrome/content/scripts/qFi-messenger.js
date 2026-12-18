@@ -164,6 +164,16 @@ async function onLoad(activatedWhileWindowOpen) {
         window.quickFilters.onApplyFilters();
         window.quickFilters._lastDoCommandTime = Date.now();
         break;
+      case "quickfilters-runFiltersRecent": {
+        const browser = window.gTabmail?.currentTabInfo?.chromeBrowser;
+        const pane = window.gTabmail?.currentAbout3Pane;
+        await window.quickFilters.Util.notifyTools.notifyBackground({
+          func: "runRecentFilters",
+          folderUri: pane?.gFolder?.URI,
+          browsingContextId: browser?.browsingContext?.id,
+        });
+        break;
+      }
       case "quickfilters-toolbar-runbutton": // fall-throughs
       case "quickfilters-current-runbutton":
       case RUNFILTERFROMTREE_ID:

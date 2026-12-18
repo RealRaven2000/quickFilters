@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Filtruj ostatnie wiadomości"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - okres w dniach:"
+  },
+  "filterRecent.days.help": {
+    "message": "Filtry są stosowane do wiadomości otrzymanych w ciągu wybranej liczby ostatnich dni. Wiadomości dostarczone z wyjątkowo dużym opóźnieniem mogą zostać pominięte."
+  },
+  "filterRecent.started": {
+    "message": "Liczba wiadomości objętych filtrowaniem: $count$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Stosowanie filtrów do 1 wiadomości."
+  },
+  "filterRecent.empty": {
+    "message": "W ciągu ostatnich $days$ dni nie odebrano żadnych wiadomości w tym folderze.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "W ciągu ostatniej doby nie odebrano żadnych wiadomości w tym folderze."
+  },
+  "filterRecent.unsupported": {
+    "message": "Otwórz zwykły folder poczty, aby filtrować ostatnie wiadomości."
+  },
+  "filterRecent.failed": {
+    "message": "Nie udało się zastosować filtrów do ostatnich wiadomości."
+  },
   "assistant.warnings.action-missing": {
     "message": "Działanie filtra „$action$” jest niedostępne.",
     "placeholders": {

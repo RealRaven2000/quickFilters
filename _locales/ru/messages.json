@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Применить фильтры к недавним письмам"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - период в днях:"
+  },
+  "filterRecent.days.help": {
+    "message": "Фильтры применяются к письмам, полученным за указанное количество последних дней. Письма, доставленные с необычно большой задержкой, могут быть пропущены."
+  },
+  "filterRecent.started": {
+    "message": "Применяются фильтры. Писем для обработки: $count$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Применяются фильтры к одному письму."
+  },
+  "filterRecent.empty": {
+    "message": "В этой папке нет писем, полученных за последние $days$ дн.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "В этой папке нет писем, полученных за последние сутки."
+  },
+  "filterRecent.unsupported": {
+    "message": "Откройте обычную почтовую папку, чтобы отфильтровать недавние письма."
+  },
+  "filterRecent.failed": {
+    "message": "Не удалось применить фильтры к недавним письмам."
+  },
   "assistant.warnings.action-missing": {
     "message": "Действие фильтра «$action$» недоступно.",
     "placeholders": {

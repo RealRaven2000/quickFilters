@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "筛选近期邮件"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - 时间范围（天）："
+  },
+  "filterRecent.days.help": {
+    "message": "筛选器会处理在指定天数内收到的邮件。异常延迟送达的邮件可能会被遗漏。"
+  },
+  "filterRecent.started": {
+    "message": "正在对 $count$ 封邮件应用过滤器。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "正在对 1 封邮件应用过滤器。"
+  },
+  "filterRecent.empty": {
+    "message": "此文件夹在过去 $days$ 天内没有收到邮件。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "此文件夹在过去 24 小时内没有收到邮件。"
+  },
+  "filterRecent.unsupported": {
+    "message": "请打开普通邮件文件夹以筛选近期邮件。"
+  },
+  "filterRecent.failed": {
+    "message": "无法对近期邮件应用过滤器。"
+  },
   "assistant.warnings.action-missing": {
     "message": "过滤器操作“$action$”不可用。",
     "placeholders": {

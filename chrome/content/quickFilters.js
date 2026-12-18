@@ -2514,6 +2514,9 @@ quickFilters.patchMailPane = () => {
           <menuitem id="quickfilters-toggleAssistant" label="__MSG_FilterAssistant.start__" class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);"  onclick="event.stopPropagation();" />
           <menuitem id="quickfilters-runFilters"      label="__MSG_RunButton.label__" class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
           <menuitem id="quickfilters-runFiltersMsg"   label="__MSG_RunButtonMsg.label__" class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
+          <menuitem id="quickfilters-runFiltersRecent" label="__MSG_filterRecent.label__" hidden="true"
+                    class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);"
+                    onclick="event.stopPropagation();"/>
           <menuitem id="quickfilters-menu-filterlist" label="__MSG_ListButton.label__" class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
           <menuseparator />
           <menuitem id="quickfilters-settings" label="__MSG_button.settings__" class="menuitem-iconic" oncommand="window.quickFilters.doCommand(this);" onclick="event.stopPropagation();"/>
@@ -2553,6 +2556,12 @@ quickFilters.patchMailPane = () => {
     const buttonTooltips = new Map();
     mainPopup.addEventListener("popupshowing", event => {
       if (event.target !== mainPopup) { return; }
+      const recentFilters = document.getElementById("quickfilters-runFiltersRecent");
+      if (quickFilters.Util.licenseInfo?.isValid) {
+        recentFilters.removeAttribute("hidden");
+      } else {
+        recentFilters.setAttribute("hidden", "true");
+      }
       buttonTooltips.clear();
       for (const name of ["title", "tooltiptext", "tooltip"]) {
         if (mainButton.hasAttribute(name)) {

@@ -1,0 +1,31 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+     viewBox="0 0 16 16">
+  <style>
+    :root {
+      --cake: context-fill rgb(20, 20, 20);
+      --arrow-up: rgb(201, 35, 13);
+      --arrow-down: rgb(36, 101, 182);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cake: context-fill rgb(251, 251, 254);
+        --arrow-up: rgb(234, 196, 9);
+        --arrow-down: #307cdb;
+      }
+    }
+  </style>
+  <path style="fill:var(--cake);fill-opacity:context-fill-opacity;"
+        d="M5.5 8v-5a5 5 0 1 1-5 5z"/>
+  <path style="fill:var(--arrow-up);"
+        d="M15.03 0H11c-1.33 0-1.33 2 0 2h1.62L9.79 4.8
+           c-.96.95.48 2.38 1.42 1.4l2.82-2.79V5c0 1.33 2 1.33 2 0V1
+           a1 1 0 00-1-1z"/>
+  <path style="fill:var(--arrow-down);"
+        d="M15.03 16.03H11c-1.33 0-1.33-2.01 0-2.01h1.62L9.79 11.2
+           c-.97-.93.48-2.38 1.42-1.4l2.82 2.81V11c0-1.33 2-1.33 2 0v4.03
+           a1 1 0 01-1 1z"/>
+</svg>

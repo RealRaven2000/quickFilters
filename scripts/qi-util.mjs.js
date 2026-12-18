@@ -25,7 +25,7 @@ export async function waitForSessionReady() {
 }
 
 export function slideAlert(title, text, icon) {
-	messenger.notifications.create({
+	return messenger.notifications.create({
 		type: "basic",
 		title,
 		message: text,

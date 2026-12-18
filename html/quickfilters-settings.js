@@ -405,11 +405,14 @@ const initPrefs = async () => {
     const value = inputValues[prefName];
     el.value = value ?? "";
 
-    // numeric inputs: immediate feedback on every change (input event)
-    // text inputs: save on blur/Enter only (change event)
-    const eventType = el.type === "number" ? "input" : "change";
+    // Validate the lookback period after editing. Other number fields save as they change.
+    const isRecentDays = prefName === "filters.recentDays";
+    const eventType = el.type === "number" && !isRecentDays ? "input" : "change";
     
     el.addEventListener(eventType, async () => {
+      if (isRecentDays && (!el.reportValidity() || !Number.isSafeInteger(el.valueAsNumber))) {
+        return;
+      }
       // no debug settings here.
       const { settings } = await browser.storage.local.get({ settings: {} });
       settings[prefName] = el.type === "number" ? Number(el.value) : el.value;

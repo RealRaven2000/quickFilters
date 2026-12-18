@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "最近のメッセージをフィルター"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - 対象期間（日数）："
+  },
+  "filterRecent.days.help": {
+    "message": "指定した日数以内に受信したメッセージにフィルターを適用します。通常より大幅に遅れて届いたメッセージが対象外になる場合があります。"
+  },
+  "filterRecent.started": {
+    "message": "$count$件のメッセージにフィルターを適用しています。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "1件のメッセージにフィルターを適用しています。"
+  },
+  "filterRecent.empty": {
+    "message": "このフォルダーでは過去$days$日間に受信したメッセージはありません。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "このフォルダーでは過去24時間に受信したメッセージはありません。"
+  },
+  "filterRecent.unsupported": {
+    "message": "最近のメッセージをフィルターするには、通常のメールフォルダーを開いてください。"
+  },
+  "filterRecent.failed": {
+    "message": "最近のメッセージにフィルターを適用できませんでした。"
+  },
   "assistant.warnings.action-missing": {
     "message": "フィルターのアクション「$action$」は利用できません。",
     "placeholders": {

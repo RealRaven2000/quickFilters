@@ -44,6 +44,7 @@ quickFilters._preferenceDefaults = {
 
     // === FILTERS ===
     "filters.currentTemplate": "from",
+    "filters.recentDays": 28,
     "filters.showMessage": true,
 
     // === LISTENER ===

@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Recente berichten filteren"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - periode in dagen:"
+  },
+  "filterRecent.days.help": {
+    "message": "Filters worden toegepast op berichten die in het gekozen aantal dagen zijn ontvangen. Uitzonderlijk vertraagde berichten kunnen worden gemist."
+  },
+  "filterRecent.started": {
+    "message": "Filters worden toegepast op $count$ berichten.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Filters worden toegepast op 1 bericht."
+  },
+  "filterRecent.empty": {
+    "message": "In deze map zijn in de afgelopen $days$ dagen geen berichten ontvangen.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "In deze map zijn in de afgelopen 24 uur geen berichten ontvangen."
+  },
+  "filterRecent.unsupported": {
+    "message": "Open een gewone e-mailmap om recente berichten te filteren."
+  },
+  "filterRecent.failed": {
+    "message": "De filters konden niet op recente berichten worden toegepast."
+  },
   "assistant.warnings.action-missing": {
     "message": "De filteractie ‘$action$’ is niet beschikbaar.",
     "placeholders": {

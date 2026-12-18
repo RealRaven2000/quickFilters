@@ -1,4 +1,41 @@
 {
+  "filterRecent.label": {
+    "message": "Filtrar mensajes recientes"
+  },
+  "filterRecent.days": {
+    "message": "{+filterRecent.label} - intervalo de tiempo en días:"
+  },
+  "filterRecent.days.help": {
+    "message": "Los filtros se aplican a los mensajes recibidos durante los últimos días indicados. Los mensajes recibidos con un retraso inusual podrían omitirse."
+  },
+  "filterRecent.started": {
+    "message": "Aplicando filtros a $count$ mensajes.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.startedOne": {
+    "message": "Aplicando filtros a 1 mensaje."
+  },
+  "filterRecent.empty": {
+    "message": "No se recibieron mensajes en esta carpeta en los últimos $days$ días.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "filterRecent.emptyOneDay": {
+    "message": "No se recibieron mensajes en esta carpeta en las últimas 24 horas."
+  },
+  "filterRecent.unsupported": {
+    "message": "Abrí una carpeta de correo normal para filtrar los mensajes recientes."
+  },
+  "filterRecent.failed": {
+    "message": "No se pudieron aplicar los filtros a los mensajes recientes."
+  },
   "assistant.warnings.action-missing": {
     "message": "La acción de filtro «$action$» no está disponible.",
     "placeholders": {
@@ -2942,6 +2979,12 @@
   "troubleshooter.trialRemaining": {
     "message": "Versión de prueba: quedan $1 usos"
   },
+  "troubleshooter.trialSessionActive": {
+    "message": "Sesión activa."
+  },
+  "troubleshooter.trialSessionHint": {
+    "message": "Quedan **{1} sesiones gratuitas del solucionador de problemas**. Mantené esta pestaña abierta para realizar más comprobaciones sin consumir otra sesión."
+  },
   "troubleshooter.unsafeEditor": {
     "message": "No es seguro abrir este filtro en el editor. Vea sus condiciones o desactívelo."
   },
@@ -2983,11 +3026,11 @@
   },
   "whats-new-list": {
     "description": "🇦🇷 change log",
-    "message": "{sect}Versión 6.16.1{/sect}{L}Compatible con Thunderbird 163.{/L}{L}El Asistente de filtros HTML se usa ahora para crear y combinar todos los filtros. Se eliminaron el antiguo asistente XHTML y la opción de volver a él. [issue 414]{/L}{L}Se mejoraron las vistas previas de mensajes al moverlos entre cuentas. [issue 327]{/L}{L}Las advertencias sobre acciones de filtro o condiciones de búsqueda necesarias que no están disponibles ayudan a evitar filtros incompletos. [issue 415]{/L}{L}Los registros de cambios ahora se abren en una pestaña de contenido de Thunderbird. Si no volvés a visitar esa pestaña durante el día siguiente, se cerrará automáticamente la próxima vez que inicies Thunderbird. [issue 411]{/L}{L}El texto {+quickfiltersToolbarButton.updated} ahora se oculta en todos los modos del botón cuando está activada la opción de ocultar novedades. [issue 410]{/L}{L}Se restauró el estilo de los botones y las pestañas de la página de configuración en Thunderbird 162. [issue 412]{/L}{L}Se agregaron instrucciones para seleccionar y guardar copias de seguridad de filtros individuales de una cuenta. [issue 413]{/L}"
+    "message": "{sect}Actualización de mantenimiento 6.16.2{/sect}{L}Nueva función Pro: {i}{+filterRecent.label}{/i} ejecuta los filtros activados sobre los mensajes recientes de la carpeta actual. El período de 28 días se puede cambiar en {i}Ajustes{/i} » {i}{+pro.title}{/i} » {i}{+proFeatures.title}{/i}. [issue 421]{/L}{L}Se corrigió la ejecución de filtros en carpetas en Thunderbird 162, incluso desde el menú contextual de la carpeta y con el atajo de teclado. [issue 418] [issue 422]{/L}{L}Se restableció el ordenamiento alfabético de los filtros seleccionados en Thunderbird 162 y versiones posteriores. [issue 420]{/L}{L}Se corrigió la alineación de los iconos de la barra de herramientas del diálogo de filtros de mensajes en Thunderbird 163.{/L}{L}La página de ajustes ahora usa la fuente del sistema.{/L}{sect}Cambios de la versión de mantenimiento 6.16.1{/sect}{L}Se corrigieron errores al crear filtros en Thunderbird 162. [issue 416]{/L}{L}Se mejoró la combinación de filtros y las acciones sugeridas para mensajes destacados con una estrella. [issue 417]{/L}{L}El registro de cambios ya no se abre automáticamente de forma predeterminada.{/L}{sect}Aspectos destacados de la versión 6.16{/sect}{L}Compatible con Thunderbird 163.{/L}{L}El Asistente de filtros HTML es ahora el estándar para crear y combinar todos los filtros, con mejores vistas previas de mensajes y avisos sobre acciones de filtro o condiciones de búsqueda no disponibles. [issue 414] [issue 327] [issue 415]{/L}{L}Los registros de cambios se abren en una pestaña reutilizable de Thunderbird y se cierran al reiniciar si pasaron 24 horas sin visitarla. Se mejoró el indicador de novedades de la barra de herramientas. [issue 411] [issue 410]{/L}{L}Se restauró el estilo de los ajustes en Thunderbird 162 y se agregaron instrucciones para guardar copias de seguridad de los filtros seleccionados. [issue 412] [issue 413]{/L}"
   },
   "whats-new-list-intro": {
     "description": "Optional change log intro. leave empty to omit!",
-    "message": "{P}Esta actualización establece el Asistente de filtros HTML como estándar y mejora las vistas previas de mensajes y la validación de filtros.{/P}"
+    "message": "{P}Esta actualización de mantenimiento restablece los comandos para ejecutar filtros y su ordenamiento en Thunderbird 162 e incorpora una nueva función Pro para filtrar mensajes recientes.{/P}"
   },
   "whats-new-maintenance": {
     "message": "Actualización de mantenimiento $ver$. Correcciones importantes y actualizaciones de compatibilidad posteriores a la versión menor, incluidas regresiones urgentes.",

@@ -3,6 +3,26 @@
     "namespace": "Utilities",
     "functions": [
       {
+        "name": "getMessageReceivedTimes",
+        "type": "function",
+        "async": true,
+        "description": "Read stored received timestamps for message IDs that still belong to the specified folder.",
+        "parameters": [
+          { "name": "messageIds", "type": "array", "items": { "type": "integer" } },
+          { "name": "folderUri", "type": "string" }
+        ],
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "received": { "type": "number", "description": "Unix seconds or zero when unavailable." }
+            }
+          }
+        }
+      },
+      {
         "name": "initializeProFeatureUsage",
         "type": "function",
         "async": true,

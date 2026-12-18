@@ -4,6 +4,26 @@
     "description": "Experimental API for filter discovery, backup, restore and review.",
     "functions": [
       {
+        "name": "applyManualFiltersToMessages",
+        "type": "function",
+        "async": true,
+        "description": "Apply native manual filters to the given MailExtension message IDs in the originating mail tab's displayed folder.",
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          { "name": "folderUri", "type": "string" },
+          { "name": "browsingContextId", "type": "number" },
+          { "name": "messageIds", "type": "array", "items": { "type": "integer" } },
+          { "name": "debug", "type": "boolean", "optional": true }
+        ],
+        "returns": {
+          "type": "object",
+          "properties": {
+            "status": { "type": "string", "enum": ["unsupported", "empty", "started"] },
+            "messageCount": { "type": "integer", "minimum": 0, "description": "Number of messages passed to the native filter runner." }
+          }
+        }
+      },
+      {
         "name": "validateAssistantDependencies",
         "type": "function",
         "async": true,
