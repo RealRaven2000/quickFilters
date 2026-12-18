@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import "./test-i18n.mjs";
+import { getMessage } from "./test-i18n.mjs";
 import test from "node:test";
 import { initRestorePage } from "../../../scripts/backup/restore-page.mjs";
 
@@ -38,12 +38,15 @@ test("restore page loads a real file, supports drag/menu selection, restores and
   const id = (tag, name) => Object.assign(el(tag), { id: name });
   const banner = el("section", "file-info"); banner.append(el("strong"), el("span"));
   const actions = el("div", "actions"); actions.append(id("button", "reset"), id("button", "restore"));
+  const footer = el("footer"); footer.append(actions);
   const pool = id("section", "pool"); pool.append(id("span", "pool-count"), id("div", "unmatched"));
-  root.append(el("div", "eyebrow"), banner, id("input", "all"), id("div", "rows"), pool, id("strong", "summary"), id("p", "validation"), actions, id("p", "notice"));
+  root.append(el("div", "eyebrow"), el("p", "trial-remaining"), banner, id("input", "all"), id("div", "rows"), pool, id("strong", "summary"), id("p", "validation"), footer, id("p", "notice"));
   globalThis.document = {
     querySelector: selector => selector === "main > details" ? null : root.querySelector(selector),
     querySelectorAll: selector => root.querySelectorAll(selector),
     getElementById: name => root.querySelector(`#${name}`),
+    createTextNode: text => el("#text", "", text),
+    dispatchEvent: event => assert.equal(event.type, "premium-usage-updated"),
     addEventListener() {},
   };
   globalThis.window = { location: { search: "?mode=restore&origin=origin" } };
@@ -53,6 +56,7 @@ test("restore page loads a real file, supports drag/menu selection, restores and
   const settings = {};
   let cancelled = false, edited, restored = false, savedReport;
   globalThis.browser = {
+    runtime: { sendMessage: async () => ({ status: "Valid" }) },
     accounts: { list: async () => targets },
     storage: { local: {
       get: async key => typeof key === "string" ? { [key]: settings[key] } : { ...key, ...settings },
@@ -105,7 +109,7 @@ test("restore page loads a real file, supports drag/menu selection, restores and
     const badge = root.querySelector("button.status-warning") || root.querySelectorAll("button").find(node => node.className.includes("status-warning"));
     badge.events.click();
     assert(panel.querySelector("tbody").children[0].classList.contains("warning-highlight"));
-    const edit = panel.querySelectorAll("button").find(node => node.textContent === "Edit filter");
+    const edit = panel.querySelectorAll("button").find(node => node.textContent === getMessage("backup.warnings.editFilter"));
     await edit.events.click(); assert.equal(edited, "exact-filter-token");
     const report = panel.querySelectorAll("button").find(node => node.textContent === "Save report…");
     await report.events.click(); assert.equal(savedReport.format, "quickFilters-restore-report");

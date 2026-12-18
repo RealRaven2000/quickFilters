@@ -61,7 +61,10 @@ test("live backup controller preserves edits, handles cancellation, and remember
   const selectors = ["#rows", "#all", "#filename", "#save", "#notice", "#summary", "#validation", "#reset", ".eyebrow", ".actions", ".file-info strong", ".file-info span"];
   const nodes = Object.fromEntries(selectors.map(selector => [selector, new Node()]));
   nodes[".file-info"] = { querySelector: tag => nodes[`.file-info ${tag}`] };
-  globalThis.document = { querySelector: selector => nodes[selector] || null };
+  globalThis.document = {
+    querySelector: selector => nodes[selector] || null,
+    dispatchEvent: event => assert.equal(event.type, "premium-usage-updated"),
+  };
   globalThis.window = { location: { search: "?mode=backup&origin=origin" } };
   const settings = {};
   let cancel = true;
@@ -75,7 +78,7 @@ test("live backup controller preserves edits, handles cancellation, and remember
   globalThis.browser = {
     tabs: { getCurrent: async () => ({ id: 7 }), remove: async id => { assert.equal(id, 7); } },
     accounts: { list: async include => { assert.equal(include, false); return accounts; } },
-    runtime: { getManifest: () => ({ version: "6.14.1pre0" }) },
+    runtime: { getManifest: () => ({ version: "6.14.1pre0" }), sendMessage: async () => ({ status: "Valid" }) },
     storage: { local: {
       get: async key => typeof key === "string" ? { [key]: settings[key] } : { ...key, ...settings },
       set: async patch => { if (savePreferencesFails) throw new Error("Settings error"); Object.assign(settings, patch); },
@@ -95,7 +98,7 @@ test("live backup controller preserves edits, handles cancellation, and remember
   try {
     await initBackupPage({ el, accountText: () => new Node() });
     assert(nodes["#all"].checked);
-    assert(nodes["#rows"].querySelectorAll("span").filter(node => node.className === "backup-selection-hint").every(node => node.hidden));
+    assert(nodes["#rows"].querySelectorAll("span").filter(node => node.className === "backup-selection-guidance").every(node => node.hidden));
     assert.match(nodes["#filename"].value, /^Main - \d{4}-\d{2}-\d{2} \d{2}-\d{2}\.json$/);
     nodes["#all"].checked = false;
     nodes["#all"].events.change();
@@ -104,7 +107,7 @@ test("live backup controller preserves edits, handles cancellation, and remember
     checkbox.checked = true;
     checkbox.events.change();
     assert(nodes["#all"].indeterminate);
-    assert.equal(nodes["#rows"].querySelectorAll("span").filter(node => node.className === "backup-selection-hint" && !node.hidden).length, 1);
+    assert.equal(nodes["#rows"].querySelectorAll("span").filter(node => node.className === "backup-selection-guidance" && !node.hidden).length, 1);
     const saveBackupFile = browser.FiltersAPI.saveBackupFile;
     browser.FiltersAPI.saveBackupFile = async filename => ({ backend: "local", path: `/different-folder/${filename}`, name: filename });
     const personalName = nodes["#filename"].value;
@@ -491,7 +494,7 @@ test("selected backup exports exact captured objects in list order, never the en
 test("Utilities loads package scripts without chrome registrations into fresh private scopes", async () => {
   const source = await readFile(new URL("../../../chrome/content/api/Utilities/implementation.js", import.meta.url), "utf8");
   const loads = [];
-  const premiumSources = Object.fromEntries(await Promise.all(["usage-policy.js", "usage-store.js"].map(async name => [name, await readFile(new URL(`../../scripts/premium/${name}`, import.meta.url), "utf8")])));
+  const premiumSources = Object.fromEntries(await Promise.all(["usage-policy.js", "usage-store.js"].map(async name => [name, await readFile(new URL(`../../../scripts/premium/${name}`, import.meta.url), "utf8")])));
   const values = new Map();
   const prefs = {
     prefHasUserValue: key => values.has(key), getIntPref: (key, fallback) => values.get(key) ?? fallback,
@@ -540,11 +543,14 @@ test("Utilities loads package scripts without chrome registrations into fresh pr
   values.set("extensions.quickFilters.usage.saveFilters", 7);
   await apis[0].Utilities.consumeProFeatureUsage("saveFilters");
   await apis[0].Utilities.consumeProFeatureUsage("saveFilters");
-  const [last, exhausted] = await Promise.all([
+  const backups = await Promise.all([
     apis[0].Utilities.consumeProFeatureUsage("saveFilters"),
     apis[1].Utilities.consumeProFeatureUsage("saveFilters"),
   ]);
-  assert.equal(last.allowed, true);
+  assert(backups.every(result => result.allowed && result.used === 8 && result.isSessionCount));
+  assert.equal(sessionData.featureSession.saveFilters.used, 8);
+  values.set("extensions.quickFilters.usage.saveFilters", 10);
+  const exhausted = await apis[0].Utilities.consumeProFeatureUsage("saveFilters");
   assert.equal(exhausted.allowed, false);
   assert.equal(exhausted.used, 10);
   const restores = await Promise.all(apis.map(item => item.Utilities.consumeProFeatureUsage("loadFilters")));
