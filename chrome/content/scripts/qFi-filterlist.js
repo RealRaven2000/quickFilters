@@ -26,7 +26,7 @@ var quickFilters_themeHandler;
 // eslint-disable-next-line no-unused-vars
 async function onLoad(_activatedWhileWindowOpen) {
   await window.quickFilters.Preferences.cache.awaitReady;
-  WL.injectCSS("chrome://quickfilters/content/filterList.css?v=2");
+  WL.injectCSS("chrome://quickfilters/content/filterList.css?v=3");
   WL.injectCSS("chrome://quickfilters/content/filterWidgets.css");
 
   WL.injectElements(`

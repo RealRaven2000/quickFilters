@@ -8,6 +8,15 @@
 
 }
 
+/* Match the QuickFolders settings page's platform font. */
+html:root {
+  font-family: system-ui, sans-serif;
+}
+
+#licenseTab .niceFont {
+  font-family: inherit;
+}
+
 /* tokens-shared.css: spacing and button padding tokens used by common-shared.css. */
 :root {
   --space-xsmall: 0.25rem;

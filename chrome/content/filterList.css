@@ -140,15 +140,19 @@
 }
     
     
-#quickfilters-toolbar > toolbarbutton image {
+#quickfilters-toolbar > toolbarbutton > .toolbarbutton-icon {
   transition: width 0.3s, height 0.3s;
 }
 
-/* zoom the images */
-#quickfilters-toolbar > toolbarbutton:hover image {
+/* Thunderbird 163 wraps the image in the element that carries the icon size. */
+#quickfilters-toolbar > toolbarbutton > .toolbarbutton-icon > .toolbarbutton-icon-image {
+  width: 100%;
+  height: 100%;
+}
+
+#quickfilters-toolbar > toolbarbutton:hover > .toolbarbutton-icon {
   height: 32px;
   width: 32px;
-  transition: width 0.3s, height 0.3s;
 }
 
 #quickfilters-toolbar > toolbarbutton {
